@@ -1,0 +1,90 @@
+{
+  "group": "C",
+  "covers": ["T4"],
+  "nodes": [
+    {"id": "T4.1.1", "parent": "T4.1", "title": "三问触发判据", "kind": "判据", "one_line": "可查、可写、带权限与审计三项都成立才建本体", "criteria": "三问答是才进 T4，有否则写明替代路径", "source": "EXT-A §3.3｜M2-N06"},
+    {"id": "T4.1.2", "parent": "T4.1", "title": "不建本体时的替代路径", "kind": "决策", "one_line": "不建就回 T3 候选表挑具名替代并写代价", "criteria": "选型记录有具名替代与代价", "source": "EXT-B §3｜T3 候选表"},
+    {"id": "T4.1.3", "parent": "T4.1", "title": "判定留痕：进或不进", "kind": "工件", "one_line": "进或不进都写进选型记录并留依据", "criteria": "选型记录有一行判定与依据指针", "source": "总纲 §3.2｜EXT-A §3.3"},
+    {"id": "T4.1.4", "parent": "T4.1", "title": "进入门槛：前置两闸已过", "kind": "闸", "one_line": "T2 数据就绪过、T3 选了本体路线才进", "criteria": "数据就绪有可用结论且选型含本体", "source": "总纲 §2.3｜T2｜T3.5"},
+
+    {"id": "T4.2.1", "parent": "T4.2", "title": "决策到对象映射表", "kind": "工件", "one_line": "每行一个决策，不少于一个对象类型", "criteria": "映射表非空且无空行", "source": "M2-N12｜M2-N05"},
+    {"id": "T4.2.2", "parent": "T4.2", "title": "对象粒度：实体还是事件", "kind": "判据", "one_line": "实体与事件都建对象，事件不塞进属性", "criteria": "事件类对象未被塞成属性", "source": "M2-N26｜稿C1.2"},
+    {"id": "T4.2.3", "parent": "T4.2", "title": "分析用数据留在 dataset", "kind": "判据", "one_line": "只做分析、无动作无权限的数据不进本体", "criteria": "每个对象能指出对应决策或动作", "source": "M2-N05"},
+    {"id": "T4.2.4", "parent": "T4.2", "title": "决策点：哪些决策进本体", "kind": "决策", "one_line": "决策点4：哪些决策进本体须签字", "criteria": "决策点4有确认记录", "source": "总纲 §5.2｜M2-N12"},
+
+    {"id": "T4.3.1", "parent": "T4.3", "title": "先查什么：对象、属性、链接", "kind": "方法", "one_line": "已有对象类型、共享属性、链接、参考项目都查", "criteria": "检索范围与结果有留档", "source": "M2-N13｜M2-N43"},
+    {"id": "T4.3.2", "parent": "T4.3", "title": "复用记录", "kind": "工件", "one_line": "写复用了哪个对象、新增哪个属性", "criteria": "每行复用记录指向已有对象 id", "source": "M2-N13"},
+    {"id": "T4.3.3", "parent": "T4.3", "title": "重复对象判定与合并", "kind": "判据", "one_line": "同一实体两套 id 即为重复，须合并", "criteria": "重复对象数为零或已合并", "source": "总纲 §3.3B 步2"},
+    {"id": "T4.3.4", "parent": "T4.3", "title": "参考项目里的现成定义", "kind": "方法", "one_line": "dbt 语义模型、Hasura 权限、LinkML 模式可先查", "criteria": "能说出查到哪个现成件或没有", "source": "M2-N43"},
+
+    {"id": "T4.4.1", "parent": "T4.4", "title": "占位起草：主键加最少属性", "kind": "方法", "one_line": "只放主键与最少属性，结构先定数据后填", "criteria": "草案只有 id 与最少属性列", "source": "M2-N14｜M2-N11"},
+    {"id": "T4.4.2", "parent": "T4.4", "title": "id 主键铁律与四问", "kind": "判据", "one_line": "id 列、string、天然唯一、只由自身属性构成", "criteria": "四问逐问答是", "source": "M2-N07｜M2-N28"},
+    {"id": "T4.4.3", "parent": "T4.4", "title": "命名与治理十六则", "kind": "判据", "one_line": "业务词命名、版本用成熟度、禁前缀", "criteria": "十六则逐条核过", "source": "M2-N29｜总纲 §3.3D"},
+    {"id": "T4.4.4", "parent": "T4.4", "title": "本体表示与约束", "kind": "决策", "one_line": "OWL 管推理、SHACL 管校验、JSON Schema 管契约", "criteria": "选定表示法与校验器并写出理由", "source": "EXT-B §3｜W3C OWL 2012 ★｜W3C SHACL 2017 ★"},
+
+    {"id": "T4.4.4.1", "parent": "T4.4.4", "title": "OWL 2：形式本体语言", "kind": "概念", "one_line": "类、属性、个体加公理，具有形式定义的含义", "criteria": "能列出由 OWL 承担的推理项", "source": "W3C OWL 2 2012-12-11 ★"},
+    {"id": "T4.4.4.2", "parent": "T4.4.4", "title": "RDFS：类与属性的基础词汇", "kind": "概念", "one_line": "rdfs:Class、subClassOf 等构成 RDF 建模词汇", "criteria": "能说出哪层用 RDFS、哪层用 OWL", "source": "W3C RDF Schema 1.1 2014-02-25 ★"},
+    {"id": "T4.4.4.3", "parent": "T4.4.4", "title": "SHACL：RDF 图形状约束", "kind": "概念", "one_line": "shapes 图对 data 图逐节点校验并出报告", "criteria": "有 shape 与一份校验报告", "source": "W3C SHACL 2017-07-20 ★"},
+    {"id": "T4.4.4.4", "parent": "T4.4.4", "title": "JSON Schema：JSON 结构校验", "kind": "概念", "one_line": "声明式描述 JSON 文档结构并校验实例", "criteria": "接口出入参有 JSON Schema 且过校验", "source": "JSON Schema 2020-12 规范 ★"},
+    {"id": "T4.4.4.5", "parent": "T4.4.4", "title": "LinkML：YAML 建模多格式导出", "kind": "概念", "one_line": "YAML 写类与槽，可编译成 SHACL、ShEx、OWL", "criteria": "模式导出 Python 并跑通校验", "source": "LinkML 文档 2026-12-31 ★"},
+    {"id": "T4.4.4.6", "parent": "T4.4.4", "title": "五种表示法如何选", "kind": "决策", "one_line": "推理用 OWL，卡数据用 SHACL，接口契约用 JSON Schema", "criteria": "对照表有选定项与落选理由", "source": "W3C 规范 ★｜EXT-B §3｜[推断]"},
+
+    {"id": "T4.4.4.3.1", "parent": "T4.4.4.3", "title": "SHACL 是什么", "kind": "概念", "one_line": "W3C 2017 推荐标准，用 shapes 描述 RDF 图该满足的条件", "criteria": "能一句说清 shapes 图与 data 图", "source": "W3C SHACL 2017-07-20 ★"},
+    {"id": "T4.4.4.3.2", "parent": "T4.4.4.3", "title": "解决什么：约束校验", "kind": "判据", "one_line": "对数据图逐焦点节点校验，产出违规清单", "criteria": "有一份可读违规清单与修复", "source": "W3C SHACL §1 ★"},
+    {"id": "T4.4.4.3.3", "parent": "T4.4.4.3", "title": "与 OWL 的分工", "kind": "概念", "one_line": "OWL 用推理补隐含事实，SHACL 判定数据合不合规", "criteria": "能指出两者各自的产出物", "source": "OGC 报告 18-094r1 ★｜W3C SHACL ★"},
+    {"id": "T4.4.4.3.4", "parent": "T4.4.4.3", "title": "何时用、何时不用", "kind": "决策", "one_line": "卡必填、类型、基数时用，图开放或只要推理不用", "criteria": "用与不用各写一条理由", "source": "[推断]｜W3C SHACL ★"},
+    {"id": "T4.4.4.3.5", "parent": "T4.4.4.3", "title": "SHACL 常见坑", "kind": "反例", "one_line": "无 target 的 shape 空转，不推理就查不到推断三元组", "criteria": "shape 数与违规数可复算", "source": "W3C SHACL 1.2 ★｜SHACL_Course ★｜CEUR Vol-4205 ★"},
+    {"id": "T4.4.4.3.6", "parent": "T4.4.4.3", "title": "SHACL 外部来源", "kind": "概念", "one_line": "W3C SHACL 2017 推荐标准，1.2 版仍在草案", "criteria": "来源链接可打开且记了日期", "source": "https://www.w3.org/TR/shacl/ 2017-07-20 ★"},
+
+    {"id": "T4.5.1", "parent": "T4.5", "title": "十环节主链路", "kind": "方法", "one_line": "源到写回十环节，每环有人负责", "criteria": "每环节有负责人或标不适用", "source": "M2-N34｜M2-N20"},
+    {"id": "T4.5.2", "parent": "T4.5", "title": "传输方式与更新频率", "kind": "判据", "one_line": "批、微批、流三选一，配 schedule 与健康检查", "criteria": "每个对象类型有 schedule", "source": "M2-N34｜M2-N31"},
+    {"id": "T4.5.3", "parent": "T4.5", "title": "血缘回源与数据版本", "kind": "判据", "one_line": "沿 lineage 能回到 source dataset", "criteria": "抽查一条血缘回源成功", "source": "总纲 §3.3D 第8条"},
+    {"id": "T4.5.4", "parent": "T4.5", "title": "可编辑性边界", "kind": "判据", "one_line": "只读真相源、预设值、指标值不开放编辑", "criteria": "只读源字段无动作覆盖", "source": "M2-N33｜M2-N39"},
+
+    {"id": "T4.6.1", "parent": "T4.6", "title": "链接类型：命名与密度", "kind": "工件", "one_line": "链接成网，孤立对象与蜘蛛网都是坏信号", "criteria": "每类链接有入度统计且无孤立对象", "source": "M2-N26｜M2-N32"},
+    {"id": "T4.6.2", "parent": "T4.6", "title": "动作类型与 submission criteria", "kind": "工件", "one_line": "一次可提交的变更集，准入不满足即拒", "criteria": "合法与非法输入各试一次", "source": "M2-N16｜总纲 §3.3D 第7条"},
+    {"id": "T4.6.3", "parent": "T4.6", "title": "函数：本体上的服务端逻辑", "kind": "工件", "one_line": "函数在本体上算，供动作与界面调用", "criteria": "函数有入参、出参与调用记录", "source": "M2-N27"},
+    {"id": "T4.6.4", "parent": "T4.6", "title": "动作回滚策略", "kind": "判据", "one_line": "默认关 Revert Action，要回滚须显式写", "criteria": "每个写动作有回滚策略字段", "source": "总纲 §3.3D 动作回滚行｜M2-N24"},
+    {"id": "T4.6.5", "parent": "T4.6", "title": "本体 ↔ 其他层的接口", "kind": "概念", "one_line": "对象、链接、动作、函数、权限、度量六面出口", "criteria": "六面各有消费方与调用样例", "source": "总纲 §3.4A｜M2-N42"},
+
+    {"id": "T4.6.5.1", "parent": "T4.6.5", "title": "object types 接口", "kind": "概念", "one_line": "按类型读实例，结果按权限过滤", "criteria": "agent 调一次对象查询有返回", "source": "M2-N44｜总纲 §3.4B"},
+    {"id": "T4.6.5.2", "parent": "T4.6.5", "title": "link types 接口", "kind": "概念", "one_line": "沿链接读邻接，支持多跳遍历", "criteria": "两跳查询有样例", "source": "M2-N26"},
+    {"id": "T4.6.5.3", "parent": "T4.6.5", "title": "action types 接口", "kind": "概念", "one_line": "写回只走动作，天然带审计", "criteria": "经动作写一次且审计有记录", "source": "M2-N16｜M2-N42"},
+    {"id": "T4.6.5.4", "parent": "T4.6.5", "title": "functions 接口", "kind": "概念", "one_line": "函数注册为工具进 T6.2 工具表", "criteria": "工具表里每个函数有入参与权限", "source": "M2-N27｜T6.2"},
+    {"id": "T4.6.5.5", "parent": "T4.6.5", "title": "权限策略接口", "kind": "概念", "one_line": "对象与属性策略约束 agent 可见范围", "criteria": "同对象不同角色读到的属性不同", "source": "M2-N17｜T6.8"},
+    {"id": "T4.6.5.6", "parent": "T4.6.5", "title": "度量与语义接口", "kind": "概念", "one_line": "指标口径与对象属性的对应关系可查", "criteria": "每个指标能指到对象或属性", "source": "EXT-B §3｜M2-N40"},
+
+    {"id": "T4.7.1", "parent": "T4.7", "title": "对象级行策略", "kind": "工件", "one_line": "按对象策略决定看得出哪一行", "criteria": "同对象不同角色看到的行不同", "source": "M2-N36｜M2-N17"},
+    {"id": "T4.7.2", "parent": "T4.7", "title": "属性级列策略", "kind": "工件", "one_line": "未过属性策略的属性返回 null", "criteria": "列级越权时该属性为 null", "source": "M2-N36"},
+    {"id": "T4.7.3", "parent": "T4.7", "title": "marking 与导出另判", "kind": "判据", "one_line": "可见要三条件同过，下载权限独立评估", "criteria": "导出路径另有授权判定", "source": "M2-N37"},
+    {"id": "T4.7.4", "parent": "T4.7", "title": "权限矩阵 S2-K3", "kind": "工件", "one_line": "角色、对象级、属性级、marking 四列", "criteria": "矩阵四列齐全且每行有角色", "source": "总纲 §3.3C"},
+    {"id": "T4.7.5", "parent": "T4.7", "title": "越权实测", "kind": "判据", "one_line": "多角色各测一次，越权应返回 null", "criteria": "三档越权测试有记录", "source": "M2-N18｜总纲 §3.3D 第9条"},
+
+    {"id": "T4.8.1", "parent": "T4.8", "title": "九条逐条留证", "kind": "判据", "one_line": "核心八条加权限一条，每条有证据指针", "criteria": "9/9 有证据指针", "source": "M2-N38｜总纲 §3.3D"},
+    {"id": "T4.8.2", "parent": "T4.8", "title": "三级权限各测一次", "kind": "判据", "one_line": "行、列、单元格各测一次才算过", "criteria": "三级各有一份测试输出", "source": "M2-N18｜总纲 §3.3D 第9条"},
+    {"id": "T4.8.3", "parent": "T4.8", "title": "验收记录 S2-K4", "kind": "工件", "one_line": "九条证据汇成一份验收记录", "criteria": "记录能逐条指回原始输出", "source": "总纲 §3.3C"},
+    {"id": "T4.8.4", "parent": "T4.8", "title": "九条进 T7 判据表", "kind": "判据", "one_line": "九条验收作为 T7 判据来源的一路", "criteria": "判据表含九条或其引用", "source": "T7.1.1｜M2-N18"},
+
+    {"id": "T4.9.1", "parent": "T4.9", "title": "四合一判据", "kind": "判据", "one_line": "数据、逻辑、动作、安全缺一即为退化", "criteria": "四项逐项指出落点或缺失", "source": "M2-N03"},
+    {"id": "T4.9.2", "parent": "T4.9", "title": "反模式九条自查", "kind": "反例", "one_line": "九类常见错法逐条自查，命中即返工", "criteria": "自查表有九条结果", "source": "M2-N39"},
+    {"id": "T4.9.3", "parent": "T4.9", "title": "写回路径与审计记录", "kind": "判据", "one_line": "至少一条写回路径并留审计记录", "criteria": "写回路径与审计记录各有一份", "source": "M2-N06"},
+    {"id": "T4.9.4", "parent": "T4.9", "title": "与语义层的分工", "kind": "概念", "one_line": "语义层管指标口径，本体管对象、动作与权限", "criteria": "能指出指标与动作各归哪层", "source": "M2-N40｜EXT-B §3"}
+  ],
+  "links": [
+    {"from": "T4.4.4.3", "to": "T4.4.4", "rel": "part", "note": "SHACL 是表示与约束分支的一支"},
+    {"from": "T4.4.4.6", "to": "T4.4.4", "rel": "gates", "note": "选型结论是表示与约束分支的放行条件"},
+    {"from": "T4.4.4.3.3", "to": "T4.4.4.1", "rel": "related", "note": "OWL 推理出隐含事实，SHACL 只校验显式三元组"},
+    {"from": "T4.4.4.3.5", "to": "T4.4.4.3.2", "rel": "anti", "note": "shape 无 target 时校验空转，占着校验名却没有违规"},
+    {"from": "T4.6.5", "to": "T6.2", "rel": "feeds", "note": "对象、链接、动作、函数四面注册为 T6.2 的工具"},
+    {"from": "T4.6.5.5", "to": "T6.8", "rel": "feeds", "note": "对象级与属性级策略约束 T6.8 权限与沙箱"},
+    {"from": "T4.6.5.5", "to": "T6.16", "rel": "feeds", "note": "角色到权限的映射进 T6.16 身份与会话"},
+    {"from": "T4.6.5.3", "to": "T6.18", "rel": "feeds", "note": "动作写回留痕进 T6.18 审计日志"},
+    {"from": "T4.7", "to": "T7.8", "rel": "feeds", "note": "三级权限测试与 T7.8 越权测试同一口径"},
+    {"from": "T4.8", "to": "T7.1.1", "rel": "feeds", "note": "九条验收是 T7.1.1 判据来源三路之一"},
+    {"from": "T4.5", "to": "T2.9", "rel": "requires", "note": "血缘回源依赖 T2.9 元数据与血缘"},
+    {"from": "T4.7", "to": "T2.11", "rel": "feeds", "note": "marking 与 T2.11 分类分级、PII 对齐"},
+    {"from": "T4.1", "to": "T3", "rel": "derives", "note": "T3 选到本体路线才进 T4.1 判定"},
+    {"from": "T4.9.4", "to": "T3.4", "rel": "related", "note": "语义层管指标口径，本体管对象、动作与权限"},
+    {"from": "T4.9.2", "to": "T4.4.2", "rel": "anti", "note": "uuid 或 rank 当主键是主键铁律的反例"}
+  ]
+}

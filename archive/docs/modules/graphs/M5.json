@@ -1,0 +1,660 @@
+{
+  "module": "M5",
+  "title": "部署",
+  "stage": "S5",
+  "stage_ref": "§3.6",
+  "reading_path": [
+    "M5-N01",
+    "M5-N02",
+    "M5-N03",
+    "M5-N04",
+    "M5-N05",
+    "M5-N06",
+    "M5-N07",
+    "M5-N08",
+    "M5-N09",
+    "M5-N10",
+    "M5-N11",
+    "M5-N12",
+    "M5-N13",
+    "M5-N14",
+    "M5-N15",
+    "M5-N16",
+    "M5-N17",
+    "M5-N18",
+    "M5-N19",
+    "M5-N20",
+    "M5-N21",
+    "M5-N22",
+    "M5-N23",
+    "M5-N24",
+    "M5-N25",
+    "M5-N26",
+    "M5-N27",
+    "M5-N28",
+    "M5-N29",
+    "M5-N30",
+    "M5-N31",
+    "M5-N32",
+    "M5-N33",
+    "M5-N34",
+    "M5-N35",
+    "M5-N36",
+    "M5-N37",
+    "M5-N38"
+  ],
+  "nodes": [
+    {
+      "id": "M5-N01",
+      "label": "交付边界定部署形态",
+      "layer": "L0",
+      "def": "数据能否出客户边界，先于技术选型定下形态",
+      "source": "稿E1 F1-1／F1-2；§2.6",
+      "state": "★"
+    },
+    {
+      "id": "M5-N02",
+      "label": "部署≠发布",
+      "layer": "L0",
+      "def": "部署是代码进生产，发布是功能对用户可见",
+      "source": "稿E2 F2-9；§2.6",
+      "state": "★"
+    },
+    {
+      "id": "M5-N03",
+      "label": "每客户一套实例",
+      "layer": "L0",
+      "def": "多客户环境下运维面随客户数增长",
+      "source": "稿E3 F3-8；§2.6",
+      "state": "★"
+    },
+    {
+      "id": "M5-N04",
+      "label": "SLO 是交易单位",
+      "layer": "L0",
+      "def": "用目标与错误预算把速度与稳定性放同一把尺",
+      "source": "稿E3 F3-1／F3-5",
+      "state": "★"
+    },
+    {
+      "id": "M5-N05",
+      "label": "形态按约束定",
+      "layer": "L1",
+      "def": "四问按序走，先命中先定，不按偏好选",
+      "source": "稿E1；§3.6D",
+      "state": "[推断]"
+    },
+    {
+      "id": "M5-N06",
+      "label": "发布三件套",
+      "layer": "L1",
+      "def": "蓝绿切流、金丝雀放量、特性开关，三者互补",
+      "source": "稿E2 F2-10～F2-12",
+      "state": "★"
+    },
+    {
+      "id": "M5-N07",
+      "label": "无 SLO 不灰度",
+      "layer": "L1",
+      "def": "没有目标值，灰度阈值与自动回滚无从判定",
+      "source": "稿E2 F2-12",
+      "state": "★"
+    },
+    {
+      "id": "M5-N08",
+      "label": "四信号可切片",
+      "layer": "L1",
+      "def": "trace／metrics／logs／eval 齐备，按租户／会话切",
+      "source": "稿E3 F3-6／F3-8",
+      "state": "★"
+    },
+    {
+      "id": "M5-N09",
+      "label": "回滚路径前置",
+      "layer": "L1",
+      "def": "每条发布策略先写回滚路径，并演过一次",
+      "source": "稿E7；§2.6",
+      "state": "[推断]"
+    },
+    {
+      "id": "M5-N10",
+      "label": "五类失败模式",
+      "layer": "L1",
+      "def": "部署段的失败都可追到形态、阈值、开关或值守",
+      "source": "稿E7；§3.6E",
+      "state": "★"
+    },
+    {
+      "id": "M5-N11",
+      "label": "上线门",
+      "layer": "L2",
+      "def": "判据全过、越权测过、形态与值班已定才进部署",
+      "source": "§2.6 入口；§5.2",
+      "state": "[推断]"
+    },
+    {
+      "id": "M5-N12",
+      "label": "定形态",
+      "layer": "L2",
+      "def": "走完四问，定下形态与运维面归属",
+      "source": "稿E1；§3.6B 步1",
+      "state": "[推断]"
+    },
+    {
+      "id": "M5-N13",
+      "label": "选发布策略",
+      "layer": "L2",
+      "def": "五类里选，每条带回滚路径与开关清单",
+      "source": "稿E2；§3.6B 步2",
+      "state": "★"
+    },
+    {
+      "id": "M5-N14",
+      "label": "上可观测",
+      "layer": "L2",
+      "def": "按信号表落采集对象，LLM 运行加附加项",
+      "source": "稿E3；§3.6B 步3",
+      "state": "★"
+    },
+    {
+      "id": "M5-N15",
+      "label": "定 SLO 与预算",
+      "layer": "L2",
+      "def": "定 SLI、目标值、统计周期与预算策略",
+      "source": "稿E3；§3.6B 步4",
+      "state": "★"
+    },
+    {
+      "id": "M5-N16",
+      "label": "回滚演练",
+      "layer": "L2",
+      "def": "真回滚一次，记下用时与结果",
+      "source": "§3.6B 步5",
+      "state": "[推断]"
+    },
+    {
+      "id": "M5-N17",
+      "label": "灰度阈值与判定",
+      "layer": "L2",
+      "def": "阈值与自动回滚触发写进配置",
+      "source": "稿E2；§3.6B 步6",
+      "state": "★"
+    },
+    {
+      "id": "M5-N18",
+      "label": "Runbook 初稿",
+      "layer": "L2",
+      "def": "告警→判据→动作→升级，每条告警有下一步",
+      "source": "稿E5；§3.6B 步7–8",
+      "state": "[推断]"
+    },
+    {
+      "id": "M5-N19",
+      "label": "渠道与浸泡期",
+      "layer": "L2",
+      "def": "版本按渠道逐级晋升，泡够且健康才升格",
+      "source": "稿E1 F1-4；§3.6E",
+      "state": "★"
+    },
+    {
+      "id": "M5-N20",
+      "label": "S5-K1 形态决策",
+      "layer": "L3",
+      "def": "约束｜形态｜运维面归属｜升级方式",
+      "source": "§3.6C",
+      "state": "[推断]"
+    },
+    {
+      "id": "M5-N21",
+      "label": "S5-K2 发布计划",
+      "layer": "L3",
+      "def": "策略｜回滚路径｜灰度阈值｜开关清单",
+      "source": "§3.6C",
+      "state": "★"
+    },
+    {
+      "id": "M5-N22",
+      "label": "S5-K3 SLO 表",
+      "layer": "L3",
+      "def": "SLI｜目标｜错误预算｜统计周期",
+      "source": "§3.6C",
+      "state": "★"
+    },
+    {
+      "id": "M5-N23",
+      "label": "S5-K4 可观测看板",
+      "layer": "L3",
+      "def": "四信号看板，可按租户／会话切",
+      "source": "§3.6C",
+      "state": "★"
+    },
+    {
+      "id": "M5-N24",
+      "label": "S5-K5 Runbook 初稿",
+      "layer": "L3",
+      "def": "告警→判据→动作→升级＋演练记录",
+      "source": "§3.6C",
+      "state": "★"
+    },
+    {
+      "id": "M5-N25",
+      "label": "形态四问",
+      "layer": "L4",
+      "def": "出界否→公网否→值班谁担→能否独立版本",
+      "source": "稿E1",
+      "state": "[推断]"
+    },
+    {
+      "id": "M5-N26",
+      "label": "形态表五档",
+      "layer": "L4",
+      "def": "SaaS／VPC／私有化／气隙／边缘，各带归属与升级",
+      "source": "稿E1（[推断]）",
+      "state": "[推断]"
+    },
+    {
+      "id": "M5-N27",
+      "label": "发布策略表",
+      "layer": "L4",
+      "def": "五类策略各写改什么、回滚速度、前提",
+      "source": "稿E2",
+      "state": "★"
+    },
+    {
+      "id": "M5-N28",
+      "label": "观测四信号表",
+      "layer": "L4",
+      "def": "每信号写采集对象与 LLM 附加列",
+      "source": "稿E3",
+      "state": "★"
+    },
+    {
+      "id": "M5-N29",
+      "label": "错误预算策略",
+      "layer": "L4",
+      "def": "预算内照常发布，超支冻结功能发布",
+      "source": "稿E F3-9；SRE Workbook",
+      "state": "★"
+    },
+    {
+      "id": "M5-N30",
+      "label": "事故与复盘",
+      "layer": "L4",
+      "def": "on-call、应急响应、无指责复盘并全组织分享",
+      "source": "稿E F3-3～F3-5",
+      "state": "★"
+    },
+    {
+      "id": "M5-N31",
+      "label": "成本归因四维",
+      "layer": "L4",
+      "def": "租户→用例→会话→单次，token 与延迟同账",
+      "source": "稿E3（[推断]）",
+      "state": "[推断]"
+    },
+    {
+      "id": "M5-N32",
+      "label": "DORA 五指标",
+      "layer": "L4",
+      "def": "吞吐三项＋不稳定两项，量交付效能",
+      "source": "稿E F2-4；dora.dev",
+      "state": "★"
+    },
+    {
+      "id": "M5-N33",
+      "label": "12-Factor 十二项",
+      "layer": "L4",
+      "def": "构建／发布／运行分离等十二条基线",
+      "source": "稿E F2-1／F2-2",
+      "state": "★"
+    },
+    {
+      "id": "M5-N34",
+      "label": "expand-contract",
+      "layer": "L4",
+      "def": "先加列后删列，代码与库表解耦",
+      "source": "稿E E2（【记】）",
+      "state": "【记】"
+    },
+    {
+      "id": "M5-N35",
+      "label": "Apollo 晋升管线",
+      "layer": "L4",
+      "def": "渠道＋浸泡＋健康阈值，超阈即召回并可回蓝",
+      "source": "稿E F1-4；Palantir 文档",
+      "state": "★"
+    },
+    {
+      "id": "M5-N36",
+      "label": "OTel GenAI 语义约定",
+      "layer": "L4",
+      "def": "gen_ai.* 统一命名，token 与模型名可对齐",
+      "source": "OTel semconv",
+      "state": "★"
+    },
+    {
+      "id": "M5-N37",
+      "label": "渐进式交付工具",
+      "layer": "L4",
+      "def": "Argo Rollouts／Flagger 做金丝雀分析与自动回滚",
+      "source": "二手对比 2026-03",
+      "state": "★"
+    },
+    {
+      "id": "M5-N38",
+      "label": "DORA 2024 AI 双面效应",
+      "layer": "L4",
+      "def": "AI 采用提升个体产出，同时压低交付稳定性",
+      "source": "dora.dev 2024",
+      "state": "★"
+    }
+  ],
+  "edges": [
+    {
+      "from": "M5-N01",
+      "rel": "derives",
+      "to": "M5-N05",
+      "note": "边界定形态，四问先问数据"
+    },
+    {
+      "from": "M5-N02",
+      "rel": "derives",
+      "to": "M5-N06",
+      "note": "两者分离才需开关化发布"
+    },
+    {
+      "from": "M5-N02",
+      "rel": "derives",
+      "to": "M5-N09",
+      "note": "可回滚才敢把代码放进生产"
+    },
+    {
+      "from": "M5-N03",
+      "rel": "derives",
+      "to": "M5-N08",
+      "note": "每客户实例要求按租户切片"
+    },
+    {
+      "from": "M5-N04",
+      "rel": "derives",
+      "to": "M5-N07",
+      "note": "用预算约束发布节奏"
+    },
+    {
+      "from": "M5-N05",
+      "rel": "derives",
+      "to": "M5-N12",
+      "note": "顺序判定落成动作"
+    },
+    {
+      "from": "M5-N06",
+      "rel": "derives",
+      "to": "M5-N13",
+      "note": "三件套拆进策略表"
+    },
+    {
+      "from": "M5-N07",
+      "rel": "requires",
+      "to": "M5-N15",
+      "note": "先有 SLO 再谈灰度"
+    },
+    {
+      "from": "M5-N08",
+      "rel": "derives",
+      "to": "M5-N14",
+      "note": "原则落成采集配置"
+    },
+    {
+      "from": "M5-N09",
+      "rel": "derives",
+      "to": "M5-N16",
+      "note": "演练是回滚路径的证据"
+    },
+    {
+      "from": "M5-N09",
+      "rel": "requires",
+      "to": "M5-N13",
+      "note": "策略须带回滚路径"
+    },
+    {
+      "from": "M5-N10",
+      "rel": "anti",
+      "to": "M5-N02",
+      "note": "把部署当发布→只能整版回滚"
+    },
+    {
+      "from": "M5-N10",
+      "rel": "anti",
+      "to": "M5-N08",
+      "note": "无租户切片→账单与延迟同爆"
+    },
+    {
+      "from": "M5-N10",
+      "rel": "anti",
+      "to": "M5-N17",
+      "note": "无阈值→灰度形同虚设"
+    },
+    {
+      "from": "M5-N10",
+      "rel": "anti",
+      "to": "M5-N18",
+      "note": "无 Runbook→凌晨无人知挂哪"
+    },
+    {
+      "from": "M5-N10",
+      "rel": "anti",
+      "to": "M5-N19",
+      "note": "无渠道→每客户 fork 人肉升级"
+    },
+    {
+      "from": "M5-N38",
+      "rel": "feeds",
+      "to": "M5-N10",
+      "note": "AI 采用升、稳定性降，入风险清单"
+    },
+    {
+      "from": "M5-N11",
+      "rel": "gates",
+      "to": "M5-N12",
+      "note": "验证通过才进入部署"
+    },
+    {
+      "from": "M5-N11",
+      "rel": "requires",
+      "to": "M5-N20",
+      "note": "形态与值班归属已定才过门"
+    },
+    {
+      "from": "M5-N11",
+      "rel": "requires",
+      "to": "M4-N20",
+      "note": "上线门评审与签收在 M4"
+    },
+    {
+      "from": "M5-N12",
+      "rel": "feeds",
+      "to": "M5-N20",
+      "note": "四问结论落成工件"
+    },
+    {
+      "from": "M5-N12",
+      "rel": "feeds",
+      "to": "M5-N13",
+      "note": "形态定完再选策略"
+    },
+    {
+      "from": "M5-N13",
+      "rel": "feeds",
+      "to": "M5-N21",
+      "note": "策略与回滚路径入计划"
+    },
+    {
+      "from": "M5-N13",
+      "rel": "requires",
+      "to": "M5-N17",
+      "note": "灰度要阈值与判定"
+    },
+    {
+      "from": "M5-N13",
+      "rel": "requires",
+      "to": "M5-N19",
+      "note": "升级走渠道与浸泡期"
+    },
+    {
+      "from": "M5-N14",
+      "rel": "feeds",
+      "to": "M5-N23",
+      "note": "采集配置落成看板"
+    },
+    {
+      "from": "M5-N15",
+      "rel": "feeds",
+      "to": "M5-N22",
+      "note": "SLO 定义落表"
+    },
+    {
+      "from": "M5-N15",
+      "rel": "feeds",
+      "to": "M5-N17",
+      "note": "目标值供灰度判定"
+    },
+    {
+      "from": "M5-N15",
+      "rel": "requires",
+      "to": "M5-N14",
+      "note": "没有观测口径定不出 SLI"
+    },
+    {
+      "from": "M5-N16",
+      "rel": "evidences",
+      "to": "M5-N09",
+      "note": "演练记录证明可回滚"
+    },
+    {
+      "from": "M5-N16",
+      "rel": "feeds",
+      "to": "M5-N24",
+      "note": "演练记录入 Runbook"
+    },
+    {
+      "from": "M5-N17",
+      "rel": "feeds",
+      "to": "M5-N21",
+      "note": "阈值与开关进发布计划"
+    },
+    {
+      "from": "M5-N18",
+      "rel": "feeds",
+      "to": "M5-N24",
+      "note": "初稿即 S5-K5"
+    },
+    {
+      "from": "M5-N19",
+      "rel": "feeds",
+      "to": "M5-N21",
+      "note": "渠道与浸泡字段入计划"
+    },
+    {
+      "from": "M5-N25",
+      "rel": "feeds",
+      "to": "M5-N12",
+      "note": "四问按序命中即定"
+    },
+    {
+      "from": "M5-N26",
+      "rel": "feeds",
+      "to": "M5-N25",
+      "note": "形态表供四问对照"
+    },
+    {
+      "from": "M5-N27",
+      "rel": "feeds",
+      "to": "M5-N13",
+      "note": "策略表供选型对照"
+    },
+    {
+      "from": "M5-N28",
+      "rel": "feeds",
+      "to": "M5-N14",
+      "note": "信号表即采集清单"
+    },
+    {
+      "from": "M5-N29",
+      "rel": "feeds",
+      "to": "M5-N15",
+      "note": "预算策略随 SLO 一起定"
+    },
+    {
+      "from": "M5-N29",
+      "rel": "feeds",
+      "to": "M5-N17",
+      "note": "超支即冻结发布"
+    },
+    {
+      "from": "M5-N30",
+      "rel": "feeds",
+      "to": "M5-N18",
+      "note": "升级路径与复盘经验入 Runbook"
+    },
+    {
+      "from": "M5-N31",
+      "rel": "feeds",
+      "to": "M5-N28",
+      "note": "看板要租户级 token 成本列"
+    },
+    {
+      "from": "M5-N32",
+      "rel": "evidences",
+      "to": "M5-N19",
+      "note": "渠道与节奏的效能用 DORA 量"
+    },
+    {
+      "from": "M5-N32",
+      "rel": "feeds",
+      "to": "M5-N15",
+      "note": "交付效能与 SLO 同度量口径"
+    },
+    {
+      "from": "M5-N33",
+      "rel": "evidences",
+      "to": "M5-N02",
+      "note": "build／release／run 分离是源头"
+    },
+    {
+      "from": "M5-N34",
+      "rel": "feeds",
+      "to": "M5-N27",
+      "note": "滚动前提为库表新旧兼容"
+    },
+    {
+      "from": "M5-N35",
+      "rel": "evidences",
+      "to": "M5-N19",
+      "note": "渠道＋浸泡＋健康阈值的官方实现"
+    },
+    {
+      "from": "M5-N35",
+      "rel": "feeds",
+      "to": "M5-N21",
+      "note": "渠道与浸泡字段写入发布计划"
+    },
+    {
+      "from": "M5-N36",
+      "rel": "evidences",
+      "to": "M5-N28",
+      "note": "gen_ai.* 字段以该注册表为准"
+    },
+    {
+      "from": "M5-N37",
+      "rel": "evidences",
+      "to": "M5-N17",
+      "note": "自动分析与回滚的开源实现"
+    },
+    {
+      "from": "M5-N38",
+      "rel": "evidences",
+      "to": "M5-N04",
+      "note": "稳定性被压低时更需预算约束"
+    }
+  ]
+}

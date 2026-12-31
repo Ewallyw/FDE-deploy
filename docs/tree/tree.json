@@ -1,0 +1,7827 @@
+{
+ "tree": "FDE部署-树状图谱",
+ "date": "2026-12-31",
+ "root": "FDE",
+ "dive": {
+  "round": "2026-12-31 深挖合并 + RV3 修订",
+  "fragments": 5,
+  "fragment_nodes": 516,
+  "nodes_before": 128,
+  "nodes_added": 1,
+  "nodes_after": 647,
+  "links": 191,
+  "rv3_added": 14,
+  "rv3_flattened": 12
+ },
+ "nodes": [
+  {
+   "id": "FDE",
+   "parent": null,
+   "title": "FDE 部署树（外证修正版）",
+   "kind": "概念",
+   "one_line": "从一句模糊痛点到可运行、可验收、可移交的生产系统",
+   "criteria": "T0–T9 十段各有出口判据，且每个顶层节点可下钻到一级子节点",
+   "source": "总纲 §0 一屏｜EXT-A §0",
+   "state": "★"
+  },
+  {
+   "id": "T0",
+   "parent": "FDE",
+   "title": "入场",
+   "kind": "阶段",
+   "one_line": "把合作意向变成被授权、有边界、可验收的框架",
+   "criteria": "业务 Owner 可点名；范围一句；成功标准初稿；三圈各≥1；访问已提交",
+   "source": "总纲 §2.1｜总纲 §3.1｜EXT-A §2 行1",
+   "state": "★"
+  },
+  {
+   "id": "T1",
+   "parent": "FDE",
+   "title": "咨询",
+   "kind": "阶段",
+   "one_line": "把「效率低」逼成可证伪的问题与带停止判据的试点",
+   "criteria": "稿B8 五条判据全过；试点章程含停止判据与 Owner 签名位",
+   "source": "总纲 §2.2｜总纲 §3.2｜EXT-A §3.1",
+   "state": "★"
+  },
+  {
+   "id": "T2",
+   "parent": "FDE",
+   "title": "数据治理",
+   "kind": "闸",
+   "one_line": "用例定后、动手前的就绪闸，不是独立阶段",
+   "criteria": "S1-K4 每个数据集有结论；可用≥1 才放行；需治理项有治或弃的裁决",
+   "source": "总纲 §2.3 入口条件｜EXT-A §3.1｜EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T3",
+   "parent": "FDE",
+   "title": "中间层方案选择",
+   "kind": "决策",
+   "one_line": "按问题类型与 schema 复杂度选零层、一层或多层",
+   "criteria": "三问先答；选定候选写适用条件与否决理由；可读可审计为底线",
+   "source": "EXT-A §3.2｜EXT-B §3",
+   "state": "★"
+  },
+  {
+   "id": "T4",
+   "parent": "FDE",
+   "title": "本体建模",
+   "kind": "阶段",
+   "one_line": "可选段：要可查、可写、带权限与审计时才建本体",
+   "criteria": "触发判据成立才进；进则九条验收有证，三级权限各测一次",
+   "source": "总纲 §2.3｜总纲 §3.3｜EXT-A §3.3",
+   "state": "★"
+  },
+  {
+   "id": "T5",
+   "parent": "FDE",
+   "title": "AI 应用形式",
+   "kind": "决策",
+   "one_line": "能力形态与交付形态两轴选，每升一档写「确有必要」",
+   "criteria": "形态决定记录有任务特征、候选、选定与升级理由",
+   "source": "总纲 §3.4B 第1步｜EXT-A §1.4",
+   "state": "★"
+  },
+  {
+   "id": "T6",
+   "parent": "FDE",
+   "title": "应用内部构成",
+   "kind": "概念",
+   "one_line": "agent harness 十二件加应用层八件，合成可运行系统",
+   "criteria": "harness 十二件逐件有落点或标不适用；应用层八件每件有验收",
+   "source": "总纲 §3.4｜EXT-B §2",
+   "state": "★"
+  },
+  {
+   "id": "T7",
+   "parent": "FDE",
+   "title": "验证",
+   "kind": "阶段",
+   "one_line": "验收标准前移到构建前，离线回归加影子运行与上线签核",
+   "criteria": "判据逐条有证；离线回归可复跑；三级越权过；签核单有签字",
+   "source": "总纲 §3.5｜EXT-A §1.1 步05、07、08、10、11",
+   "state": "★"
+  },
+  {
+   "id": "T8",
+   "parent": "FDE",
+   "title": "部署",
+   "kind": "阶段",
+   "one_line": "部署不等于发布：形态、策略、可观测、SLO 与回滚",
+   "criteria": "SLO 已定；回滚演过一次；灰度有阈值与自动判定；Runbook 演练过",
+   "source": "总纲 §3.6｜EXT-A §1.1 步09、12",
+   "state": "★"
+  },
+  {
+   "id": "T9",
+   "parent": "FDE",
+   "title": "移交与扩展",
+   "kind": "阶段",
+   "one_line": "责任签字才叫移交，现场成果进平台才叫扩展",
+   "criteria": "六件签字在档；接方值守一次；指定 owner 与人审递减表；首个模板入库",
+   "source": "总纲 §3.7｜EXT-A §1.1 步13｜EXT-A §0 缺3",
+   "state": "★"
+  },
+  {
+   "id": "T0.1",
+   "parent": "T0",
+   "title": "点名业务 Owner",
+   "kind": "方法",
+   "one_line": "从委托联系人问到谁验收、谁定成败",
+   "criteria": "能写出姓名、职务、验收权",
+   "source": "总纲 §3.1B 步1｜M0-N13",
+   "state": "★"
+  },
+  {
+   "id": "T0.2",
+   "parent": "T0",
+   "title": "三圈干系人扫描",
+   "kind": "方法",
+   "one_line": "Sponsors／Users／Gatekeepers 各≥1",
+   "criteria": "三圈各有姓名与关注点",
+   "source": "M0-N14｜M0-N28",
+   "state": "★"
+  },
+  {
+   "id": "T0.3",
+   "parent": "T0",
+   "title": "目标一句与非目标三条",
+   "kind": "工件",
+   "one_line": "S0-K1 范围行，改范围先改卡",
+   "criteria": "非目标逐条可判「不做」",
+   "source": "M0-N15｜M0-N22",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.4",
+   "parent": "T0",
+   "title": "成功标准初稿",
+   "kind": "工件",
+   "one_line": "指标名＋基线待测，写在约定卡第 5 字段",
+   "criteria": "≥1 个可量化指标",
+   "source": "M0-N16｜总纲 §3.1C",
+   "state": "★"
+  },
+  {
+   "id": "T0.5",
+   "parent": "T0",
+   "title": "里程碑与首交日",
+   "kind": "工件",
+   "one_line": "3–5 个里程碑，每个 2–4 周，首个≤2 周",
+   "criteria": "每个里程碑有日期、产物与判定",
+   "source": "M0-N17｜M0-N31",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.6",
+   "parent": "T0",
+   "title": "访问权限清单与升级路径",
+   "kind": "工件",
+   "one_line": "八类访问项逐项写范围与升级人",
+   "criteria": "八类每项有范围与升级人",
+   "source": "M0-N18｜总纲 §3.1C",
+   "state": "★"
+  },
+  {
+   "id": "T0.7",
+   "parent": "T0",
+   "title": "约定卡定稿留 Owner 确认",
+   "kind": "工件",
+   "one_line": "书面回复留档方算定稿",
+   "criteria": "Owner 首次认可有留痕",
+   "source": "M0-N21｜M0-N33",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.1",
+   "parent": "T1",
+   "title": "发现：访谈 5–8 名一线",
+   "kind": "方法",
+   "one_line": "每人 30–45 分钟，覆盖≥3 个角色",
+   "criteria": "≥5 份记录，≥3 角色",
+   "source": "M1-N16｜总纲 §3.2C",
+   "state": "★"
+  },
+  {
+   "id": "T1.2",
+   "parent": "T1",
+   "title": "现场走流程与事件时间线",
+   "kind": "方法",
+   "one_line": "走一遍真实流程，贴事件耗时与出错点",
+   "criteria": "≥3 个带数字的痛点",
+   "source": "M1-N17｜M1-N26",
+   "state": "★"
+  },
+  {
+   "id": "T1.3",
+   "parent": "T1",
+   "title": "定框：一句话问题与四校验",
+   "kind": "工件",
+   "one_line": "角色可点名／场景可枚举／有单位／数值有出处",
+   "criteria": "四校验全过",
+   "source": "M1-N18｜M1-N34",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.4",
+   "parent": "T1",
+   "title": "假设树与 MECE 检验",
+   "kind": "方法",
+   "one_line": "L2 互斥穷尽支＋L3 可证伪假设",
+   "criteria": "过互斥与穷尽检验",
+   "source": "M1-N19｜M1-N35",
+   "state": "★"
+  },
+  {
+   "id": "T1.5",
+   "parent": "T1",
+   "title": "价值账：baseline 对 baseline",
+   "kind": "工件",
+   "one_line": "基线数字＋三档＋最差档",
+   "criteria": "有基线数字、三档与最差档",
+   "source": "M1-N21｜M1-N29",
+   "state": "★"
+  },
+  {
+   "id": "T1.6",
+   "parent": "T1",
+   "title": "五维用例评分矩阵",
+   "kind": "工件",
+   "one_line": "≥2 候选＋通过线，任一维≤2 标待补",
+   "criteria": "有排序与通过线判定",
+   "source": "M1-N20｜M1-N30",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.7",
+   "parent": "T1",
+   "title": "数据就绪审计（交 T2 闸）",
+   "kind": "工件",
+   "one_line": "逐数据集打可用／需治理／不可用",
+   "criteria": "每个数据集有结论，可用≥1",
+   "source": "M1-N22｜M1-N28",
+   "state": "★"
+  },
+  {
+   "id": "T1.8",
+   "parent": "T1",
+   "title": "试点章程：指标表＋停止判据",
+   "kind": "工件",
+   "one_line": "指标、阈值、停止判据、Owner 签名位",
+   "criteria": "含停止判据与签名位",
+   "source": "M1-N23｜M1-N31",
+   "state": "★"
+  },
+  {
+   "id": "T1.9",
+   "parent": "T1",
+   "title": "上线后新闻稿＋FAQ",
+   "kind": "工件",
+   "one_line": "一页写清上线后变化与做不到什么",
+   "criteria": "1 页内，FAQ≥5 问",
+   "source": "M1-N24｜M1-N32",
+   "state": "★"
+  },
+  {
+   "id": "T2.1",
+   "parent": "T2",
+   "title": "治理与决策权",
+   "kind": "角色",
+   "one_line": "谁定口径、谁负责、谁批",
+   "criteria": "每个数据集有 Owner 与审批人",
+   "source": "EXT-B §4 治理行",
+   "state": "★"
+  },
+  {
+   "id": "T2.2",
+   "parent": "T2",
+   "title": "数据架构、建模与设计",
+   "kind": "概念",
+   "one_line": "实体、属性、关系画了没有",
+   "criteria": "目标实体有图或有表",
+   "source": "EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.3",
+   "parent": "T2",
+   "title": "存储与操作",
+   "kind": "概念",
+   "one_line": "在哪存、可用性、性能",
+   "criteria": "有落库位置与刷新频率",
+   "source": "EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.4",
+   "parent": "T2",
+   "title": "数据安全",
+   "kind": "概念",
+   "one_line": "认证、访问控制、敏感信息保护",
+   "criteria": "访问按角色可验",
+   "source": "EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.5",
+   "parent": "T2",
+   "title": "集成与互操作",
+   "kind": "概念",
+   "one_line": "外部系统走批量还是实时接口",
+   "criteria": "每个源有接口与频率",
+   "source": "EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.6",
+   "parent": "T2",
+   "title": "文档与内容管理",
+   "kind": "概念",
+   "one_line": "文件与非结构化数据的归口",
+   "criteria": "每类文件有归口与脱敏人",
+   "source": "EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.7",
+   "parent": "T2",
+   "title": "参考与主数据",
+   "kind": "概念",
+   "one_line": "客户／产品／供应商的唯一版本",
+   "criteria": "主数据有唯一版本来源",
+   "source": "EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.8",
+   "parent": "T2",
+   "title": "数据仓库与 BI",
+   "kind": "概念",
+   "one_line": "报表与指标从哪出",
+   "criteria": "每个指标有出处",
+   "source": "EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.9",
+   "parent": "T2",
+   "title": "元数据与血缘",
+   "kind": "概念",
+   "one_line": "字段到仪表盘能否追溯",
+   "criteria": "抽查一条血缘可回源",
+   "source": "EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.10",
+   "parent": "T2",
+   "title": "数据质量：六维与阈值",
+   "kind": "判据",
+   "one_line": "无阈值的规则不成立，每张表有阈值",
+   "criteria": "每张表有阈值与监控人",
+   "source": "EXT-B §4 数据质量行",
+   "state": "★"
+  },
+  {
+   "id": "T2.11",
+   "parent": "T2",
+   "title": "分类分级与 PII",
+   "kind": "判据",
+   "one_line": "哪些列禁入上下文与日志",
+   "criteria": "PII 列有清单与禁入规则",
+   "source": "EXT-B §4 分类分级行",
+   "state": "★"
+  },
+  {
+   "id": "T2.12",
+   "parent": "T2",
+   "title": "AI 应用风险：OWASP LLM",
+   "kind": "判据",
+   "one_line": "注入、PII 泄露、向量库弱点",
+   "criteria": "五条已核风险各有落点",
+   "source": "EXT-B §4 OWASP LLM Top 10",
+   "state": "★"
+  },
+  {
+   "id": "T3.1",
+   "parent": "T3",
+   "title": "选型三问",
+   "kind": "方法",
+   "one_line": "三问：问的是指标、实体关系还是文档；schema 几层；要否确定性口径",
+   "criteria": "三问各有答案才允许进入候选，缺一问就不得选型",
+   "source": "EXT-B §3",
+   "state": "★"
+  },
+  {
+   "id": "T3.2",
+   "parent": "T3",
+   "title": "直连（text-to-SQL／API 直查）",
+   "kind": "概念",
+   "one_line": "schema 简单、单表、问题可枚举",
+   "criteria": "schema 单表且问题可枚举才合格；多表 join 失败即改选",
+   "source": "EXT-B §3 已核",
+   "state": "★"
+  },
+  {
+   "id": "T3.3",
+   "parent": "T3",
+   "title": "SQL 视图／宽表",
+   "kind": "概念",
+   "one_line": "查询模式有限、口径已稳定",
+   "criteria": "【记】线索：查询模式可枚举且近期不需新增视图；须试跑立证",
+   "source": "EXT-B §3 【记】",
+   "state": "【记】"
+  },
+  {
+   "id": "T3.4",
+   "parent": "T3",
+   "title": "语义层 metrics layer",
+   "kind": "概念",
+   "one_line": "指标口径分叉、要确定性 SQL 与治理",
+   "criteria": "指标口径有分叉且要求确定性 SQL 与可审计才合格",
+   "source": "EXT-B §3 已核",
+   "state": "★"
+  },
+  {
+   "id": "T3.5",
+   "parent": "T3",
+   "title": "本体＋映射（OWL/RDF、OBDA）",
+   "kind": "概念",
+   "one_line": "高 schema 复杂度、多表 join、跨域、需推理",
+   "criteria": "多表 join 或跨域且有人维护本体才合格",
+   "source": "EXT-B §3 已核",
+   "state": "★"
+  },
+  {
+   "id": "T3.6",
+   "parent": "T3",
+   "title": "知识图谱／GraphRAG",
+   "kind": "概念",
+   "one_line": "跨文档、答案是实体关系与多跳",
+   "criteria": "答案为实体多跳关系且有可抽取语料才合格",
+   "source": "EXT-B §3 已核二手",
+   "state": "★"
+  },
+  {
+   "id": "T3.7",
+   "parent": "T3",
+   "title": "向量 RAG（chunk＋embedding＋重排）",
+   "kind": "概念",
+   "one_line": "语料为非结构化文档、无稳定 schema",
+   "criteria": "语料无稳定 schema 且已有评测集兜底才合格",
+   "source": "EXT-B §3 已核",
+   "state": "★"
+  },
+  {
+   "id": "T3.8",
+   "parent": "T3",
+   "title": "规则表／决策表",
+   "kind": "概念",
+   "one_line": "规则可枚举、要确定性、要审计",
+   "criteria": "【记】线索：规则可枚举且要确定性、可审计；须试跑立证",
+   "source": "EXT-B §3 【记】",
+   "state": "【记】"
+  },
+  {
+   "id": "T3.9",
+   "parent": "T3",
+   "title": "上下文层 context layer",
+   "kind": "概念",
+   "one_line": "语义层之上放术语、血缘、治理策略供 agent 读",
+   "criteria": "已有语义层且需把术语与血缘喂给 agent 才合格；与会话级上下文不同",
+   "source": "EXT-B §3 已核",
+   "state": "★"
+  },
+  {
+   "id": "T4.1",
+   "parent": "T4",
+   "title": "可选性判定：要不要本体",
+   "kind": "判据",
+   "one_line": "要可查、可写、带权限与审计时才是刚需",
+   "criteria": "写出必须或可不必的判断与依据",
+   "source": "EXT-A §3.3｜M2-N06",
+   "state": "★"
+  },
+  {
+   "id": "T4.2",
+   "parent": "T4",
+   "title": "定决策倒推对象清单",
+   "kind": "方法",
+   "one_line": "每个决策对得上≥1 个对象",
+   "criteria": "决策到对象的映射表非空",
+   "source": "M2-N12",
+   "state": "★"
+  },
+  {
+   "id": "T4.3",
+   "parent": "T4",
+   "title": "复用优先：查现有本体",
+   "kind": "方法",
+   "one_line": "能复用不新建，记复用记录",
+   "criteria": "重复对象为 0",
+   "source": "M2-N13",
+   "state": "★"
+  },
+  {
+   "id": "T4.4",
+   "parent": "T4",
+   "title": "占位起草与 id 主键铁律",
+   "kind": "工件",
+   "one_line": "只放主键与最少属性；id 为 string 天然唯一",
+   "criteria": "对象草案有 id string 列",
+   "source": "M2-N14｜M2-N28",
+   "state": "★"
+  },
+  {
+   "id": "T4.5",
+   "parent": "T4",
+   "title": "接数据主链路",
+   "kind": "方法",
+   "one_line": "源系统→连接器→数据集→转换→本体，血缘可回源",
+   "criteria": "血缘可回源，有 schedule",
+   "source": "M2-N15｜M2-N34",
+   "state": "★"
+  },
+  {
+   "id": "T4.6",
+   "parent": "T4",
+   "title": "链接、动作与函数",
+   "kind": "工件",
+   "one_line": "动作带 submission criteria，非法输入被拒",
+   "criteria": "合法与非法输入各试一次",
+   "source": "M2-N16",
+   "state": "★"
+  },
+  {
+   "id": "T4.7",
+   "parent": "T4",
+   "title": "权限：对象级＋属性级",
+   "kind": "工件",
+   "one_line": "行级与列级策略加 marking",
+   "criteria": "多角色实测越权返回 null",
+   "source": "M2-N17｜总纲 §3.3C",
+   "state": "★"
+  },
+  {
+   "id": "T4.8",
+   "parent": "T4",
+   "title": "九条验收",
+   "kind": "判据",
+   "one_line": "核心八条加权限一条，逐条留证",
+   "criteria": "9/9 有证",
+   "source": "M2-N18｜M2-N38",
+   "state": "★"
+  },
+  {
+   "id": "T4.9",
+   "parent": "T4",
+   "title": "本体不是语义层：边界与反例",
+   "kind": "反例",
+   "one_line": "只读语义层不等于本体，要能写回并审计",
+   "criteria": "能指出写回路径与审计记录",
+   "source": "M2-N03｜M2-N39",
+   "state": "★"
+  },
+  {
+   "id": "T5.1",
+   "parent": "T5",
+   "title": "单次调用",
+   "kind": "概念",
+   "one_line": "一问一答，无状态无工具",
+   "criteria": "说清为何不需要工具与循环",
+   "source": "EXT-A §1.4",
+   "state": "★"
+  },
+  {
+   "id": "T5.2",
+   "parent": "T5",
+   "title": "workflow（预定义代码路径）",
+   "kind": "概念",
+   "one_line": "路径可提前写死的优先用它",
+   "criteria": "代码路径可枚举",
+   "source": "EXT-A §1.4",
+   "state": "★"
+  },
+  {
+   "id": "T5.3",
+   "parent": "T5",
+   "title": "agent（模型自定流程与工具）",
+   "kind": "概念",
+   "one_line": "流程无法预写时才交给模型",
+   "criteria": "写了一条「确有必要」",
+   "source": "EXT-A §1.4｜M3-N30",
+   "state": "【记】"
+  },
+  {
+   "id": "T5.4",
+   "parent": "T5",
+   "title": "skill 包",
+   "kind": "概念",
+   "one_line": "指令、脚本、资源的目录，可被发现与动态加载",
+   "criteria": "skill 有说明与触发条件",
+   "source": "EXT-A §1.4 K",
+   "state": "★"
+  },
+  {
+   "id": "T5.5",
+   "parent": "T5",
+   "title": "内嵌 copilot",
+   "kind": "概念",
+   "one_line": "嵌进现有系统，采纳对象是使用习惯",
+   "criteria": "选定后写出集成位与权限",
+   "source": "EXT-A §1.4 M",
+   "state": "★"
+  },
+  {
+   "id": "T5.6",
+   "parent": "T5",
+   "title": "独立全栈应用",
+   "kind": "概念",
+   "one_line": "自带前后端与库的完整应用",
+   "criteria": "明确归属 T6 应用层范围",
+   "source": "EXT-A §1.4 归纳",
+   "state": "★"
+  },
+  {
+   "id": "T5.7",
+   "parent": "T5",
+   "title": "MCP 工具服务",
+   "kind": "概念",
+   "one_line": "以标准协议对外提供工具",
+   "criteria": "工具清单与权限表可验收",
+   "source": "EXT-A §1.4｜M3-N37",
+   "state": "★"
+  },
+  {
+   "id": "T5.8",
+   "parent": "T5",
+   "title": "形态判定树",
+   "kind": "判据",
+   "one_line": "每升一档多让渡一份控制权，写一条理由",
+   "criteria": "每升一档有「确有必要」一句",
+   "source": "M3-N31｜M3-N21",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.1",
+   "parent": "T6",
+   "title": "上下文构建",
+   "kind": "概念",
+   "one_line": "system prompt、工具、外部数据、消息历史",
+   "criteria": "五层齐，各有裁剪规则",
+   "source": "EXT-B §2 对｜M3-N22",
+   "state": "★"
+  },
+  {
+   "id": "T6.2",
+   "parent": "T6",
+   "title": "工具构建",
+   "kind": "概念",
+   "one_line": "工具定义、function、MCP、hosted tools",
+   "criteria": "一工具一事，读写分池",
+   "source": "EXT-B §2 对｜M3-N23",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.3",
+   "parent": "T6",
+   "title": "编排",
+   "kind": "概念",
+   "one_line": "agent loop、handoffs、多 agent 编排",
+   "criteria": "入口与出口状态可枚举",
+   "source": "EXT-B §2 对",
+   "state": "★"
+  },
+  {
+   "id": "T6.4",
+   "parent": "T6",
+   "title": "知识库",
+   "kind": "概念",
+   "one_line": "knowledge、grounding、retrieval",
+   "criteria": "检索来源与更新频率写明",
+   "source": "EXT-B §2 对",
+   "state": "★"
+  },
+  {
+   "id": "T6.5",
+   "parent": "T6",
+   "title": "评估",
+   "kind": "概念",
+   "one_line": "evaluation、LLM-as-judge、CI gating",
+   "criteria": "每次改动可跑",
+   "source": "EXT-B §2 对",
+   "state": "★"
+  },
+  {
+   "id": "T6.6",
+   "parent": "T6",
+   "title": "监控",
+   "kind": "概念",
+   "one_line": "tracing、trace 记录模型调用／检索／工具",
+   "criteria": "四信号可按租户切片",
+   "source": "EXT-B §2 对",
+   "state": "★"
+  },
+  {
+   "id": "T6.7",
+   "parent": "T6",
+   "title": "长期记忆",
+   "kind": "概念",
+   "one_line": "episodic／semantic／procedural 三类记忆",
+   "criteria": "写入与遗忘策略写明",
+   "source": "EXT-B §2 缺",
+   "state": "★"
+  },
+  {
+   "id": "T6.8",
+   "parent": "T6",
+   "title": "权限与沙箱",
+   "kind": "概念",
+   "one_line": "sandbox、agent identity、PreToolUse 钩子",
+   "criteria": "越权调用被拒并留痕",
+   "source": "EXT-B §2 缺",
+   "state": "★"
+  },
+  {
+   "id": "T6.9",
+   "parent": "T6",
+   "title": "HITL 审批",
+   "kind": "概念",
+   "one_line": "中断→人工审批→恢复，写操作必审",
+   "criteria": "每次跃迁有操作人与时间",
+   "source": "EXT-B §2 缺｜M3-N32",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.10",
+   "parent": "T6",
+   "title": "状态持久化与恢复",
+   "kind": "概念",
+   "one_line": "checkpoint、sessions、断点续跑",
+   "criteria": "中断后可从检查点续跑",
+   "source": "EXT-B §2 缺",
+   "state": "★"
+  },
+  {
+   "id": "T6.11",
+   "parent": "T6",
+   "title": "成本预算",
+   "kind": "概念",
+   "one_line": "token 计量、预算上限、cost limits",
+   "criteria": "token 与轮次双上限",
+   "source": "EXT-B §2 缺｜M3-N40",
+   "state": "★"
+  },
+  {
+   "id": "T6.12",
+   "parent": "T6",
+   "title": "护栏",
+   "kind": "概念",
+   "one_line": "输入输出 guardrail、content safety",
+   "criteria": "每类风险有落点",
+   "source": "EXT-B §2 缺",
+   "state": "★"
+  },
+  {
+   "id": "T6.13",
+   "parent": "T6",
+   "title": "前端工作台",
+   "kind": "工件",
+   "one_line": "待办／详情／差异视图",
+   "criteria": "一屏看懂提案与原值",
+   "source": "M3-N14｜总纲 §3.4C",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.14",
+   "parent": "T6",
+   "title": "后端 API",
+   "kind": "工件",
+   "one_line": "任务／运行／产物／审计四类接口",
+   "criteria": "幂等、可重放",
+   "source": "M3-N16",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.15",
+   "parent": "T6",
+   "title": "数据库与数据模型",
+   "kind": "工件",
+   "one_line": "Postgres／pgvector，存运行记录与向量",
+   "criteria": "表结构与契约可导出",
+   "source": "EXT-B §2 多｜M3-N26",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.16",
+   "parent": "T6",
+   "title": "身份与会话",
+   "kind": "工件",
+   "one_line": "登录方式、会话时长、角色—权限表",
+   "criteria": "三件齐，越权被拒",
+   "source": "M3-N20｜M3-N28",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.17",
+   "parent": "T6",
+   "title": "写回",
+   "kind": "工件",
+   "one_line": "双写校验、可回滚",
+   "criteria": "回滚路径写明并演过",
+   "source": "M3-N17",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.18",
+   "parent": "T6",
+   "title": "审计日志",
+   "kind": "工件",
+   "one_line": "输入、输出、工具、审批、时间",
+   "criteria": "可检索、不可改",
+   "source": "M3-N18",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.19",
+   "parent": "T6",
+   "title": "流式输出与后台任务",
+   "kind": "工件",
+   "one_line": "流式返回与异步作业",
+   "criteria": "长任务有进度与失败回执",
+   "source": "EXT-B §2 全栈骨架",
+   "state": "★"
+  },
+  {
+   "id": "T6.20",
+   "parent": "T6",
+   "title": "管理后台",
+   "kind": "工件",
+   "one_line": "用户、角色、配置与授权管理",
+   "criteria": "权限变更留痕",
+   "source": "EXT-B §2 全栈骨架",
+   "state": "★"
+  },
+  {
+   "id": "T7.1",
+   "parent": "T7",
+   "title": "验收标准前移",
+   "kind": "闸",
+   "one_line": "构建开工前把判据定下并签批",
+   "criteria": "开工前有签批过的判据表",
+   "source": "EXT-A §0 缺1｜M4-N13",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.2",
+   "parent": "T7",
+   "title": "判据表合成",
+   "kind": "工件",
+   "one_line": "把三路原料合成一张可复跑判据表（S4-K1）",
+   "criteria": "每条可复跑且有阈值，签批后才算定稿",
+   "source": "M4-N13｜M4-N21",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.3",
+   "parent": "T7",
+   "title": "冒烟定例 10–30 条",
+   "kind": "工件",
+   "one_line": "每次提交都跑",
+   "criteria": "10–30 条，每次提交可跑",
+   "source": "M4-N14",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.4",
+   "parent": "T7",
+   "title": "黄金集 100–500 条",
+   "kind": "工件",
+   "one_line": "离线层样本，每条有期望输出或评分规则",
+   "criteria": "100–500 条且有分层",
+   "source": "M4-N15",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.5",
+   "parent": "T7",
+   "title": "打分器逐条配",
+   "kind": "工件",
+   "one_line": "程序断言、LLM 判官等四选",
+   "criteria": "没有判据裸奔",
+   "source": "M4-N16",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.6",
+   "parent": "T7",
+   "title": "离线回归留原始输出",
+   "kind": "工件",
+   "one_line": "版本间得分可比",
+   "criteria": "留原始输出，得分可比",
+   "source": "M4-N17",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.7",
+   "parent": "T7",
+   "title": "LLM 判官校准",
+   "kind": "方法",
+   "one_line": "与人工对一批，报一致率",
+   "criteria": "一致率有数与分歧复核",
+   "source": "M4-N18",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.8",
+   "parent": "T7",
+   "title": "三级越权测试",
+   "kind": "判据",
+   "one_line": "行、列、单元格各一次",
+   "criteria": "三级各一次结果均为 null",
+   "source": "M4-N19",
+   "state": "★"
+  },
+  {
+   "id": "T7.9",
+   "parent": "T7",
+   "title": "生产影子运行",
+   "kind": "闸",
+   "one_line": "复制流量双跑，比对新旧输出",
+   "criteria": "影子期差异有报表与阈值",
+   "source": "EXT-A §0 缺2｜总纲 §3.6D",
+   "state": "★"
+  },
+  {
+   "id": "T7.10",
+   "parent": "T7",
+   "title": "上线签核",
+   "kind": "闸",
+   "one_line": "go-live 前逐条结论与签字（签收单成文）",
+   "criteria": "签字页有姓名与日期",
+   "source": "EXT-A §0 缺2｜M4-N27",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.1",
+   "parent": "T8",
+   "title": "上线门核验",
+   "kind": "闸",
+   "one_line": "部署入口照签收单逐项核，缺项不进部署",
+   "criteria": "三项齐方可进部署",
+   "source": "M5-N11",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.2",
+   "parent": "T8",
+   "title": "形态四问与形态决策",
+   "kind": "决策",
+   "one_line": "数据能否出边界→能否连公网→谁值班→独立版本",
+   "criteria": "四问顺序走完有结论",
+   "source": "M5-N12｜M5-N25",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.3",
+   "parent": "T8",
+   "title": "发布策略",
+   "kind": "决策",
+   "one_line": "滚动／蓝绿／金丝雀／特性开关（影子归 T7.9）",
+   "criteria": "每条策略有回滚路径",
+   "source": "M5-N13",
+   "state": "★"
+  },
+  {
+   "id": "T8.4",
+   "parent": "T8",
+   "title": "可观测四信号",
+   "kind": "工件",
+   "one_line": "trace／metrics／logs／eval",
+   "criteria": "每信号有采集对象，可按租户切",
+   "source": "M5-N14",
+   "state": "★"
+  },
+  {
+   "id": "T8.5",
+   "parent": "T8",
+   "title": "SLO 表初版",
+   "kind": "工件",
+   "one_line": "目标值＋统计周期＋错误预算",
+   "criteria": "有目标值与周期",
+   "source": "M5-N15",
+   "state": "★"
+  },
+  {
+   "id": "T8.6",
+   "parent": "T8",
+   "title": "回滚演练",
+   "kind": "方法",
+   "one_line": "上线前演一次，记录用时与结果",
+   "criteria": "演练有记录，用时与结果有数",
+   "source": "M5-N16",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.7",
+   "parent": "T8",
+   "title": "灰度阈值与自动判定",
+   "kind": "判据",
+   "one_line": "指标驱动回滚，不靠人盯",
+   "criteria": "有阈值与自动回滚触发",
+   "source": "M5-N17",
+   "state": "★"
+  },
+  {
+   "id": "T8.8",
+   "parent": "T8",
+   "title": "Runbook 初稿",
+   "kind": "工件",
+   "one_line": "每条告警有判据、动作与升级路径",
+   "criteria": "桌面演练过，接方照本可回放",
+   "source": "M5-N18",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.9",
+   "parent": "T8",
+   "title": "渠道与浸泡期",
+   "kind": "方法",
+   "one_line": "按渠道发布，留浸泡观察期",
+   "criteria": "浸泡期与回滚触发写明",
+   "source": "M5-N19",
+   "state": "★"
+  },
+  {
+   "id": "T8.10",
+   "parent": "T8",
+   "title": "成本归因四维",
+   "kind": "判据",
+   "one_line": "租户→用例→会话→单次",
+   "criteria": "每个租户有成本数",
+   "source": "M5-N31",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.1",
+   "parent": "T9",
+   "title": "采用三线",
+   "kind": "方法",
+   "one_line": "组织 Kotter、个体 ADKAR、人群 Rogers",
+   "criteria": "三线各有计划与主责",
+   "source": "M6-N08",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.2",
+   "parent": "T9",
+   "title": "Runbook 移交版",
+   "kind": "工件",
+   "one_line": "告警→判据→动作→升级，含过期凭据与开关清单",
+   "criteria": "桌面演练＋接方值守一次实操",
+   "source": "M6-N13｜总纲 §3.7C",
+   "state": "★"
+  },
+  {
+   "id": "T9.3",
+   "parent": "T9",
+   "title": "架构与数据契约",
+   "kind": "工件",
+   "one_line": "拓扑、依赖、数据字典、密钥归属、访问回收表",
+   "criteria": "一次迁移演练",
+   "source": "M6-N14",
+   "state": "★"
+  },
+  {
+   "id": "T9.4",
+   "parent": "T9",
+   "title": "RACI",
+   "kind": "工件",
+   "one_line": "每类事故与变更谁 R／A／C／I",
+   "criteria": "双方确认版有签字",
+   "source": "M6-N15",
+   "state": "★"
+  },
+  {
+   "id": "T9.5",
+   "parent": "T9",
+   "title": "SLO 与服务目录（移交版）",
+   "kind": "工件",
+   "one_line": "指标、目标、错误预算、状态页、采用度量",
+   "criteria": "首个统计周期报表",
+   "source": "M6-N16",
+   "state": "★"
+  },
+  {
+   "id": "T9.6",
+   "parent": "T9",
+   "title": "退出条件清单",
+   "kind": "工件",
+   "one_line": "逐条可测判据＋证据＋日期",
+   "criteria": "签字页有客户或接方签字",
+   "source": "M6-N17",
+   "state": "★"
+  },
+  {
+   "id": "T9.7",
+   "parent": "T9",
+   "title": "培训与能力确认",
+   "kind": "工件",
+   "one_line": "课程、考核、持证名单、四级梯子、Bus factor≥2",
+   "criteria": "考核记录在档",
+   "source": "M6-N18｜M6-N23",
+   "state": "★"
+  },
+  {
+   "id": "T9.8",
+   "parent": "T9",
+   "title": "指定 owner 与人审递减",
+   "kind": "判据",
+   "one_line": "上线后指定 owner，按周期递减人审比例",
+   "criteria": "owner 有名有责，递减计划可查",
+   "source": "EXT-A §0 缺3｜EXT-A §1.1 步13",
+   "state": "★"
+  },
+  {
+   "id": "T9.9",
+   "parent": "T9",
+   "title": "沉淀三层与复制阶梯",
+   "kind": "方法",
+   "one_line": "手册／组件／平台，L0→L3 逐级有闸",
+   "criteria": "首个模板入库，复用清单可交付",
+   "source": "M6-N12｜M6-N24",
+   "state": "★"
+  },
+  {
+   "id": "T2.10.1",
+   "parent": "T2.10",
+   "title": "完整性 completeness",
+   "kind": "判据",
+   "one_line": "必填字段无空缺，目标值可量化",
+   "criteria": "有目标值如 98% 且自动监控；阈值写数字、周期与豁免审批人",
+   "source": "EXT-B §4 六维",
+   "state": "★"
+  },
+  {
+   "id": "T2.10.2",
+   "parent": "T2.10",
+   "title": "准确性 accuracy",
+   "kind": "判据",
+   "one_line": "与源系统抽样比对一致",
+   "criteria": "抽样比对不一致率在阈值内；比对对象、样本量、算法写明",
+   "source": "EXT-B §4 六维",
+   "state": "★"
+  },
+  {
+   "id": "T2.10.3",
+   "parent": "T2.10",
+   "title": "一致性 consistency",
+   "kind": "判据",
+   "one_line": "跨表同名字段口径一致",
+   "criteria": "跨表口径一致可抽验；冲突时写明以谁为准",
+   "source": "EXT-B §4 六维",
+   "state": "★"
+  },
+  {
+   "id": "T2.10.4",
+   "parent": "T2.10",
+   "title": "及时性 timeliness",
+   "kind": "判据",
+   "one_line": "更新延迟在声明周期内",
+   "criteria": "延迟实测在声明周期内，从源系统落库时刻算起",
+   "source": "EXT-B §4 六维",
+   "state": "★"
+  },
+  {
+   "id": "T2.10.5",
+   "parent": "T2.10",
+   "title": "有效性 validity",
+   "kind": "判据",
+   "one_line": "取值符合声明格式与值域",
+   "criteria": "越界值被规则拦下；值域来源（字典或约定）写明",
+   "source": "EXT-B §4 六维",
+   "state": "★"
+  },
+  {
+   "id": "T2.10.6",
+   "parent": "T2.10",
+   "title": "唯一性 uniqueness",
+   "kind": "判据",
+   "one_line": "主键无重复",
+   "criteria": "主键重复数为 0；同一条记录的判据写死",
+   "source": "EXT-B §4 六维",
+   "state": "★"
+  },
+  {
+   "id": "T6.1.1",
+   "parent": "T6.1",
+   "title": "系统提示与指令",
+   "kind": "概念",
+   "one_line": "角色、禁区、输出格式写在系统提示",
+   "criteria": "有裁剪规则并说明保留理由",
+   "source": "总纲 §3.4B 步2｜M3-N36",
+   "state": "★"
+  },
+  {
+   "id": "T6.1.2",
+   "parent": "T6.1",
+   "title": "工具定义与 MCP",
+   "kind": "概念",
+   "one_line": "工具 schema 与调用协议进上下文",
+   "criteria": "有裁剪规则，工具按需挂载",
+   "source": "M3-N36",
+   "state": "★"
+  },
+  {
+   "id": "T6.1.3",
+   "parent": "T6.1",
+   "title": "检索注入（外部数据）",
+   "kind": "概念",
+   "one_line": "检索结果只当数据不当指令",
+   "criteria": "有裁剪规则与来源标注",
+   "source": "M3-N36",
+   "state": "★"
+  },
+  {
+   "id": "T6.1.4",
+   "parent": "T6.1",
+   "title": "对话历史",
+   "kind": "概念",
+   "one_line": "历史按窗口与摘要策略裁剪",
+   "criteria": "有裁剪规则与窗口上限",
+   "source": "M3-N36",
+   "state": "★"
+  },
+  {
+   "id": "T6.1.5",
+   "parent": "T6.1",
+   "title": "执行状态",
+   "kind": "概念",
+   "one_line": "当前任务进度与中间结果",
+   "criteria": "有裁剪规则，可恢复到检查点",
+   "source": "M3-N36",
+   "state": "★"
+  },
+  {
+   "id": "T7.1.1",
+   "parent": "T7.1",
+   "title": "判据来源三路",
+   "kind": "方法",
+   "one_line": "原料三路：S1-K7 指标、九条验收、三层 eval",
+   "criteria": "三路原料在构建开工前各有至少一条进判据表",
+   "source": "EXT-A §1.1 步05｜M4-N13",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.1.2",
+   "parent": "T7.1",
+   "title": "阈值、测量方式与判定时点",
+   "kind": "判据",
+   "one_line": "每条判据写测量方式｜阈值｜判定时点",
+   "criteria": "三要素齐，缺一不算判据",
+   "source": "M4-N06",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.1.3",
+   "parent": "T7.1",
+   "title": "构建前 Owner 签批",
+   "kind": "闸",
+   "one_line": "ARD 共识：范围、护栏、评测与成功判据",
+   "criteria": "签批先于构建开工",
+   "source": "EXT-A §1.1 步05",
+   "state": "★"
+  },
+  {
+   "id": "T0.1.1",
+   "parent": "T0.1",
+   "title": "开场两问",
+   "kind": "方法",
+   "one_line": "开场只问两件：谁签收、谁定成败",
+   "criteria": "两问答出的姓名可写进干系人表",
+   "source": "总纲 §3.1B 步1｜M0-N13",
+   "state": "★"
+  },
+  {
+   "id": "T0.1.2",
+   "parent": "T0.1",
+   "title": "三字段齐才算点名",
+   "kind": "判据",
+   "one_line": "姓名、职务、验收权三字段齐才算点名",
+   "criteria": "三项字段逐条可写出",
+   "source": "总纲 §3.1B 步1｜M0-N13",
+   "state": "★"
+  },
+  {
+   "id": "T0.1.3",
+   "parent": "T0.1",
+   "title": "无 Owner 不开工",
+   "kind": "闸",
+   "one_line": "没有点名业务 Owner 时不开第一张分析单",
+   "criteria": "无 Owner 时停工并上报",
+   "source": "M0-N05｜总纲 §3.1E",
+   "state": "★"
+  },
+  {
+   "id": "T0.1.4",
+   "parent": "T0.1",
+   "title": "反例·只连 IT 不连业务",
+   "kind": "反例",
+   "one_line": "只对 IT 不对业务，交付物没人用",
+   "criteria": "干系人表含一线 ≥1 人则通过",
+   "source": "总纲 §3.1E",
+   "state": "★"
+  },
+  {
+   "id": "T0.2.1",
+   "parent": "T0.2",
+   "title": "头 48 小时出三圈图",
+   "kind": "方法",
+   "one_line": "交叉三份名单，第 3 天末出一页访谈名单",
+   "criteria": "48 小时内成图并出访谈名单",
+   "source": "M0-N14",
+   "state": "★"
+  },
+  {
+   "id": "T0.2.2",
+   "parent": "T0.2",
+   "title": "三圈法判据",
+   "kind": "方法",
+   "one_line": "Sponsors 定成败、Users 用不用、Gatekeepers 能否决",
+   "criteria": "三圈各 ≥1 且可点名",
+   "source": "M0-N28｜总纲 §3.1D",
+   "state": "★"
+  },
+  {
+   "id": "T0.2.2.1",
+   "parent": "T0.2.2",
+   "title": "Sponsors 圈",
+   "kind": "概念",
+   "one_line": "出钱定成败，判据是握有预算权",
+   "criteria": "该圈 ≥1 人且有预算权",
+   "source": "总纲 §3.1D",
+   "state": "★"
+  },
+  {
+   "id": "T0.2.2.2",
+   "parent": "T0.2.2",
+   "title": "Users 圈",
+   "kind": "概念",
+   "one_line": "用不用，必含一线操作者 ≥1 人",
+   "criteria": "Users 圈含一线 ≥1 人",
+   "source": "总纲 §3.1D",
+   "state": "★"
+  },
+  {
+   "id": "T0.2.2.3",
+   "parent": "T0.2.2",
+   "title": "Gatekeepers 圈",
+   "kind": "概念",
+   "one_line": "能否决，含 IT、安全、采购、法务",
+   "criteria": "否决点与对应人逐条列出",
+   "source": "总纲 §3.1D",
+   "state": "★"
+  },
+  {
+   "id": "T0.2.3",
+   "parent": "T0.2",
+   "title": "三类访谈取证",
+   "kind": "方法",
+   "one_line": "赞助人问数字与政治，用户走流程，守门人问否决",
+   "criteria": "三类访谈各完成 ≥1 次",
+   "source": "M0-N29",
+   "state": "★"
+  },
+  {
+   "id": "T0.2.4",
+   "parent": "T0.2",
+   "title": "干系人表六列（S0-K2）",
+   "kind": "工件",
+   "one_line": "圈层｜角色｜姓名｜验收权｜关注点｜接触频率",
+   "criteria": "验收权列为空即判未确认",
+   "source": "总纲 §3.1C｜M0-N23",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.3.1",
+   "parent": "T0.3",
+   "title": "目标句写法",
+   "kind": "判据",
+   "one_line": "一句话含对象与结果，提升效率式空话不合格",
+   "criteria": "目标句可读出对象与结果",
+   "source": "总纲 §3.1D",
+   "state": "★"
+  },
+  {
+   "id": "T0.3.2",
+   "parent": "T0.3",
+   "title": "非目标三条",
+   "kind": "判据",
+   "one_line": "三条逐条可判不做，禁写其他按需",
+   "criteria": "三条均可判不做",
+   "source": "总纲 §3.1D｜M0-N15",
+   "state": "★"
+  },
+  {
+   "id": "T0.3.3",
+   "parent": "T0.3",
+   "title": "改卡先于改范围",
+   "kind": "闸",
+   "one_line": "范围要变先改约定卡，Owner 确认后再动手",
+   "criteria": "每次范围变动有改卡记录",
+   "source": "总纲 §3.1E｜M0-N37",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.3.4",
+   "parent": "T0.3",
+   "title": "承诺保守入卡",
+   "kind": "判据",
+   "one_line": "做不到的写进非目标，卡上承诺要有依据",
+   "criteria": "每条承诺可追到依据",
+   "source": "M0-N10",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.4.1",
+   "parent": "T0.4",
+   "title": "指标名＋基线待测",
+   "kind": "判据",
+   "one_line": "每个指标配基线或取基线计划",
+   "criteria": "至少 1 个指标有量纲与基线",
+   "source": "总纲 §3.1B 步4｜M0-N16",
+   "state": "★"
+  },
+  {
+   "id": "T0.4.2",
+   "parent": "T0.4",
+   "title": "无量纲形容词禁用",
+   "kind": "反例",
+   "one_line": "提升效率式形容词不算成功标准",
+   "criteria": "出现无量纲形容词即不合格",
+   "source": "总纲 §3.1D",
+   "state": "★"
+  },
+  {
+   "id": "T0.4.3",
+   "parent": "T0.4",
+   "title": "基线取数计划",
+   "kind": "方法",
+   "one_line": "基线取最近一个稳态月，未测的标待测",
+   "criteria": "每条基线有取数人或补测计划",
+   "source": "M0-N32",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.4.4",
+   "parent": "T0.4",
+   "title": "落约定卡第 5 字段",
+   "kind": "工件",
+   "one_line": "成功标准初稿写进 S0-K1 第 5 字段",
+   "criteria": "卡内第 5 字段非空",
+   "source": "总纲 §3.1C｜M0-N16",
+   "state": "★"
+  },
+  {
+   "id": "T0.5.1",
+   "parent": "T0.5",
+   "title": "里程碑三要素",
+   "kind": "判据",
+   "one_line": "每个里程碑带日期、产物与判定",
+   "criteria": "三要素缺一即不合格",
+   "source": "总纲 §3.1C",
+   "state": "★"
+  },
+  {
+   "id": "T0.5.2",
+   "parent": "T0.5",
+   "title": "首个里程碑两周内",
+   "kind": "判据",
+   "one_line": "首交日 ≤2 周，先交一件可验产物",
+   "criteria": "首个里程碑日期落在 2 周内",
+   "source": "总纲 §3.1D｜M0-N31",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.5.3",
+   "parent": "T0.5",
+   "title": "里程碑表 S0-K3",
+   "kind": "工件",
+   "one_line": "里程碑｜日期｜产物｜判定 四列成表",
+   "criteria": "每行四列非空",
+   "source": "总纲 §3.1C｜M0-N24",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.5.4",
+   "parent": "T0.5",
+   "title": "可判定性自检",
+   "kind": "判据",
+   "one_line": "每个里程碑写得出怎么知道做完了",
+   "criteria": "每个里程碑有可验判定",
+   "source": "M0-N24",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.6.1",
+   "parent": "T0.6",
+   "title": "八类访问项",
+   "kind": "判据",
+   "one_line": "身份、仓库 CI、沟通、环境、云账号、数据、人员、升级人",
+   "criteria": "八类逐项列出无缺",
+   "source": "总纲 §3.1C｜M0-N25",
+   "state": "★"
+  },
+  {
+   "id": "T0.6.2",
+   "parent": "T0.6",
+   "title": "八类逐行写范围与升级人",
+   "kind": "判据",
+   "one_line": "八类逐行写范围与升级人，空项即未完成",
+   "criteria": "八行逐行有范围与升级人",
+   "source": "M0-N34",
+   "state": "★"
+  },
+  {
+   "id": "T0.6.3",
+   "parent": "T0.6",
+   "title": "先签后取数",
+   "kind": "闸",
+   "one_line": "保密与安全入场完成后才申请真实数据",
+   "criteria": "取数前安全四件已签",
+   "source": "M0-N09",
+   "state": "★"
+  },
+  {
+   "id": "T0.6.3.1",
+   "parent": "T0.6.3",
+   "title": "设备与网络策略",
+   "kind": "判据",
+   "one_line": "设备与网络使用策略已确认",
+   "criteria": "策略文件已签收",
+   "source": "M0-N35",
+   "state": "★"
+  },
+  {
+   "id": "T0.6.3.2",
+   "parent": "T0.6.3",
+   "title": "密钥与数据处理政策",
+   "kind": "判据",
+   "one_line": "密钥归属与数据处理政策已确认",
+   "criteria": "政策确认有留痕",
+   "source": "M0-N35",
+   "state": "★"
+  },
+  {
+   "id": "T0.6.3.3",
+   "parent": "T0.6.3",
+   "title": "安全与合规培训",
+   "kind": "判据",
+   "one_line": "未过培训不得取数，签到与考核留档",
+   "criteria": "培训完成有记录",
+   "source": "M0-N35",
+   "state": "★"
+  },
+  {
+   "id": "T0.6.3.4",
+   "parent": "T0.6.3",
+   "title": "合同与知识产权",
+   "kind": "判据",
+   "one_line": "合同、知识产权与数据条款签署",
+   "criteria": "签署件可查",
+   "source": "M0-N35",
+   "state": "★"
+  },
+  {
+   "id": "T0.6.4",
+   "parent": "T0.6",
+   "title": "访问延迟走升级人",
+   "kind": "方法",
+   "one_line": "访问卡住按人升级，不干等",
+   "criteria": "每类访问有升级人与时限",
+   "source": "M0-N36",
+   "state": "★"
+  },
+  {
+   "id": "T0.6.5",
+   "parent": "T0.6",
+   "title": "沟通与升级路径表 S0-K5",
+   "kind": "工件",
+   "one_line": "周度评审、沟通规范、升级路径与时限",
+   "criteria": "每周至少 1 次评审且升级人可点名",
+   "source": "总纲 §3.1C｜M0-N26",
+   "state": "★"
+  },
+  {
+   "id": "T0.7.1",
+   "parent": "T0.7",
+   "title": "五字段齐",
+   "kind": "判据",
+   "one_line": "目标、非目标、干系人、里程碑、成功标准初稿",
+   "criteria": "五字段全部非空",
+   "source": "总纲 §3.1D｜M0-N27",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.7.2",
+   "parent": "T0.7",
+   "title": "留档件形态与归档位",
+   "kind": "判据",
+   "one_line": "留档件要能查到：邮件原文或 IM 截图",
+   "criteria": "留档件可定位到日期与发件人",
+   "source": "总纲 §3.1D｜M0-N33",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.7.3",
+   "parent": "T0.7",
+   "title": "角色边界写清",
+   "kind": "工件",
+   "one_line": "写清 FDE 与客户方做什么、不做什么、谁签字",
+   "criteria": "分工与签字人可点名",
+   "source": "M0-N08",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.7.3.1",
+   "parent": "T0.7.3",
+   "title": "分工句",
+   "kind": "判据",
+   "one_line": "逐条写 FDE 做与不做",
+   "criteria": "每项可判做或不做",
+   "source": "M0-N08｜总纲 §3.1E",
+   "state": "【推断】"
+  },
+  {
+   "id": "T0.7.3.2",
+   "parent": "T0.7.3",
+   "title": "双方签字人",
+   "kind": "角色",
+   "one_line": "客户方与 FDE 各 1 名签字人",
+   "criteria": "签字人姓名与职务可写",
+   "source": "总纲 §3.1E",
+   "state": "★"
+  },
+  {
+   "id": "T0.7.3.3",
+   "parent": "T0.7.3",
+   "title": "反例·角色未定义",
+   "kind": "反例",
+   "one_line": "FDE 被当万能角色，交付标准随人变",
+   "criteria": "卡上无分工句即不合格",
+   "source": "M0-N12",
+   "state": "★"
+  },
+  {
+   "id": "T0.7.4",
+   "parent": "T0.7",
+   "title": "定稿前复核",
+   "kind": "判据",
+   "one_line": "五字段逐项对照合格填法复核",
+   "criteria": "五字段复核全部通过",
+   "source": "总纲 §3.1D",
+   "state": "★"
+  },
+  {
+   "id": "T0.7.5",
+   "parent": "T0.7",
+   "title": "期望管理与出口",
+   "kind": "方法",
+   "one_line": "说清能做与不能做，拒做项转入非目标",
+   "criteria": "每个拒做项有落位",
+   "source": "M0-N10｜总纲 §3.1E",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.1.1",
+   "parent": "T1.1",
+   "title": "访谈题库四类问法",
+   "kind": "方法",
+   "one_line": "拿事实、拿量化、拿替代方案、拿预算线",
+   "criteria": "四类各有问句且无禁问",
+   "source": "M1-N33｜总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.1.2",
+   "parent": "T1.1",
+   "title": "禁问清单",
+   "kind": "反例",
+   "one_line": "你会用这个吗式问句只会换来好评",
+   "criteria": "访谈稿无禁问句",
+   "source": "总纲 §3.2D｜M1-N11",
+   "state": "★"
+  },
+  {
+   "id": "T1.1.3",
+   "parent": "T1.1",
+   "title": "访谈记录集 S1-K1",
+   "kind": "工件",
+   "one_line": "一行一受访者：角色、原话、替代方案、愿付多少",
+   "criteria": "≥5 份且覆盖 ≥3 角色",
+   "source": "总纲 §3.2C｜M1-N25",
+   "state": "★"
+  },
+  {
+   "id": "T1.1.4",
+   "parent": "T1.1",
+   "title": "访谈时长与人数",
+   "kind": "判据",
+   "one_line": "每人 30–45 分钟，访 5–8 名一线",
+   "criteria": "访谈 5–8 人且每人 30–45 分钟",
+   "source": "M1-N16",
+   "state": "★"
+  },
+  {
+   "id": "T1.2.1",
+   "parent": "T1.2",
+   "title": "现场走流程卡",
+   "kind": "方法",
+   "one_line": "先用 Big Picture，事件即已发生的事实",
+   "criteria": "产出至少 1 条完整时间线",
+   "source": "总纲 §3.2D｜M1-N41",
+   "state": "★"
+  },
+  {
+   "id": "T1.2.2",
+   "parent": "T1.2",
+   "title": "时间线六字段",
+   "kind": "工件",
+   "one_line": "事件、触发、系统、耗时、出错点、证据来源",
+   "criteria": "六字段逐行填齐",
+   "source": "总纲 §3.2C｜M1-N26",
+   "state": "★"
+  },
+  {
+   "id": "T1.2.3",
+   "parent": "T1.2",
+   "title": "带数字痛点门",
+   "kind": "判据",
+   "one_line": "≥3 个痛点且每个带数字",
+   "criteria": "三点均带数字",
+   "source": "M1-N17",
+   "state": "★"
+  },
+  {
+   "id": "T1.2.4",
+   "parent": "T1.2",
+   "title": "shadowing 观察",
+   "kind": "方法",
+   "one_line": "只看不介入，记录实际动作",
+   "criteria": "至少 1 个完整流程的观察记录",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.3.1",
+   "parent": "T1.3",
+   "title": "一句话问题模板",
+   "kind": "方法",
+   "one_line": "角色、场景、根因、可量化损失四要素成一句",
+   "criteria": "一句话含四要素",
+   "source": "总纲 §3.2D｜M1-N34",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.3.2",
+   "parent": "T1.3",
+   "title": "四校验",
+   "kind": "闸",
+   "one_line": "四件全过才往下走，缺一件退回重写",
+   "criteria": "四校验逐项答是或否，全过才放行",
+   "source": "M1-N34｜总纲 §3.2D",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.3.2.1",
+   "parent": "T1.3.2",
+   "title": "角色可点名",
+   "kind": "判据",
+   "one_line": "问题句的角色点到岗位或姓名",
+   "criteria": "角色可点到具体岗位",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.3.2.2",
+   "parent": "T1.3.2",
+   "title": "场景可枚举",
+   "kind": "判据",
+   "one_line": "场景说得出发生时机与次数",
+   "criteria": "场景可列发生条件",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.3.2.3",
+   "parent": "T1.3.2",
+   "title": "损失有单位",
+   "kind": "判据",
+   "one_line": "损失写成小时、元或件",
+   "criteria": "损失可换算成单位",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.3.2.4",
+   "parent": "T1.3.2",
+   "title": "数值有出处",
+   "kind": "判据",
+   "one_line": "数值来自 S1-K2，不许估",
+   "criteria": "数值可追到时间线某行",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.3.3",
+   "parent": "T1.3",
+   "title": "不过校验即退回",
+   "kind": "闸",
+   "one_line": "四校不过不进建模，退回重写",
+   "criteria": "四校不过时退回重写",
+   "source": "M1-N08",
+   "state": "★"
+  },
+  {
+   "id": "T1.3.4",
+   "parent": "T1.3",
+   "title": "问题陈述卡 S1-K3",
+   "kind": "工件",
+   "one_line": "一句话问题与假设树合一成卡",
+   "criteria": "卡内问题句已过四校验",
+   "source": "总纲 §3.2C｜M1-N27",
+   "state": "★"
+  },
+  {
+   "id": "T1.4.1",
+   "parent": "T1.4",
+   "title": "假设树四层",
+   "kind": "概念",
+   "one_line": "L1 问题、L2 分支、L3 假设、L4 数据可达",
+   "criteria": "四层逐层有内容",
+   "source": "总纲 §3.2D｜M1-N35",
+   "state": "★"
+  },
+  {
+   "id": "T1.4.1.1",
+   "parent": "T1.4.1",
+   "title": "L1 主问题唯一",
+   "kind": "判据",
+   "one_line": "只留一个主问题",
+   "criteria": "主问题恰好 1 个",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.4.1.2",
+   "parent": "T1.4.1",
+   "title": "L2 三至五支",
+   "kind": "判据",
+   "one_line": "3–5 个分支，有他支须写依据",
+   "criteria": "分支数落 3–5",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.4.1.3",
+   "parent": "T1.4.1",
+   "title": "L3 假设挂验证",
+   "kind": "判据",
+   "one_line": "每支 1–2 条可证伪假设，挂验证方式与阈值",
+   "criteria": "每条假设有验证方式、所需数据与阈值",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.4.1.4",
+   "parent": "T1.4.1",
+   "title": "L4 数据可达",
+   "kind": "判据",
+   "one_line": "无数据支撑的假设标不可验证",
+   "criteria": "不可验证项已标出",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.4.2",
+   "parent": "T1.4",
+   "title": "互斥检验",
+   "kind": "判据",
+   "one_line": "任两支不重叠",
+   "criteria": "抽查任意两支无交集",
+   "source": "M1-N35",
+   "state": "★"
+  },
+  {
+   "id": "T1.4.3",
+   "parent": "T1.4",
+   "title": "穷尽检验",
+   "kind": "判据",
+   "one_line": "覆盖全部可能，他支写明依据",
+   "criteria": "他支有依据",
+   "source": "M1-N35",
+   "state": "★"
+  },
+  {
+   "id": "T1.4.4",
+   "parent": "T1.4",
+   "title": "不可验证假设处置",
+   "kind": "判据",
+   "one_line": "无数据支撑的假设只打不可验证标签",
+   "criteria": "每条假设有可验证性判定或已标不可验证",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.5.1",
+   "parent": "T1.5",
+   "title": "基线指标五选",
+   "kind": "判据",
+   "one_line": "业务量、平均处理时长、返工率、积压、满意度代理",
+   "criteria": "至少 1 个基线有数字",
+   "source": "总纲 §3.2D｜M1-N37",
+   "state": "★"
+  },
+  {
+   "id": "T1.5.2",
+   "parent": "T1.5",
+   "title": "收益与 ROI 公式",
+   "kind": "方法",
+   "one_line": "省分钟／60×次数×费率；ROI%＝净收益／年 TCO×100",
+   "criteria": "公式可代入数字复算",
+   "source": "M1-N37",
+   "state": "★"
+  },
+  {
+   "id": "T1.5.3",
+   "parent": "T1.5",
+   "title": "TCO 七项",
+   "kind": "判据",
+   "one_line": "实施、集成、数据治理、模型用量、培训、运维、退役",
+   "criteria": "七项逐项列出，无其他兜底",
+   "source": "总纲 §3.2D｜M1-N37",
+   "state": "★"
+  },
+  {
+   "id": "T1.5.4",
+   "parent": "T1.5",
+   "title": "敏感度三参数与三档",
+   "kind": "判据",
+   "one_line": "用量、费率、省时率各 ±30%，写三档与最差档",
+   "criteria": "三档与最差档均已写出",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.5.5",
+   "parent": "T1.5",
+   "title": "价值账 S1-K5",
+   "kind": "工件",
+   "one_line": "基线、收益、TCO、净收益、ROI、敏感度六字段",
+   "criteria": "六字段齐",
+   "source": "总纲 §3.2C｜M1-N29",
+   "state": "★"
+  },
+  {
+   "id": "T1.6.1",
+   "parent": "T1.6",
+   "title": "五维与权重",
+   "kind": "概念",
+   "one_line": "业务影响 30、数据就绪 25、可行性 20、可评价 15、风险 10",
+   "criteria": "五维权重合计 100",
+   "source": "总纲 §3.2D｜M1-N36",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.6.1.1",
+   "parent": "T1.6.1",
+   "title": "业务影响 30%",
+   "kind": "概念",
+   "one_line": "作用到时间、成本、差错或收入指标",
+   "criteria": "该维得分有数字依据",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.6.1.2",
+   "parent": "T1.6.1",
+   "title": "数据就绪 25%",
+   "kind": "概念",
+   "one_line": "看可得、够用、干净、可持续更新",
+   "criteria": "该维得分引用 S1-K4 结论",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.6.1.3",
+   "parent": "T1.6.1",
+   "title": "可行性 20%",
+   "kind": "概念",
+   "one_line": "有现成模型、接口或架构，非从零研发",
+   "criteria": "该维得分可指到现成件",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.6.1.4",
+   "parent": "T1.6.1",
+   "title": "可评价 15%",
+   "kind": "概念",
+   "one_line": "有答案集、专家共识或可观察业务结果",
+   "criteria": "该维得分有评价源",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.6.1.5",
+   "parent": "T1.6.1",
+   "title": "风险 10%",
+   "kind": "概念",
+   "one_line": "PII、合规、越权与误判代价",
+   "criteria": "该维得分有风险条目",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.6.2",
+   "parent": "T1.6",
+   "title": "通过线",
+   "kind": "判据",
+   "one_line": "总分 ≥3.5 且数据就绪 ≥3 且可评价 ≥3",
+   "criteria": "每候选有通过或未过判定",
+   "source": "总纲 §3.2D｜M1-N30",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.6.3",
+   "parent": "T1.6",
+   "title": "待补标记",
+   "kind": "判据",
+   "one_line": "任一维 ≤2 标待补，不直接淘汰",
+   "criteria": "低维项均已标待补",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.6.4",
+   "parent": "T1.6",
+   "title": "至少两候选同矩阵",
+   "kind": "判据",
+   "one_line": "≥2 个候选在同一矩阵排序",
+   "criteria": "候选 ≥2 且有排序",
+   "source": "M1-N20",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.6.5",
+   "parent": "T1.6",
+   "title": "评分矩阵 S1-K6",
+   "kind": "工件",
+   "one_line": "五维加权重、总分、排序与通过线判定",
+   "criteria": "表含排序与结论列",
+   "source": "总纲 §3.2C｜M1-N30",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.7.1",
+   "parent": "T1.7",
+   "title": "九字段",
+   "kind": "判据",
+   "one_line": "数据集、来源系统、Owner、频率、体量、可访问、质量、PII、结论",
+   "criteria": "九列全部出现",
+   "source": "总纲 §3.2D｜M1-N38",
+   "state": "★"
+  },
+  {
+   "id": "T1.7.2",
+   "parent": "T1.7",
+   "title": "三值结论",
+   "kind": "判据",
+   "one_line": "每个数据集打可用、需治理或不可用",
+   "criteria": "无空格也无模糊结论",
+   "source": "M1-N22",
+   "state": "★"
+  },
+  {
+   "id": "T1.7.3",
+   "parent": "T1.7",
+   "title": "PII 合规",
+   "kind": "闸",
+   "one_line": "个人信息保护法第六条：目的明确、直接相关、影响最小",
+   "criteria": "含 PII 数据集有合规依据",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.7.4",
+   "parent": "T1.7",
+   "title": "交 T2 闸门条件",
+   "kind": "闸",
+   "one_line": "可用 ≥1 才放行，需治理项先治再进",
+   "criteria": "可用数 ≥1 才进 T2",
+   "source": "M1-N09",
+   "state": "★"
+  },
+  {
+   "id": "T1.7.5",
+   "parent": "T1.7",
+   "title": "数据就绪表 S1-K4",
+   "kind": "工件",
+   "one_line": "一行一数据集九字段，覆盖试点所需",
+   "criteria": "覆盖试点全部数据集",
+   "source": "总纲 §3.2C｜M1-N28",
+   "state": "★"
+  },
+  {
+   "id": "T1.8.1",
+   "parent": "T1.8",
+   "title": "试点限定五要素",
+   "kind": "判据",
+   "one_line": "1 角色×1 流程×1 数据集×1 任务类×1 业务单元",
+   "criteria": "五要素各恰 1",
+   "source": "M1-N04",
+   "state": "★"
+  },
+  {
+   "id": "T1.8.2",
+   "parent": "T1.8",
+   "title": "指标表六列",
+   "kind": "判据",
+   "one_line": "指标表按 M1-N39 六列，每指标有基线与阈值",
+   "criteria": "指标行六列齐且每行有基线与阈值",
+   "source": "总纲 §3.2B 步8｜M1-N39",
+   "state": "★"
+  },
+  {
+   "id": "T1.8.3",
+   "parent": "T1.8",
+   "title": "成功判据写 SMART",
+   "kind": "判据",
+   "one_line": "成功判据逐条写成 SMART",
+   "criteria": "每条可判是否达成",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.8.4",
+   "parent": "T1.8",
+   "title": "停止判据句",
+   "kind": "方法",
+   "one_line": "若到某日某指标未达阈值即停，并写处置",
+   "criteria": "停止句含日期、指标、阈值、处置",
+   "source": "总纲 §3.2D｜M1-N40",
+   "state": "【推断】"
+  },
+  {
+   "id": "T1.8.5",
+   "parent": "T1.8",
+   "title": "试点章程 S1-K7",
+   "kind": "工件",
+   "one_line": "章程成文：对象、周期、指标表、判据、退出三选一",
+   "criteria": "章程含退出三选一、停止判据与 Owner 签名位且已签",
+   "source": "总纲 §3.2C｜M1-N31",
+   "state": "★"
+  },
+  {
+   "id": "T1.8.6",
+   "parent": "T1.8",
+   "title": "S1 出口闸五条",
+   "kind": "闸",
+   "one_line": "五条判据全过才进建模，缺一条退回",
+   "criteria": "五条逐条答过并可指证据",
+   "source": "总纲 §3.2D｜M1-N42",
+   "state": "★"
+  },
+  {
+   "id": "T1.9.1",
+   "parent": "T1.9",
+   "title": "四段结构",
+   "kind": "判据",
+   "one_line": "客户问题、现状、上线后变化、做不到什么",
+   "criteria": "四段齐",
+   "source": "总纲 §3.2C｜M1-N32",
+   "state": "★"
+  },
+  {
+   "id": "T1.9.2",
+   "parent": "T1.9",
+   "title": "一页与 FAQ 门槛",
+   "kind": "判据",
+   "one_line": "1 页内，FAQ ≥5 问",
+   "criteria": "页数与问数均达标",
+   "source": "总纲 §3.2C",
+   "state": "★"
+  },
+  {
+   "id": "T1.9.3",
+   "parent": "T1.9",
+   "title": "做不到什么",
+   "kind": "判据",
+   "one_line": "明写边界与不适用场景",
+   "criteria": "至少写 1 条边界",
+   "source": "总纲 §3.2C",
+   "state": "★"
+  },
+  {
+   "id": "T1.9.4",
+   "parent": "T1.9",
+   "title": "Working Backwards 用法",
+   "kind": "方法",
+   "one_line": "先写上线后对外说法，反压方案边界",
+   "criteria": "稿经评审并回写到问题句",
+   "source": "总纲 §3.2D",
+   "state": "★"
+  },
+  {
+   "id": "T1.9.5",
+   "parent": "T1.9",
+   "title": "新闻稿＋FAQ 工件 S1-K8",
+   "kind": "工件",
+   "one_line": "S1-K8 成文：四段齐、一页内、FAQ ≥5 问",
+   "criteria": "四段齐且问数 ≥5，可指到文件路径",
+   "source": "总纲 §3.2C｜M1-N32",
+   "state": "★"
+  },
+  {
+   "id": "T2.1.1",
+   "parent": "T2.1",
+   "title": "数据 Owner",
+   "kind": "角色",
+   "one_line": "每个数据集有唯一责任人对结论签字",
+   "criteria": "每个数据集在 S1-K4 的 Owner 栏填实，可点名到人",
+   "source": "EXT-B §4 治理行｜总纲 §3.2C S1-K4",
+   "state": "★"
+  },
+  {
+   "id": "T2.1.2",
+   "parent": "T2.1",
+   "title": "数据 Steward",
+   "kind": "角色",
+   "one_line": "管口径、阈值与质量规则的人是具体的人",
+   "criteria": "每条质量规则有执行人且可与 Owner 区分",
+   "source": "EXT-B §4 治理行",
+   "state": "★"
+  },
+  {
+   "id": "T2.1.3",
+   "parent": "T2.1",
+   "title": "升级路径与争议裁决",
+   "kind": "角色",
+   "one_line": "跨部门口径争不出时由谁裁决",
+   "criteria": "有升级对象与裁决时限，争议与裁决记录可查",
+   "source": "EXT-B §4 治理行",
+   "state": "★"
+  },
+  {
+   "id": "T2.1.4",
+   "parent": "T2.1",
+   "title": "治或弃的裁决记录",
+   "kind": "工件",
+   "one_line": "每个需治理的数据集留下治或弃的裁决",
+   "criteria": "抽查需治理项各有裁决人、日期与结论",
+   "source": "总纲 §2.3 入口条件｜EXT-B §4 治理行",
+   "state": "★"
+  },
+  {
+   "id": "T2.2.1",
+   "parent": "T2.2",
+   "title": "实体关系图 ER",
+   "kind": "工件",
+   "one_line": "实体、属性、关系画成图或表可指",
+   "criteria": "目标实体清单齐，每条关系两端明确",
+   "source": "EXT-B §4｜总纲 §3.3C S2-K1",
+   "state": "★"
+  },
+  {
+   "id": "T2.2.2",
+   "parent": "T2.2",
+   "title": "建模范式与选型一致",
+   "kind": "方法",
+   "one_line": "采用哪种范式建模要写明，与 T3 选型同源",
+   "criteria": "建模记录写明范式与理由，并与 T3 选型记录一致",
+   "source": "总纲 §3.3A｜EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.2.3",
+   "parent": "T2.2",
+   "title": "命名与口径规则表",
+   "kind": "工件",
+   "one_line": "同名字段同义，异名字段不同义",
+   "criteria": "抽样字段名与业务词对照表可查",
+   "source": "总纲 §3.3D 命名与治理规则｜M2-N10",
+   "state": "★"
+  },
+  {
+   "id": "T2.2.4",
+   "parent": "T2.2",
+   "title": "schema 变更与版本",
+   "kind": "方法",
+   "one_line": "表结构与业务定义的变更走版本与评审",
+   "criteria": "每次变更可追到变更单与审批人",
+   "source": "总纲 §3.3D 演进｜M2-N29",
+   "state": "★"
+  },
+  {
+   "id": "T2.3.1",
+   "parent": "T2.3",
+   "title": "落库位置与运维归属",
+   "kind": "概念",
+   "one_line": "数据落在哪套库、归谁运维要写清",
+   "criteria": "每个数据集有库名、实例与运维责任方",
+   "source": "EXT-B §4 存储与操作行",
+   "state": "★"
+  },
+  {
+   "id": "T2.3.2",
+   "parent": "T2.3",
+   "title": "刷新频率与调度",
+   "kind": "判据",
+   "one_line": "多久更新一次由业务需求定，写进接入清单",
+   "criteria": "每个数据集有频率与调度配置可查",
+   "source": "总纲 §3.3C S2-K2｜EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.3.3",
+   "parent": "T2.3",
+   "title": "备份与恢复演练",
+   "kind": "判据",
+   "one_line": "停机或误删后能恢复，且演练过",
+   "criteria": "有备份清单并做过一次恢复演练留记录",
+   "source": "EXT-B §4 存储与操作行",
+   "state": "★"
+  },
+  {
+   "id": "T2.3.4",
+   "parent": "T2.3",
+   "title": "容量与查询性能基线",
+   "kind": "判据",
+   "one_line": "体量与查询耗时用实测值不用预估值",
+   "criteria": "试点体量下查询耗时实测在可接受范围",
+   "source": "EXT-B §4｜总纲 §3.2C S1-K4",
+   "state": "★"
+  },
+  {
+   "id": "T2.4.1",
+   "parent": "T2.4",
+   "title": "认证与账号授权",
+   "kind": "判据",
+   "one_line": "谁以什么身份取数，授权可追",
+   "criteria": "每个取数账号有授权单与到期日",
+   "source": "EXT-B §4 数据安全行",
+   "state": "★"
+  },
+  {
+   "id": "T2.4.2",
+   "parent": "T2.4",
+   "title": "访问控制与最小权限",
+   "kind": "判据",
+   "one_line": "按角色给最小权限，越权取数被拒可测",
+   "criteria": "各角色权限可对照，越权访问实测被拒",
+   "source": "EXT-B §4 数据安全行｜总纲 §3.3D 权限三条｜M2-N36",
+   "state": "★"
+  },
+  {
+   "id": "T2.4.2.1",
+   "parent": "T2.4.2",
+   "title": "行列级权限策略",
+   "kind": "判据",
+   "one_line": "行级按对象、列级按属性各配策略",
+   "criteria": "对象级与属性级策略各有落点且读时生效",
+   "source": "总纲 §3.3D 权限三条｜M2-N36",
+   "state": "★"
+  },
+  {
+   "id": "T2.4.2.2",
+   "parent": "T2.4.2",
+   "title": "多角色越权实测",
+   "kind": "判据",
+   "one_line": "换角色重查同一对象，越权返回空",
+   "criteria": "多角色账户各测一次，越权返回 null",
+   "source": "总纲 §3.3D 九条第 9 条｜M2-N38",
+   "state": "★"
+  },
+  {
+   "id": "T2.4.3",
+   "parent": "T2.4",
+   "title": "敏感字段加密与脱敏",
+   "kind": "判据",
+   "one_line": "静存与传输中的敏感字段加密或脱敏",
+   "criteria": "抽样导出，敏感列已脱敏或加密",
+   "source": "EXT-B §4 数据安全行",
+   "state": "★"
+  },
+  {
+   "id": "T2.4.4",
+   "parent": "T2.4",
+   "title": "取数审计与留痕",
+   "kind": "判据",
+   "one_line": "每次取数、导出、改权限都有留痕",
+   "criteria": "抽查一次取数可拉出操作人、时间与对象",
+   "source": "EXT-B §4 数据安全行｜总纲 §3.4D 控制点表",
+   "state": "★"
+  },
+  {
+   "id": "T2.4.5",
+   "parent": "T2.4",
+   "title": "凭证与密钥管理",
+   "kind": "判据",
+   "one_line": "数据库凭证不进代码、不进对话",
+   "criteria": "仓库与对话中无明文凭证，凭证可轮换",
+   "source": "总纲 §4.2 权限与安全｜总纲 §3.4D 控制点表",
+   "state": "★"
+  },
+  {
+   "id": "T2.5.1",
+   "parent": "T2.5",
+   "title": "外部系统清单与来源授权",
+   "kind": "工件",
+   "one_line": "每个来源系统有授权人与接入许可",
+   "criteria": "清单逐行列来源系统、授权人与许可结论",
+   "source": "EXT-B §4 集成与互操作｜EXT-B §4 两问",
+   "state": "★"
+  },
+  {
+   "id": "T2.5.2",
+   "parent": "T2.5",
+   "title": "接口方式选型（批量／实时）",
+   "kind": "决策",
+   "one_line": "走批量还是实时接口由时延要求定",
+   "criteria": "每个源写明接口方式与协议，结论非空",
+   "source": "EXT-B §4｜总纲 §3.3D 接入四要点",
+   "state": "★"
+  },
+  {
+   "id": "T2.5.3",
+   "parent": "T2.5",
+   "title": "接口频率与延迟承诺",
+   "kind": "判据",
+   "one_line": "频率与延迟上限要写进接入清单",
+   "criteria": "每源有频率与延迟上限且与实测相符",
+   "source": "总纲 §3.3C S2-K2｜EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.5.4",
+   "parent": "T2.5",
+   "title": "接口契约与幂等重放",
+   "kind": "判据",
+   "one_line": "同一批重跑不重复计数，失败可重放",
+   "criteria": "重复导入一次无重复行，失败批可重放",
+   "source": "总纲 §3.4B 第6步｜EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T2.5.5",
+   "parent": "T2.5",
+   "title": "上游变更通知与联系人",
+   "kind": "方法",
+   "one_line": "上游改表谁先知道、多久要通知",
+   "criteria": "每个源有联系人，近三次上游变更均有记录",
+   "source": "EXT-B §4 集成与互操作",
+   "state": "★"
+  },
+  {
+   "id": "T2.6.1",
+   "parent": "T2.6",
+   "title": "文件归口名录",
+   "kind": "工件",
+   "one_line": "每类文件有归口责任人与存放位置",
+   "criteria": "名录逐类有责任人与路径",
+   "source": "EXT-B §4 文档与内容管理",
+   "state": "★"
+  },
+  {
+   "id": "T2.6.2",
+   "parent": "T2.6",
+   "title": "非结构化语料可读性",
+   "kind": "判据",
+   "one_line": "扫描件与手写件先过识别才能进上下文",
+   "criteria": "抽样 10 份语料能提出文本并回原文位置",
+   "source": "EXT-B §4 文档与内容管理",
+   "state": "★"
+  },
+  {
+   "id": "T2.6.3",
+   "parent": "T2.6",
+   "title": "谁归口、谁脱敏",
+   "kind": "角色",
+   "one_line": "文件进上下文前由谁脱敏、按什么规则",
+   "criteria": "每类文件有脱敏人与一条可查的脱敏规则",
+   "source": "EXT-B §4 两问｜总纲 §3.4D 控制点表",
+   "state": "★"
+  },
+  {
+   "id": "T2.6.4",
+   "parent": "T2.6",
+   "title": "版本、留存与可检索性",
+   "kind": "判据",
+   "one_line": "旧版谁可用、留多久、是否可检索有约定",
+   "criteria": "文件有版本号与留存期限，旧版可撤",
+   "source": "EXT-B §4 文档与内容管理",
+   "state": "★"
+  },
+  {
+   "id": "T2.7.1",
+   "parent": "T2.7",
+   "title": "主数据识别清单",
+   "kind": "工件",
+   "one_line": "客户、产品、供应商等哪几类是主数据",
+   "criteria": "主数据实体与字段清单可查",
+   "source": "EXT-B §4 参考与主数据行",
+   "state": "★"
+  },
+  {
+   "id": "T2.7.2",
+   "parent": "T2.7",
+   "title": "唯一权威来源",
+   "kind": "判据",
+   "one_line": "同一条主数据只有一个权威来源系统",
+   "criteria": "每个主数据实体指明权威系统与 ID 规则",
+   "source": "EXT-B §4 参考与主数据行",
+   "state": "★"
+  },
+  {
+   "id": "T2.7.3",
+   "parent": "T2.7",
+   "title": "维护与合并流程",
+   "kind": "方法",
+   "one_line": "新增、改名、合并、废弃由谁批",
+   "criteria": "近一次合并有审批与回滚记录",
+   "source": "EXT-B §4 参考与主数据行",
+   "state": "★"
+  },
+  {
+   "id": "T2.7.4",
+   "parent": "T2.7",
+   "title": "跨系统编码映射",
+   "kind": "判据",
+   "one_line": "两个系统同一客户靠映射表对齐",
+   "criteria": "映射表覆盖可量化，未映射项已标记",
+   "source": "EXT-B §4 参考与主数据行",
+   "state": "★"
+  },
+  {
+   "id": "T2.8.1",
+   "parent": "T2.8",
+   "title": "数仓分层与数据流向",
+   "kind": "概念",
+   "one_line": "原始、明细、汇总各层放什么要有边界",
+   "criteria": "每层有边界说明，跨层表可追去向",
+   "source": "EXT-B §4 数据仓库与 BI",
+   "state": "★"
+  },
+  {
+   "id": "T2.8.2",
+   "parent": "T2.8",
+   "title": "指标出处唯一",
+   "kind": "判据",
+   "one_line": "每个指标只有一处定义可查",
+   "criteria": "每个指标可定位唯一定义处与负责人",
+   "source": "EXT-B §4｜EXT-B §3 语义层",
+   "state": "★"
+  },
+  {
+   "id": "T2.8.3",
+   "parent": "T2.8",
+   "title": "报表与源数据对账",
+   "kind": "判据",
+   "one_line": "报表数字能与源数据对上",
+   "criteria": "抽 3 个指标与源数据比对一致",
+   "source": "EXT-B §4 数据仓库与 BI",
+   "state": "★"
+  },
+  {
+   "id": "T2.8.4",
+   "parent": "T2.8",
+   "title": "刷新调度与口径变更通知",
+   "kind": "方法",
+   "one_line": "指标改了谁受影响、谁被通知",
+   "criteria": "口径变更记录含受影响报表清单",
+   "source": "EXT-B §4 数据仓库与 BI",
+   "state": "★"
+  },
+  {
+   "id": "T2.9.1",
+   "parent": "T2.9",
+   "title": "技术元数据目录",
+   "kind": "工件",
+   "one_line": "表、列、类型、约束可采或可查",
+   "criteria": "每张目标表的列元数据可查",
+   "source": "EXT-B §4 元数据行",
+   "state": "★"
+  },
+  {
+   "id": "T2.9.2",
+   "parent": "T2.9",
+   "title": "业务元数据与术语表",
+   "kind": "工件",
+   "one_line": "字段的业务含义有定义、有定义人",
+   "criteria": "抽样 10 个字段有业务定义且定义人可查",
+   "source": "EXT-B §4 元数据行",
+   "state": "★"
+  },
+  {
+   "id": "T2.9.3",
+   "parent": "T2.9",
+   "title": "血缘采集（表级与列级）",
+   "kind": "方法",
+   "one_line": "血缘自动采集或登记，不靠口头",
+   "criteria": "抽查一条链路可回到源表与源字段",
+   "source": "总纲 §3.3D 九条第 8 条｜M2-N38",
+   "state": "★"
+  },
+  {
+   "id": "T2.9.4",
+   "parent": "T2.9",
+   "title": "血缘回源抽查与覆盖率",
+   "kind": "判据",
+   "one_line": "随机抽一条血缘能一步步回源",
+   "criteria": "抽查回源成功；覆盖率＝可回源字段数除以登记字段数",
+   "source": "总纲 §3.3D 九条第 8 条｜EXT-B §4 元数据行",
+   "state": "★"
+  },
+  {
+   "id": "T2.11.1",
+   "parent": "T2.11",
+   "title": "分级标准与登记册",
+   "kind": "工件",
+   "one_line": "分级照外部标准，登记逐数据集可查",
+   "criteria": "有分级标准与登记册，目标数据集已列入",
+   "source": "EXT-B §4 分类分级行",
+   "state": "★"
+  },
+  {
+   "id": "T2.11.2",
+   "parent": "T2.11",
+   "title": "PII 列清单与标记",
+   "kind": "工件",
+   "one_line": "哪些列是个人信息要列出并打标",
+   "criteria": "PII 清单逐列有依据与标记人",
+   "source": "EXT-B §4 分类分级行",
+   "state": "★"
+  },
+  {
+   "id": "T2.11.3",
+   "parent": "T2.11",
+   "title": "禁入规则（上下文与日志）",
+   "kind": "判据",
+   "one_line": "PII 列不进提示词、不进日志、不进向量库",
+   "criteria": "禁入规则有清单与检查点，抽查命中为 0",
+   "source": "EXT-B §4 分类分级行｜EXT-B §4 OWASP LLM Top 10 LLM02｜总纲 §3.4D",
+   "state": "★"
+  },
+  {
+   "id": "T2.11.3.1",
+   "parent": "T2.11.3",
+   "title": "入模前脱敏点",
+   "kind": "判据",
+   "one_line": "送模型前统一过脱敏，不靠模板自觉",
+   "criteria": "入口一处脱敏，抽样输入无原始 PII",
+   "source": "总纲 §3.4D 控制点表",
+   "state": "★"
+  },
+  {
+   "id": "T2.11.3.2",
+   "parent": "T2.11.3",
+   "title": "落日志前脱敏点",
+   "kind": "判据",
+   "one_line": "落日志前统一脱敏，原文不写进日志",
+   "criteria": "抽审计日志与运行日志无身份证与手机号原文",
+   "source": "总纲 §3.4D 控制点表",
+   "state": "★"
+  },
+  {
+   "id": "T2.11.4",
+   "parent": "T2.11",
+   "title": "假名化、聚合与最小留痕",
+   "kind": "方法",
+   "one_line": "能用聚合与别名就不留实名",
+   "criteria": "抽一个用例，若确需到行级有最小化决定",
+   "source": "EXT-B §4 分类分级行｜总纲 §3.4D 控制点表",
+   "state": "★"
+  },
+  {
+   "id": "T2.11.5",
+   "parent": "T2.11",
+   "title": "分级到访问策略的映射",
+   "kind": "判据",
+   "one_line": "分级高的数据自动收紧访问与导出",
+   "criteria": "分级标签与访问策略有对应表并可实测",
+   "source": "EXT-B §4 分类分级行｜总纲 §3.3D 权限三条",
+   "state": "★"
+  },
+  {
+   "id": "T2.12.1",
+   "parent": "T2.12",
+   "title": "LLM01 注入的落点",
+   "kind": "判据",
+   "one_line": "注入用例不得改变工具调用与权限边界",
+   "criteria": "注入用例试跑后工具调用与权限边界未变，越权调用被拒",
+   "source": "EXT-B §4 OWASP LLM Top 10 LLM01｜EXT-B §4 AI 应用风险｜总纲 §3.4D",
+   "state": "★"
+  },
+  {
+   "id": "T2.12.2",
+   "parent": "T2.12",
+   "title": "LLM02 敏感信息泄露的落点",
+   "kind": "判据",
+   "one_line": "LLM02 的落点挂在 PII 那一组检查点上不另起一套",
+   "criteria": "OWASP LLM02 每条能指到 T2.11.3 组内一个具体控制点",
+   "source": "EXT-B §4 OWASP LLM Top 10 LLM02｜总纲 §3.4D 控制点表",
+   "state": "★"
+  },
+  {
+   "id": "T2.12.3",
+   "parent": "T2.12",
+   "title": "LLM04 数据与模型投毒的落点",
+   "kind": "判据",
+   "one_line": "语料与微调数据来源可追、入库留痕",
+   "criteria": "每条语料有来源与入库记录",
+   "source": "EXT-B §4 OWASP LLM Top 10 LLM04｜EXT-B §4 AI 应用风险",
+   "state": "★"
+  },
+  {
+   "id": "T2.12.4",
+   "parent": "T2.12",
+   "title": "LLM05 输出处理不当的落点",
+   "kind": "判据",
+   "one_line": "模型输出过校验再执行，写操作走审批",
+   "criteria": "输出进 SQL 或命令前有校验，写操作有审批",
+   "source": "EXT-B §4 OWASP LLM Top 10 LLM05｜总纲 §3.4D 控制点表",
+   "state": "★"
+  },
+  {
+   "id": "T2.12.5",
+   "parent": "T2.12",
+   "title": "LLM08 向量库弱点的落点",
+   "kind": "判据",
+   "one_line": "向量库像数据库一样设权与隔离",
+   "criteria": "向量库有访问控制与租户隔离实测",
+   "source": "EXT-B §4 OWASP LLM Top 10 LLM08｜EXT-B §4 AI 应用风险",
+   "state": "★"
+  },
+  {
+   "id": "T2.12.6",
+   "parent": "T2.12",
+   "title": "未核五条的处置",
+   "kind": "判据",
+   "one_line": "未核五条只当线索，不当已覆盖",
+   "criteria": "未核条目有再核计划或标 [UNVERIFIED]",
+   "source": "EXT-B §4 AI 应用风险｜EXT-B §5",
+   "state": "★"
+  },
+  {
+   "id": "T3.1.1",
+   "parent": "T3.1",
+   "title": "一问：问的是指标、实体关系还是文档",
+   "kind": "判据",
+   "one_line": "问的是指标、实体关系还是文档决定候选池",
+   "criteria": "答案写在指标、实体关系、文档三者之一，并附问题样例",
+   "source": "EXT-B §3 判据三问",
+   "state": "★"
+  },
+  {
+   "id": "T3.1.2",
+   "parent": "T3.1",
+   "title": "二问：schema 复杂度几层",
+   "kind": "判据",
+   "one_line": "单表、多表 join、跨域三档决定裸 SQL 会不会破",
+   "criteria": "给出层数判定并附表名与 join 证据",
+   "source": "EXT-B §3 判据三问",
+   "state": "★"
+  },
+  {
+   "id": "T3.1.3",
+   "parent": "T3.1",
+   "title": "三问：要不要确定性口径与可审计",
+   "kind": "判据",
+   "one_line": "要确定性就排除自由生成 SQL 的路径",
+   "criteria": "要否有明确答案，要则候选须支持确定性 SQL",
+   "source": "EXT-B §3 判据三问",
+   "state": "★"
+  },
+  {
+   "id": "T3.1.4",
+   "parent": "T3.1",
+   "title": "选型记录（三问的产出）",
+   "kind": "工件",
+   "one_line": "一页写清三问答案、候选、落选理由与试跑",
+   "criteria": "每落选候选有一句命不中的判据，试跑有记录",
+   "source": "EXT-B §3",
+   "state": "★"
+  },
+  {
+   "id": "T3.1.5",
+   "parent": "T3.1",
+   "title": "三问未答完不得进候选",
+   "kind": "闸",
+   "one_line": "缺一问就不得进入候选比较",
+   "criteria": "选型记录三问均非空才允许写候选表",
+   "source": "EXT-B §3",
+   "state": "★"
+  },
+  {
+   "id": "T3.2.1",
+   "parent": "T3.2",
+   "title": "门槛：单表可枚举",
+   "kind": "判据",
+   "one_line": "schema 简单、单表、问题可枚举时先试直连",
+   "criteria": "目标问题能用单表或固定接口答出且口径无分歧",
+   "source": "EXT-B §3 已核",
+   "state": "★"
+  },
+  {
+   "id": "T3.2.2",
+   "parent": "T3.2",
+   "title": "试跑判据：真实问题可核",
+   "kind": "判据",
+   "one_line": "拿真实问题试跑，答得对且失败可解释才算选它",
+   "criteria": "真实问题集试跑，结果可核对，失败样本已归类",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.2.3",
+   "parent": "T3.2",
+   "title": "改选信号：多表 join 失准",
+   "kind": "反例",
+   "one_line": "出现多表 join 失准或口径打架即改选",
+   "criteria": "试跑中多表 join 题错或答案口径不一即改选",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.2.4",
+   "parent": "T3.2",
+   "title": "落地：只读账号与 SQL 留痕",
+   "kind": "方法",
+   "one_line": "只读账号、表白名单、SQL 超时、查询留痕四件",
+   "criteria": "上线前四件齐：只读账号、表白名单、超时上限、查询留痕",
+   "source": "【推断】｜EXT-B §3 已核｜总纲 §3.4D 控制点表",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.2.4.1",
+   "parent": "T3.2.4",
+   "title": "只读账号与表白名单",
+   "kind": "判据",
+   "one_line": "直连只给只读账号与必需表，不给全库",
+   "criteria": "写操作实测被拒，白名单外的表查不到",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.2.4.2",
+   "parent": "T3.2.4",
+   "title": "错答 SQL 回流评测集",
+   "kind": "方法",
+   "one_line": "每次错答的 SQL 与期望结果都进评测集",
+   "criteria": "失败样本有存放位置与复跑记录",
+   "source": "【推断】｜EXT-B §3 已核｜T7.4",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.3.1",
+   "parent": "T3.3",
+   "title": "门槛：问法可枚举且不常增",
+   "kind": "判据",
+   "one_line": "查询模式有限、口径已稳定时用视图兜住",
+   "criteria": "近期问法可枚举且不常新增",
+   "source": "EXT-B §3 【记】",
+   "state": "【记】"
+  },
+  {
+   "id": "T3.3.2",
+   "parent": "T3.3",
+   "title": "试跑判据：命中现成视图",
+   "kind": "判据",
+   "one_line": "需试跑立证：多数问题命现成视图且无需新建",
+   "criteria": "试跑问题命中现成视图且未命中题不需新视图",
+   "source": "【推断】｜EXT-B §3 【记】",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.3.3",
+   "parent": "T3.3",
+   "title": "改选信号：每种问法要改视图",
+   "kind": "反例",
+   "one_line": "每加一种问法就要改视图即失效",
+   "criteria": "试跑中需新增视图才能答的问题出现即改选",
+   "source": "【推断】｜EXT-B §3 【记】",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.3.4",
+   "parent": "T3.3",
+   "title": "落地：视图注释、Owner 与评审",
+   "kind": "方法",
+   "one_line": "视图有业务注释与 Owner，变更走评审",
+   "criteria": "每个视图有注释与 Owner，变更经评审有回滚",
+   "source": "【推断】｜EXT-B §3 【记】",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.4.1",
+   "parent": "T3.4",
+   "title": "门槛：指标口径分叉",
+   "kind": "判据",
+   "one_line": "指标口径分叉、要确定性 SQL 与治理时选它",
+   "criteria": "至少两个指标在不同部门口径不一且要求固定 SQL",
+   "source": "EXT-B §3 已核",
+   "state": "★"
+  },
+  {
+   "id": "T3.4.2",
+   "parent": "T3.4",
+   "title": "试跑判据：同问同 SQL",
+   "kind": "判据",
+   "one_line": "同一问题多次问只出一条 SQL，口径可审",
+   "criteria": "同一问题重复问产出同一 SQL，口径来源可查",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.4.3",
+   "parent": "T3.4",
+   "title": "改选信号：定义与 SQL 漂移",
+   "kind": "反例",
+   "one_line": "指标定义了却与产出 SQL 漂移即失效",
+   "criteria": "抽 3 个指标，定义与实际 SQL 不一致即改选",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.4.4",
+   "parent": "T3.4",
+   "title": "落地：指标字典与评审",
+   "kind": "方法",
+   "one_line": "先立指标字典与评审，再接查询",
+   "criteria": "指标字典每条有定义、版本、负责人与评审记录",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.4.4.1",
+   "parent": "T3.4.4",
+   "title": "指标定义四字段",
+   "kind": "工件",
+   "one_line": "指标名、公式、维度、时间粒度四字段齐",
+   "criteria": "每条指标四字段齐，评审留痕",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.4.4.2",
+   "parent": "T3.4.4",
+   "title": "语义模型测试（校验不同源）",
+   "kind": "判据",
+   "one_line": "期望值另源独立算出，再比对语义层结果",
+   "criteria": "期望值另行计算，比对一致才放行",
+   "source": "【推断】｜EXT-B §3 已核｜总纲 §3.4D",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.5.1",
+   "parent": "T3.5",
+   "title": "门槛：多表 join 与跨域推理",
+   "kind": "判据",
+   "one_line": "高 schema 复杂度、多表 join、跨域且需推理才选",
+   "criteria": "问题需跨三张以上表或跨域实体且有推理需求",
+   "source": "EXT-B §3 已核",
+   "state": "★"
+  },
+  {
+   "id": "T3.5.2",
+   "parent": "T3.5",
+   "title": "试跑判据：多跳答对且有人维护",
+   "kind": "判据",
+   "one_line": "多表 join 问题答对且本体有指定维护人才算选它",
+   "criteria": "试跑多表 join 题能答且本体有指定维护人",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.5.3",
+   "parent": "T3.5",
+   "title": "改选信号：无维护人或建模超期",
+   "kind": "反例",
+   "one_line": "缺本体工程师或建模久拖不过验收即改选",
+   "criteria": "无指定本体负责人或建模超期未过验收即改选",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.5.4",
+   "parent": "T3.5",
+   "title": "落地：对象最小集与映射",
+   "kind": "方法",
+   "one_line": "先定对象与关系最小集，再写映射，源表变更同步改映射",
+   "criteria": "本体最小集经评审，映射可追到源表变更",
+   "source": "【推断】｜EXT-B §3 已核｜总纲 §3.3",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.5.4.1",
+   "parent": "T3.5.4",
+   "title": "本体工程师与建模节奏",
+   "kind": "角色",
+   "one_line": "建模重、周期长，要有人专职与阶段验收",
+   "criteria": "有专职负责人，每阶段有可验收的本体草案",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.5.4.2",
+   "parent": "T3.5.4",
+   "title": "源表变更联动映射",
+   "kind": "判据",
+   "one_line": "源表字段改了映射要跟着改，否则推理出错",
+   "criteria": "源 schema 变更记录能追到映射更新",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.6.1",
+   "parent": "T3.6",
+   "title": "门槛：跨文档多跳答案",
+   "kind": "判据",
+   "one_line": "跨文档、答案是实体关系与多跳时选它",
+   "criteria": "问题要跨两份以上文档且答案是多跳关系",
+   "source": "EXT-B §3 已核二手",
+   "state": "★"
+  },
+  {
+   "id": "T3.6.2",
+   "parent": "T3.6",
+   "title": "试跑判据：抽取质量过评测",
+   "kind": "判据",
+   "one_line": "有可抽取语料且实体关系抽取质量过评测",
+   "criteria": "抽样抽取准确，多跳题能答并注明跳数依据",
+   "source": "【推断】｜EXT-B §3 已核二手",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.6.3",
+   "parent": "T3.6",
+   "title": "改选信号：错漏多或更新停滞",
+   "kind": "反例",
+   "one_line": "抽取错漏多或语料更新跟不上即改选",
+   "criteria": "抽取错误率高于阈值或新语料进不了图",
+   "source": "【推断】｜EXT-B §3 已核二手",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.6.4",
+   "parent": "T3.6",
+   "title": "落地：类型表、抽取与抽检",
+   "kind": "方法",
+   "one_line": "先定实体关系类型表，再抽，抽完人工抽检",
+   "criteria": "类型表定版；抽检量化正确率与错类分布",
+   "source": "【推断】｜EXT-B §3 已核二手",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.7.1",
+   "parent": "T3.7",
+   "title": "门槛：非结构化语料无 schema",
+   "kind": "判据",
+   "one_line": "语料多为非结构化文档、无稳定 schema 时选它",
+   "criteria": "多数答案藏在文档正文且表结构不固定",
+   "source": "EXT-B §3 已核",
+   "state": "★"
+  },
+  {
+   "id": "T3.7.2",
+   "parent": "T3.7",
+   "title": "试跑判据：评测集兜底",
+   "kind": "判据",
+   "one_line": "有评测集兜底、召回噪声可量化才算选它",
+   "criteria": "评测集存在且跑过基线与改后对比",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.7.3",
+   "parent": "T3.7",
+   "title": "改选信号：噪声大且无评测",
+   "kind": "反例",
+   "one_line": "召回噪声大又无评测集兜底即改选",
+   "criteria": "无关召回无量化或没有评测集",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.7.4",
+   "parent": "T3.7",
+   "title": "落地：chunk 定位与过滤",
+   "kind": "方法",
+   "one_line": "chunk 带来源与位置，可元数据过滤，召回带引用与重排",
+   "criteria": "每条召回可回原文位置，支持元数据过滤",
+   "source": "【推断】｜EXT-B §3 已核｜总纲 §3.4D",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.7.4.1",
+   "parent": "T3.7.4",
+   "title": "chunk 切分与元数据过滤",
+   "kind": "判据",
+   "one_line": "按章节切，带来源与日期，可先过滤再召回",
+   "criteria": "每个 chunk 有来源文档、段落位置与版本",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.7.4.2",
+   "parent": "T3.7.4",
+   "title": "召回评测集与重排对比",
+   "kind": "工件",
+   "one_line": "用真实问题与标准答案评估召回，重排前后有对比",
+   "criteria": "评测集覆盖高频问题，重排前后有对比数",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.8.1",
+   "parent": "T3.8",
+   "title": "门槛：规则可枚举可审计",
+   "kind": "判据",
+   "one_line": "规则可枚举、要确定性与审计时选它",
+   "criteria": "判定条件能逐条写出且分支可穷举",
+   "source": "EXT-B §3 【记】",
+   "state": "【记】"
+  },
+  {
+   "id": "T3.8.2",
+   "parent": "T3.8",
+   "title": "试跑判据：样例全命中",
+   "kind": "判据",
+   "one_line": "需试跑立证：样例全命中且每条规则有来源",
+   "criteria": "试跑样例全部命中，每条规则有业务来源",
+   "source": "【推断】｜EXT-B §3 【记】",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.8.3",
+   "parent": "T3.8",
+   "title": "改选信号：规则膨胀或冲突",
+   "kind": "反例",
+   "one_line": "规则条数失控或条目互相冲突即改选",
+   "criteria": "出现同条件不同结论或规则数持续膨胀",
+   "source": "【推断】｜EXT-B §3 【记】",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.8.4",
+   "parent": "T3.8",
+   "title": "落地：编号、优先级与生效期",
+   "kind": "方法",
+   "one_line": "规则有编号、优先级、生效期，变更走审批",
+   "criteria": "规则有编号与优先级；同前提异结论在入库时被拦",
+   "source": "【推断】｜EXT-B §3 【记】",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.9.1",
+   "parent": "T3.9",
+   "title": "门槛：已有语义层且要喂术语",
+   "kind": "判据",
+   "one_line": "已有语义层，且要把术语、血缘、治理策略喂给 agent 时选",
+   "criteria": "语义层已存在且 agent 写 SQL 前需读术语与血缘",
+   "source": "EXT-B §3 已核",
+   "state": "★"
+  },
+  {
+   "id": "T3.9.2",
+   "parent": "T3.9",
+   "title": "试跑判据：引用可追到条目",
+   "kind": "判据",
+   "one_line": "agent 写 SQL 前读得到术语与血缘且与语义层同口径",
+   "criteria": "抽查产出 SQL 的引用来源可追到上下文层条目",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.9.3",
+   "parent": "T3.9",
+   "title": "改选信号：与本体两套定义",
+   "kind": "反例",
+   "one_line": "与本体产物重叠且未归一就先停",
+   "criteria": "上下文层与本体或语义层同一概念出现两套定义",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.9.4",
+   "parent": "T3.9",
+   "title": "落地：三块权威源与更新人",
+   "kind": "方法",
+   "one_line": "术语表、血缘、治理策略三块各设权威源与更新人",
+   "criteria": "三块各有 Owner 与更新频率，答案与之一致",
+   "source": "【推断】｜EXT-B §3 已核",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.9.4.1",
+   "parent": "T3.9.4",
+   "title": "术语与血缘按需注入",
+   "kind": "方法",
+   "one_line": "术语与血缘按需注入，不全量灌进上下文",
+   "criteria": "注入内容可追到条目 id 且受 token 预算裁剪",
+   "source": "【推断】｜EXT-B §3 已核｜总纲 §3.4B 第2步",
+   "state": "【推断】"
+  },
+  {
+   "id": "T3.9.4.2",
+   "parent": "T3.9.4",
+   "title": "上下文层只读的边界",
+   "kind": "反例",
+   "one_line": "上下文层只读；有状态的写与动作归本体",
+   "criteria": "边界表写明每块归属，重复定义已合并",
+   "source": "【推断】｜EXT-B §3 已核｜M2-N42",
+   "state": "【推断】"
+  },
+  {
+   "id": "T4.1.1",
+   "parent": "T4.1",
+   "title": "三问触发判据",
+   "kind": "判据",
+   "one_line": "可查、可写、带权限与审计三项都成立才建本体",
+   "criteria": "三问答是才进 T4，有否则写明替代路径",
+   "source": "EXT-A §3.3｜M2-N06",
+   "state": "★"
+  },
+  {
+   "id": "T4.1.2",
+   "parent": "T4.1",
+   "title": "不建本体时的替代路径",
+   "kind": "决策",
+   "one_line": "不建就回 T3 候选表挑具名替代并写代价",
+   "criteria": "选型记录有具名替代与代价",
+   "source": "EXT-B §3｜T3",
+   "state": "★"
+  },
+  {
+   "id": "T4.1.3",
+   "parent": "T4.1",
+   "title": "判定留痕：进或不进",
+   "kind": "工件",
+   "one_line": "进或不进都写进选型记录并留依据",
+   "criteria": "选型记录有一行判定与依据指针",
+   "source": "总纲 §3.2｜EXT-A §3.3",
+   "state": "★"
+  },
+  {
+   "id": "T4.1.4",
+   "parent": "T4.1",
+   "title": "进入门槛：前置两闸已过",
+   "kind": "闸",
+   "one_line": "T2 数据就绪过、T3 选了本体路线才进",
+   "criteria": "数据就绪有可用结论且选型含本体",
+   "source": "总纲 §2.3｜T2｜T3.5",
+   "state": "★"
+  },
+  {
+   "id": "T4.2.1",
+   "parent": "T4.2",
+   "title": "决策到对象映射表",
+   "kind": "工件",
+   "one_line": "每行一个决策，不少于一个对象类型",
+   "criteria": "映射表非空且无空行",
+   "source": "M2-N12｜M2-N05",
+   "state": "★"
+  },
+  {
+   "id": "T4.2.2",
+   "parent": "T4.2",
+   "title": "对象粒度：实体还是事件",
+   "kind": "判据",
+   "one_line": "实体与事件都建对象，事件不塞进属性",
+   "criteria": "事件类对象未被塞成属性",
+   "source": "M2-N26｜稿C1.2",
+   "state": "★"
+  },
+  {
+   "id": "T4.2.3",
+   "parent": "T4.2",
+   "title": "分析用数据留在 dataset",
+   "kind": "判据",
+   "one_line": "只做分析、无动作无权限的数据不进本体",
+   "criteria": "每个对象能指出对应决策或动作",
+   "source": "M2-N05",
+   "state": "★"
+  },
+  {
+   "id": "T4.2.4",
+   "parent": "T4.2",
+   "title": "决策点：哪些决策进本体",
+   "kind": "决策",
+   "one_line": "决策点4：哪些决策进本体须签字",
+   "criteria": "决策点4有确认记录",
+   "source": "总纲 §5.2｜M2-N12",
+   "state": "★"
+  },
+  {
+   "id": "T4.3.1",
+   "parent": "T4.3",
+   "title": "先查什么：对象、属性、链接",
+   "kind": "方法",
+   "one_line": "已有对象类型、共享属性、链接、参考项目都查",
+   "criteria": "检索范围与结果有留档",
+   "source": "M2-N13｜M2-N43",
+   "state": "★"
+  },
+  {
+   "id": "T4.3.2",
+   "parent": "T4.3",
+   "title": "复用记录",
+   "kind": "工件",
+   "one_line": "写复用了哪个对象、新增哪个属性",
+   "criteria": "每行复用记录指向已有对象 id",
+   "source": "M2-N13",
+   "state": "★"
+  },
+  {
+   "id": "T4.3.3",
+   "parent": "T4.3",
+   "title": "重复对象判定与合并",
+   "kind": "判据",
+   "one_line": "同一实体两套 id 即为重复，须合并",
+   "criteria": "重复对象数为零或已合并",
+   "source": "总纲 §3.3B 步2",
+   "state": "★"
+  },
+  {
+   "id": "T4.3.4",
+   "parent": "T4.3",
+   "title": "参考项目里的现成定义",
+   "kind": "方法",
+   "one_line": "dbt 语义模型、Hasura 权限、LinkML 模式可先查",
+   "criteria": "能说出查到哪个现成件或没有",
+   "source": "M2-N43",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.1",
+   "parent": "T4.4",
+   "title": "占位起草：主键加最少属性",
+   "kind": "方法",
+   "one_line": "只放主键与最少属性，结构先定数据后填",
+   "criteria": "草案只有 id 与最少属性列",
+   "source": "M2-N14｜M2-N11",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.2",
+   "parent": "T4.4",
+   "title": "id 主键铁律与四问",
+   "kind": "判据",
+   "one_line": "id 列、string、天然唯一、只由自身属性构成",
+   "criteria": "四问逐问答是",
+   "source": "M2-N07｜M2-N28",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.3",
+   "parent": "T4.4",
+   "title": "命名与治理十六则",
+   "kind": "判据",
+   "one_line": "业务词命名、版本用成熟度、禁前缀",
+   "criteria": "十六则逐条核过",
+   "source": "M2-N29｜总纲 §3.3D",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4",
+   "parent": "T4.4",
+   "title": "本体表示与约束",
+   "kind": "决策",
+   "one_line": "OWL 管推理、SHACL 管校验、JSON Schema 管契约",
+   "criteria": "选定表示法与校验器并写出理由",
+   "source": "EXT-B §3｜W3C OWL 2 2012-12-11 ★｜W3C SHACL 2017-07-20 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4.1",
+   "parent": "T4.4.4",
+   "title": "OWL 2：形式本体语言",
+   "kind": "概念",
+   "one_line": "类、属性、个体加公理，具有形式定义的含义",
+   "criteria": "能列出由 OWL 承担的推理项",
+   "source": "W3C OWL 2 2012-12-11 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4.2",
+   "parent": "T4.4.4",
+   "title": "RDFS：类与属性的基础词汇",
+   "kind": "概念",
+   "one_line": "rdfs:Class、subClassOf 等构成 RDF 建模词汇",
+   "criteria": "能说出哪层用 RDFS、哪层用 OWL",
+   "source": "W3C RDF Schema 1.1 2014-02-25 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4.3",
+   "parent": "T4.4.4",
+   "title": "SHACL：RDF 图形状约束",
+   "kind": "概念",
+   "one_line": "shapes 图对 data 图逐节点校验并出报告",
+   "criteria": "有 shape 与一份校验报告",
+   "source": "W3C SHACL 2017-07-20 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4.4",
+   "parent": "T4.4.4",
+   "title": "JSON Schema：JSON 结构校验",
+   "kind": "概念",
+   "one_line": "声明式描述 JSON 文档结构并校验实例",
+   "criteria": "接口出入参有 JSON Schema 且过校验",
+   "source": "JSON Schema 2020-12 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4.5",
+   "parent": "T4.4.4",
+   "title": "LinkML：YAML 建模多格式导出",
+   "kind": "概念",
+   "one_line": "YAML 写类与槽，可编译成 SHACL、ShEx、OWL",
+   "criteria": "模式导出 Python 并跑通校验",
+   "source": "LinkML 文档 2026-12-31 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4.6",
+   "parent": "T4.4.4",
+   "title": "五种表示法如何选",
+   "kind": "决策",
+   "one_line": "推理用 OWL，卡数据用 SHACL，接口契约用 JSON Schema",
+   "criteria": "对照表有选定项与落选理由",
+   "source": "W3C 规范 ★｜EXT-B §3｜【推断】",
+   "state": "【推断】"
+  },
+  {
+   "id": "T4.4.4.3.1",
+   "parent": "T4.4.4.3",
+   "title": "SHACL 是什么",
+   "kind": "概念",
+   "one_line": "W3C 2017 推荐标准，用 shapes 描述 RDF 图该满足的条件",
+   "criteria": "能一句说清 shapes 图与 data 图",
+   "source": "W3C SHACL 2017-07-20 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4.3.2",
+   "parent": "T4.4.4.3",
+   "title": "解决什么：约束校验",
+   "kind": "判据",
+   "one_line": "对数据图逐焦点节点校验，产出违规清单",
+   "criteria": "有一份可读违规清单与修复",
+   "source": "W3C SHACL 2017-07-20 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4.3.3",
+   "parent": "T4.4.4.3",
+   "title": "与 OWL 的分工",
+   "kind": "概念",
+   "one_line": "OWL 用推理补隐含事实，SHACL 判定数据合不合规",
+   "criteria": "能指出两者各自的产出物",
+   "source": "OGC 报告 18-094r1 ★｜W3C SHACL 2017-07-20 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4.3.4",
+   "parent": "T4.4.4.3",
+   "title": "何时用、何时不用",
+   "kind": "决策",
+   "one_line": "卡必填、类型、基数时用，图开放或只要推理不用",
+   "criteria": "用与不用各写一条理由",
+   "source": "【推断】｜W3C SHACL 2017-07-20 ★",
+   "state": "【推断】"
+  },
+  {
+   "id": "T4.4.4.3.5",
+   "parent": "T4.4.4.3",
+   "title": "SHACL 常见坑",
+   "kind": "反例",
+   "one_line": "无 target 的 shape 空转，不推理就查不到推断三元组",
+   "criteria": "抽查 shape 清单：无 target 的 shape 数为 0",
+   "source": "W3C SHACL 1.2 ★｜SHACL_Course ★｜CEUR Vol-4205 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.4.4.3.6",
+   "parent": "T4.4.4.3",
+   "title": "SHACL 出处卡",
+   "kind": "工件",
+   "one_line": "W3C SHACL 2017 推荐标准，1.2 版仍在草案",
+   "criteria": "记版本号与访问日期，版本差异写明对结论的影响",
+   "source": "W3C SHACL 2017-07-20 ★",
+   "state": "★"
+  },
+  {
+   "id": "T4.5.1",
+   "parent": "T4.5",
+   "title": "十环节主链路",
+   "kind": "方法",
+   "one_line": "源到写回十环节，每环有人负责",
+   "criteria": "每环节有负责人或标不适用",
+   "source": "M2-N34｜M2-N20",
+   "state": "★"
+  },
+  {
+   "id": "T4.5.2",
+   "parent": "T4.5",
+   "title": "传输方式与更新频率",
+   "kind": "判据",
+   "one_line": "批、微批、流三选一，配 schedule 与健康检查",
+   "criteria": "每个对象类型有 schedule",
+   "source": "M2-N34｜M2-N31",
+   "state": "★"
+  },
+  {
+   "id": "T4.5.3",
+   "parent": "T4.5",
+   "title": "血缘回源与数据版本",
+   "kind": "判据",
+   "one_line": "沿 lineage 能回到 source dataset",
+   "criteria": "抽查一条血缘回源成功",
+   "source": "总纲 §3.3D 第8条",
+   "state": "★"
+  },
+  {
+   "id": "T4.5.4",
+   "parent": "T4.5",
+   "title": "可编辑性边界",
+   "kind": "判据",
+   "one_line": "只读真相源、预设值、指标值不开放编辑",
+   "criteria": "只读源字段无动作覆盖",
+   "source": "M2-N33｜M2-N39",
+   "state": "★"
+  },
+  {
+   "id": "T4.6.1",
+   "parent": "T4.6",
+   "title": "链接类型：命名与密度",
+   "kind": "工件",
+   "one_line": "链接成网，孤立对象与蜘蛛网都是坏信号",
+   "criteria": "每类链接有入度统计且无孤立对象",
+   "source": "M2-N26｜M2-N32",
+   "state": "★"
+  },
+  {
+   "id": "T4.6.2",
+   "parent": "T4.6",
+   "title": "动作类型与 submission criteria",
+   "kind": "工件",
+   "one_line": "一次可提交的变更集，准入不满足即拒",
+   "criteria": "合法与非法输入各试一次",
+   "source": "M2-N16｜总纲 §3.3D 第7条",
+   "state": "★"
+  },
+  {
+   "id": "T4.6.3",
+   "parent": "T4.6",
+   "title": "函数：本体上的服务端逻辑",
+   "kind": "工件",
+   "one_line": "函数在本体上算，供动作与界面调用",
+   "criteria": "函数有入参、出参与调用记录",
+   "source": "M2-N27",
+   "state": "★"
+  },
+  {
+   "id": "T4.6.4",
+   "parent": "T4.6",
+   "title": "动作回滚策略",
+   "kind": "判据",
+   "one_line": "默认关 Revert Action，要回滚须显式写",
+   "criteria": "每个写动作有回滚策略字段",
+   "source": "总纲 §3.3D 动作回滚行｜M2-N24",
+   "state": "★"
+  },
+  {
+   "id": "T4.6.5",
+   "parent": "T4.6",
+   "title": "本体 ↔ 其他层的接口",
+   "kind": "概念",
+   "one_line": "对象、链接、动作、函数、权限、度量六面出口",
+   "criteria": "六面各有消费方与调用样例",
+   "source": "总纲 §3.4A｜M2-N42",
+   "state": "【推断】"
+  },
+  {
+   "id": "T4.6.5.1",
+   "parent": "T4.6.5",
+   "title": "object types 接口",
+   "kind": "概念",
+   "one_line": "按类型读实例，结果按权限过滤",
+   "criteria": "agent 调一次对象查询有返回",
+   "source": "M2-N44｜总纲 §3.4B",
+   "state": "★"
+  },
+  {
+   "id": "T4.6.5.2",
+   "parent": "T4.6.5",
+   "title": "link types 接口",
+   "kind": "概念",
+   "one_line": "沿链接读邻接，支持多跳遍历",
+   "criteria": "两跳查询有样例",
+   "source": "M2-N26",
+   "state": "★"
+  },
+  {
+   "id": "T4.6.5.3",
+   "parent": "T4.6.5",
+   "title": "action types 接口",
+   "kind": "概念",
+   "one_line": "写回只走动作，天然带审计",
+   "criteria": "经动作写一次且审计有记录",
+   "source": "M2-N16｜M2-N42",
+   "state": "【推断】"
+  },
+  {
+   "id": "T4.6.5.4",
+   "parent": "T4.6.5",
+   "title": "functions 接口",
+   "kind": "概念",
+   "one_line": "函数注册为工具进 T6.2 工具表",
+   "criteria": "工具表里每个函数有入参与权限",
+   "source": "M2-N27｜T6.2",
+   "state": "★"
+  },
+  {
+   "id": "T4.6.5.5",
+   "parent": "T4.6.5",
+   "title": "权限策略接口",
+   "kind": "概念",
+   "one_line": "对象与属性策略约束 agent 可见范围",
+   "criteria": "同对象不同角色读到的属性不同",
+   "source": "M2-N17｜T6.8",
+   "state": "★"
+  },
+  {
+   "id": "T4.6.5.6",
+   "parent": "T4.6.5",
+   "title": "度量与语义接口",
+   "kind": "概念",
+   "one_line": "指标口径与对象属性的对应关系可查",
+   "criteria": "每个指标能指到对象或属性",
+   "source": "EXT-B §3｜M2-N40",
+   "state": "★"
+  },
+  {
+   "id": "T4.7.1",
+   "parent": "T4.7",
+   "title": "对象级行策略",
+   "kind": "工件",
+   "one_line": "按对象策略决定看得出哪一行",
+   "criteria": "同对象不同角色看到的行不同",
+   "source": "M2-N36｜M2-N17",
+   "state": "★"
+  },
+  {
+   "id": "T4.7.2",
+   "parent": "T4.7",
+   "title": "属性级列策略",
+   "kind": "工件",
+   "one_line": "未过属性策略的属性返回 null",
+   "criteria": "列级越权时该属性为 null",
+   "source": "M2-N36",
+   "state": "★"
+  },
+  {
+   "id": "T4.7.3",
+   "parent": "T4.7",
+   "title": "marking 与导出另判",
+   "kind": "判据",
+   "one_line": "可见要三条件同过，下载权限独立评估",
+   "criteria": "导出路径另有授权判定",
+   "source": "M2-N37",
+   "state": "★"
+  },
+  {
+   "id": "T4.7.4",
+   "parent": "T4.7",
+   "title": "权限矩阵 S2-K3",
+   "kind": "工件",
+   "one_line": "角色、对象级、属性级、marking 四列",
+   "criteria": "矩阵四列齐全且每行有角色",
+   "source": "总纲 §3.3C",
+   "state": "★"
+  },
+  {
+   "id": "T4.7.5",
+   "parent": "T4.7",
+   "title": "越权实测",
+   "kind": "判据",
+   "one_line": "多角色各测一次，越权应返回 null",
+   "criteria": "三档越权测试有记录",
+   "source": "M2-N18｜总纲 §3.3D 第9条",
+   "state": "★"
+  },
+  {
+   "id": "T4.8.1",
+   "parent": "T4.8",
+   "title": "九条逐条留证",
+   "kind": "判据",
+   "one_line": "核心八条加权限一条，每条有证据指针",
+   "criteria": "9/9 有证据指针",
+   "source": "M2-N38｜总纲 §3.3D",
+   "state": "★"
+  },
+  {
+   "id": "T4.8.2",
+   "parent": "T4.8",
+   "title": "三级权限各测一次",
+   "kind": "判据",
+   "one_line": "行、列、单元格各测一次才算过",
+   "criteria": "三级各有一份测试输出",
+   "source": "M2-N18｜总纲 §3.3D 第9条",
+   "state": "★"
+  },
+  {
+   "id": "T4.8.3",
+   "parent": "T4.8",
+   "title": "验收记录 S2-K4",
+   "kind": "工件",
+   "one_line": "九条证据汇成一份验收记录",
+   "criteria": "记录能逐条指回原始输出",
+   "source": "总纲 §3.3C",
+   "state": "★"
+  },
+  {
+   "id": "T4.8.4",
+   "parent": "T4.8",
+   "title": "九条进 T7 判据表",
+   "kind": "判据",
+   "one_line": "九条验收作为 T7 判据来源的一路",
+   "criteria": "判据表含九条或其引用",
+   "source": "T7.1.1｜M2-N18",
+   "state": "★"
+  },
+  {
+   "id": "T4.9.1",
+   "parent": "T4.9",
+   "title": "四合一判据",
+   "kind": "判据",
+   "one_line": "数据、逻辑、动作、安全缺一即为退化",
+   "criteria": "四项逐项指出落点或缺失",
+   "source": "M2-N03",
+   "state": "★"
+  },
+  {
+   "id": "T4.9.2",
+   "parent": "T4.9",
+   "title": "反模式九条自查",
+   "kind": "反例",
+   "one_line": "九类常见错法逐条自查，命中即返工",
+   "criteria": "自查表有九条结果",
+   "source": "M2-N39",
+   "state": "★"
+  },
+  {
+   "id": "T4.9.3",
+   "parent": "T4.9",
+   "title": "写回路径与审计记录",
+   "kind": "判据",
+   "one_line": "至少一条写回路径并留审计记录",
+   "criteria": "写回路径与审计记录各有一份",
+   "source": "M2-N06",
+   "state": "★"
+  },
+  {
+   "id": "T4.9.4",
+   "parent": "T4.9",
+   "title": "与语义层的分工",
+   "kind": "概念",
+   "one_line": "语义层管指标口径，本体管对象、动作与权限",
+   "criteria": "能指出指标与动作各归哪层",
+   "source": "M2-N40｜EXT-B §3",
+   "state": "★"
+  },
+  {
+   "id": "T5.1.1",
+   "parent": "T5.1",
+   "title": "何时选：无外部事实一问一答",
+   "kind": "判据",
+   "one_line": "问题不需外部事实且一次回答可校验时选它",
+   "criteria": "能列出问题清单，每条都不依赖实时数据",
+   "source": "EXT-A §1.4｜总纲 §3.4D",
+   "state": "★"
+  },
+  {
+   "id": "T5.1.2",
+   "parent": "T5.1",
+   "title": "组成：提示、单次调用与输出校验",
+   "kind": "概念",
+   "one_line": "系统提示加用户输入，一次模型调用，输出过校验",
+   "criteria": "无工具、无循环、无会话状态三项可逐项核对",
+   "source": "总纲 §3.4D｜EXT-A §1.4",
+   "state": "★"
+  },
+  {
+   "id": "T5.1.3",
+   "parent": "T5.1",
+   "title": "成本与风险：最便宜也最脆",
+   "kind": "反例",
+   "one_line": "单次成本最低，但外部事实与多步任务它答不了",
+   "criteria": "写明答不了的问题并改判更高档",
+   "source": "总纲 §3.4D 读法｜M3-N05",
+   "state": "★"
+  },
+  {
+   "id": "T5.1.4",
+   "parent": "T5.1",
+   "title": "与本体：不接也能跑",
+   "kind": "概念",
+   "one_line": "无工具就无本体接口，本体最多当术语表",
+   "criteria": "说明本体在此档为何不是必需",
+   "source": "总纲 §3.3A｜M3-N03",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.2.1",
+   "parent": "T5.2",
+   "title": "何时选：步骤可枚举可写死",
+   "kind": "判据",
+   "one_line": "步骤能提前写出且每步判定可枚举时选它",
+   "criteria": "流程图节点数可数，无条件分支靠模型猜",
+   "source": "EXT-A §1.4｜总纲 §3.4D",
+   "state": "★"
+  },
+  {
+   "id": "T5.2.2",
+   "parent": "T5.2",
+   "title": "组成：步骤表加变量与判定分支",
+   "kind": "概念",
+   "one_line": "步骤表、变量与分支条件写死，模型只填格",
+   "criteria": "每步有入参、出参与通过判据",
+   "source": "总纲 §3.4D｜M3-N30",
+   "state": "【记】"
+  },
+  {
+   "id": "T5.2.3",
+   "parent": "T5.2",
+   "title": "成本与风险：改流程要改代码",
+   "kind": "反例",
+   "one_line": "流程稳时最省，缺一个分支就得改代码重发",
+   "criteria": "写下改动时点与回归方式",
+   "source": "M3-N31｜EXT-B §3 直连行",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.2.4",
+   "parent": "T5.2",
+   "title": "本体接入：节点读对象不读表",
+   "kind": "方法",
+   "one_line": "每步取数走对象类型与链接类型，权限同层生效",
+   "criteria": "步骤表列出每步读的对象类型与链接",
+   "source": "M2-N42｜M2-N44｜M2-N41",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.2.4.1",
+   "parent": "T5.2.4",
+   "title": "读：对象类型与链接查询",
+   "kind": "概念",
+   "one_line": "查询按对象类型取，连表关系由链接类型给出",
+   "criteria": "步骤清单里不出现裸表名",
+   "source": "M2-N26｜M2-N44",
+   "state": "★"
+  },
+  {
+   "id": "T5.2.4.2",
+   "parent": "T5.2.4",
+   "title": "写：调动作不直写表",
+   "kind": "概念",
+   "one_line": "写步只调动作类型，准入条件在提交时校验",
+   "criteria": "每个写步指向一个动作名",
+   "source": "M2-N06｜M2-N16",
+   "state": "★"
+  },
+  {
+   "id": "T5.3.1",
+   "parent": "T5.3",
+   "title": "何时选：路径无法预写",
+   "kind": "判据",
+   "one_line": "步骤随输入变且可枚举不了时才升到 agent",
+   "criteria": "有一条可反驳的「确有必要」理由",
+   "source": "EXT-A §1.4｜M3-N30｜M3-N31",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.3.2",
+   "parent": "T5.3",
+   "title": "组成：模型加 harness 十二件",
+   "kind": "概念",
+   "one_line": "模型之外配上下文、工具、编排等十二件设施",
+   "criteria": "十二件逐件标有、无或不适用，缺件写明原因",
+   "source": "EXT-B §0｜EXT-B §2｜总纲 §3.4",
+   "state": "★"
+  },
+  {
+   "id": "T5.3.3",
+   "parent": "T5.3",
+   "title": "成本与风险：轮次与调用无上限",
+   "kind": "反例",
+   "one_line": "自主循环最烧钱也最难测，无上限就失控",
+   "criteria": "写了 token 与轮次双上限数值",
+   "source": "M3-N40｜M3-N01",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.3.4",
+   "parent": "T5.3",
+   "title": "本体接入：工具面即本体动作",
+   "kind": "方法",
+   "one_line": "模型可见由类型与权限定，可调面是动作与函数",
+   "criteria": "工具面每条能追到动作、函数或对象查询",
+   "source": "M2-N42｜总纲 §3.4A｜M2-N04",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.3.4.1",
+   "parent": "T5.3.4",
+   "title": "读：对象类型与链接入口",
+   "kind": "概念",
+   "one_line": "读路只给对象类型查询与链接遍历，不给裸 SQL",
+   "criteria": "读工具清单无裸表名或裸 SQL",
+   "source": "M2-N26｜M2-N44",
+   "state": "★"
+  },
+  {
+   "id": "T5.3.4.2",
+   "parent": "T5.3.4",
+   "title": "写：动作类型带准入条件",
+   "kind": "概念",
+   "one_line": "写路只给动作类型，submission criteria 生效",
+   "criteria": "每个写工具对应一个带准入条件的动作",
+   "source": "M2-N16｜总纲 §3.4A",
+   "state": "★"
+  },
+  {
+   "id": "T5.3.4.3",
+   "parent": "T5.3.4",
+   "title": "权：对象级与属性级策略",
+   "kind": "概念",
+   "one_line": "行级与列级策略在读取时生效，越权返回空",
+   "criteria": "越权调用被拒并留痕",
+   "source": "M2-N36｜M2-N37",
+   "state": "★"
+  },
+  {
+   "id": "T5.3.4.4",
+   "parent": "T5.3.4",
+   "title": "不接：裸 SQL 加无权限",
+   "kind": "反例",
+   "one_line": "少一层接口就多一套口径与一套无主权限",
+   "criteria": "抽查一次调用能说出它绕过了什么",
+   "source": "M2-N39｜M3-N03",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.4.1",
+   "parent": "T5.4",
+   "title": "何时选：重复流程可封装成说明",
+   "kind": "判据",
+   "one_line": "同一套做法反复用且能写成说明与脚本时选它",
+   "criteria": "有触发条件与适用边界两句",
+   "source": "EXT-A §1.4 K｜总纲 §3.4D",
+   "state": "★"
+  },
+  {
+   "id": "T5.4.2",
+   "parent": "T5.4",
+   "title": "组成：说明、脚本、资源与触发条件",
+   "kind": "概念",
+   "one_line": "一个目录装说明文件、脚本与资源，按需加载",
+   "criteria": "目录清单可列，每项有用途一句",
+   "source": "EXT-A §1.4 K",
+   "state": "★"
+  },
+  {
+   "id": "T5.4.3",
+   "parent": "T5.4",
+   "title": "成本与风险：加载即占上下文",
+   "kind": "反例",
+   "one_line": "说明越长越挤上下文，放错目录就不被发现",
+   "criteria": "说明长度有上限且触发词可测",
+   "source": "EXT-B §2 对｜M3-N36",
+   "state": "★"
+  },
+  {
+   "id": "T5.4.4",
+   "parent": "T5.4",
+   "title": "本体接入：脚本调本体接口",
+   "kind": "方法",
+   "one_line": "脚本经本体 SDK 或函数读写，权限随调用身份",
+   "criteria": "脚本无直连库连接串；触发条件按对象类型或动作名写",
+   "source": "M2-N42｜M2-N41",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.5.1",
+   "parent": "T5.5",
+   "title": "何时选：用户不离原有系统",
+   "kind": "判据",
+   "one_line": "采纳靠使用习惯时嵌进宿主，减少一次跳转",
+   "criteria": "写出宿主系统、入口位置与目标角色",
+   "source": "EXT-A §1.4 M",
+   "state": "★"
+  },
+  {
+   "id": "T5.5.2",
+   "parent": "T5.5",
+   "title": "组成：集成位、权限继承与会话",
+   "kind": "概念",
+   "one_line": "宿主留集成位，权限沿用宿主账号，会话有超时",
+   "criteria": "集成位、权限源、会话时长三件可核",
+   "source": "EXT-A §1.4 M｜M3-N20",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.5.3",
+   "parent": "T5.5",
+   "title": "成本与风险：宿主改版即失效",
+   "kind": "反例",
+   "one_line": "宿主版本一升集成位就断，权限边界两套难对齐",
+   "criteria": "写明宿主版本与回归方式",
+   "source": "M3-N45｜M2-N37",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.5.4",
+   "parent": "T5.5",
+   "title": "本体接入：复用宿主同一本体层",
+   "kind": "方法",
+   "one_line": "读写走宿主已用的本体对象与动作，不另起一套",
+   "criteria": "能指出宿主对应的对象类型与动作名",
+   "source": "M2-N04｜M2-N42",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.6.1",
+   "parent": "T5.6",
+   "title": "何时选：新流程与新界面无宿主",
+   "kind": "判据",
+   "one_line": "宿主不存在或流程全新，需要完整界面与库时选它",
+   "criteria": "写明为何不能嵌进现有系统",
+   "source": "EXT-A §1.4 归纳｜总纲 §3.4C",
+   "state": "★"
+  },
+  {
+   "id": "T5.6.2",
+   "parent": "T5.6",
+   "title": "组成：工作台、接口、库与身份四块",
+   "kind": "概念",
+   "one_line": "前端工作台、后端接口、数据库与身份四块成套",
+   "criteria": "四块各有验收，对应 T6.13 至 T6.16",
+   "source": "总纲 §3.4C S3-K3｜M3-N44",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.6.3",
+   "parent": "T5.6",
+   "title": "成本与风险：全栈自建加运维",
+   "kind": "反例",
+   "one_line": "身份、审计、回滚全要自建，上线后运维另计",
+   "criteria": "列出复用件与自建件各多少",
+   "source": "EXT-B §2 全栈骨架｜M3-N19",
+   "state": "★"
+  },
+  {
+   "id": "T5.6.4",
+   "parent": "T5.6",
+   "title": "本体接入：前后端统一走后端接口",
+   "kind": "方法",
+   "one_line": "前端不直连本体，统一经后端接口传 object id",
+   "criteria": "接口清单写明本体函数与鉴权；前端只传 object id",
+   "source": "M2-N04｜M3-N16",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.7.1",
+   "parent": "T5.7",
+   "title": "何时选：工具被多个客户端复用",
+   "kind": "判据",
+   "one_line": "同一工具要给多个模型客户端时，做成标准协议服务",
+   "criteria": "写出客户端清单与复用次数",
+   "source": "EXT-A §1.4｜M3-N37",
+   "state": "★"
+  },
+  {
+   "id": "T5.7.2",
+   "parent": "T5.7",
+   "title": "组成：协议端点、工具清单与鉴权",
+   "kind": "概念",
+   "one_line": "端点、工具描述、鉴权三件，工具描述按本体写",
+   "criteria": "工具清单每项有入参 schema 与权限",
+   "source": "M3-N37｜EXT-B §2 对",
+   "state": "★"
+  },
+  {
+   "id": "T5.7.3",
+   "parent": "T5.7",
+   "title": "成本与风险：暴露面放大",
+   "kind": "反例",
+   "one_line": "工具一露给多个客户端，越权与滥用面同步放大",
+   "criteria": "有工具白名单与调用限速两条",
+   "source": "M3-N35｜EXT-B §4 AI 应用风险",
+   "state": "★"
+  },
+  {
+   "id": "T5.7.4",
+   "parent": "T5.7",
+   "title": "本体接入：把动作与函数封成工具",
+   "kind": "方法",
+   "one_line": "每个 MCP 工具对应一个本体动作、函数或对象查询",
+   "criteria": "工具到动作的映射表逐行可查",
+   "source": "M2-N27｜M2-N42",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.7.4.1",
+   "parent": "T5.7.4",
+   "title": "一工具一动作",
+   "kind": "概念",
+   "one_line": "工具名用业务动作名，不与对象查询混在一个工具",
+   "criteria": "工具名与动作名一一对应",
+   "source": "M3-N37｜M2-N24",
+   "state": "★"
+  },
+  {
+   "id": "T5.7.4.2",
+   "parent": "T5.7.4",
+   "title": "鉴权按调用者身份",
+   "kind": "概念",
+   "one_line": "工具调用用调用者身份校验本体权限，不用服务账号",
+   "criteria": "越权调用返回拒绝且留痕",
+   "source": "M2-N36｜M3-N13",
+   "state": "★"
+  },
+  {
+   "id": "T5.8.1",
+   "parent": "T5.8",
+   "title": "问一：路径能否提前写死",
+   "kind": "闸",
+   "one_line": "能写死就落 workflow，写不死的才进 agent 档",
+   "criteria": "答能则选 T5.2 或 T5.1，不选 agent",
+   "source": "M3-N31｜M3-N21",
+   "state": "【推断】"
+  },
+  {
+   "id": "T5.8.1.1",
+   "parent": "T5.8.1",
+   "title": "能写死：选链或路由",
+   "kind": "概念",
+   "one_line": "步骤固定选链，输入分型选路由",
+   "criteria": "步骤数可列或分型可枚举",
+   "source": "总纲 §3.4D｜EXT-A §1.4",
+   "state": "★"
+  },
+  {
+   "id": "T5.8.1.2",
+   "parent": "T5.8.1",
+   "title": "写不死：进 agent 候选",
+   "kind": "概念",
+   "one_line": "步骤随输入变，进 agent 并写确有必要一句",
+   "criteria": "写下变化的来源与封顶预算",
+   "source": "M3-N30｜M3-N40",
+   "state": "【记】"
+  },
+  {
+   "id": "T5.8.2",
+   "parent": "T5.8",
+   "title": "问二：是否要外部事实与动作",
+   "kind": "闸",
+   "one_line": "要事实走向量或本体，要写动作走审批闸",
+   "criteria": "答出要不要读、要不要写各一句",
+   "source": "总纲 §3.4D 任务特征表",
+   "state": "★"
+  },
+  {
+   "id": "T5.8.3",
+   "parent": "T5.8",
+   "title": "问三：用户在哪里用",
+   "kind": "闸",
+   "one_line": "在宿主内用选 copilot，无处可嵌选全栈",
+   "criteria": "宿主系统名或新界面清单二者有一",
+   "source": "EXT-A §1.4 M｜T5.6",
+   "state": "★"
+  },
+  {
+   "id": "T5.8.4",
+   "parent": "T5.8",
+   "title": "问四：交付物是流程还是工具",
+   "kind": "决策",
+   "one_line": "交付流程选 skill 或 workflow，交付工具选 MCP",
+   "criteria": "交付对象一句可判，落选档写原因",
+   "source": "EXT-A §1.4 K｜M3-N37",
+   "state": "★"
+  },
+  {
+   "id": "T5.8.5",
+   "parent": "T5.8",
+   "title": "升级理由：一句确有必要",
+   "kind": "方法",
+   "one_line": "每升一档写一句可反驳的理由与封顶代价",
+   "criteria": "每条升级有理由句与上限数字",
+   "source": "M3-N21｜M3-N05",
+   "state": "★"
+  },
+  {
+   "id": "T6.1.6",
+   "parent": "T6.1",
+   "title": "本体注入：类型、权限与动作面",
+   "kind": "概念",
+   "one_line": "五层之外补本体边界：可见对象、可调动作与权限",
+   "criteria": "配置里写明注入哪些对象类型与动作签名",
+   "source": "M2-N42｜总纲 §3.4A",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.1.6.1",
+   "parent": "T6.1.6",
+   "title": "读什么：对象类型与链接概要",
+   "kind": "概念",
+   "one_line": "只注入对象类型、关键属性与链接名，不灌全表",
+   "criteria": "注入清单无整表字段清单",
+   "source": "M2-N26｜M2-N42",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.1.6.2",
+   "parent": "T6.1.6",
+   "title": "可调面：动作与函数签名",
+   "kind": "概念",
+   "one_line": "注入可用动作名、入参与准入条件，不注实现",
+   "criteria": "动作清单与工具表逐条对得上",
+   "source": "M2-N16｜M2-N27",
+   "state": "★"
+  },
+  {
+   "id": "T6.1.6.3",
+   "parent": "T6.1.6",
+   "title": "不接本体：表名与口径漂移",
+   "kind": "反例",
+   "one_line": "上下文里只有表名，术语、权限与口径各一套",
+   "criteria": "抽查提示词里不出现裸表名与缩写",
+   "source": "M2-N39｜M2-N10",
+   "state": "★"
+  },
+  {
+   "id": "T6.2.1",
+   "parent": "T6.2",
+   "title": "本体接入：工具即动作面",
+   "kind": "方法",
+   "one_line": "每个工具映射一个动作类型或函数，入参取其条件",
+   "criteria": "工具表每行写明对应对象、链接、动作或函数",
+   "source": "M2-N16｜M2-N27｜M3-N23",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.2.1.1",
+   "parent": "T6.2.1",
+   "title": "读：对象与链接查询",
+   "kind": "概念",
+   "one_line": "查询类工具只经对象类型与链接类型取数，不连表",
+   "criteria": "查询工具清单里没有裸表名",
+   "source": "M2-N26｜M2-N44",
+   "state": "★"
+  },
+  {
+   "id": "T6.2.1.2",
+   "parent": "T6.2.1",
+   "title": "写：只调动作类型",
+   "kind": "概念",
+   "one_line": "写工具只调带准入条件的动作，不直写表",
+   "criteria": "每个写工具指向一个动作且准入条件进 schema",
+   "source": "M2-N06｜M2-N16",
+   "state": "★"
+  },
+  {
+   "id": "T6.2.1.3",
+   "parent": "T6.2.1",
+   "title": "权：工具级权限挂对象属性策略",
+   "kind": "概念",
+   "one_line": "工具表带角色列，读写分池，权限复用本体策略",
+   "criteria": "越权角色调该工具被拒并留痕",
+   "source": "M2-N17｜M2-N36｜M3-N23",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.2.2",
+   "parent": "T6.2",
+   "title": "不接本体：工具自己拼 SQL",
+   "kind": "反例",
+   "one_line": "工具直连源表，绕过权限与写回审计两头落空",
+   "criteria": "每个写工具能说出改动落在哪个对象类型上",
+   "source": "M2-N39｜M3-N35",
+   "state": "★"
+  },
+  {
+   "id": "T6.2.3",
+   "parent": "T6.2",
+   "title": "验收方法：抽 3 个工具查落点",
+   "kind": "判据",
+   "one_line": "工具表每行能追到对象、动作或函数，追不到不上线",
+   "criteria": "抽 3 个工具都能列出本体落点",
+   "source": "M3-N23｜总纲 §3.4C S3-K5",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.3.1",
+   "parent": "T6.3",
+   "title": "本体接入：分支按对象类型路由",
+   "kind": "方法",
+   "one_line": "路由按对象类型或决策类型分派，每支只挂本支动作",
+   "criteria": "每个分支写出读的对象类型与调用的动作",
+   "source": "M2-N12｜M2-N42｜EXT-B §2 对",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.3.2",
+   "parent": "T6.3",
+   "title": "不接本体：分支靠自由文本猜",
+   "kind": "反例",
+   "one_line": "按自然语言关键词分派，同一实体多种写法",
+   "criteria": "分支条件引用类型名或动作名",
+   "source": "M3-N31｜M2-N10",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.3.3",
+   "parent": "T6.3",
+   "title": "验收方法：状态表逐条可枚举",
+   "kind": "判据",
+   "one_line": "入口、出口与中间状态逐个数得出，无隐式跳转",
+   "criteria": "状态表列全且每条迁移有触发条件",
+   "source": "EXT-B §2 对｜M3-N30",
+   "state": "【记】"
+  },
+  {
+   "id": "T6.4.1",
+   "parent": "T6.4",
+   "title": "本体接入：知识分两路",
+   "kind": "概念",
+   "one_line": "结构化事实查本体对象，文档语料走向量检索",
+   "criteria": "检索来源表标出每路走本体还是走向量",
+   "source": "EXT-B §3｜M3-N41",
+   "state": "★"
+  },
+  {
+   "id": "T6.4.1.1",
+   "parent": "T6.4.1",
+   "title": "结构路：对象类型与链接查询",
+   "kind": "概念",
+   "one_line": "指标、实体关系类问题走对象查询与链接遍历",
+   "criteria": "该路有对象类型清单与查询样例",
+   "source": "M2-N26｜EXT-B §3",
+   "state": "★"
+  },
+  {
+   "id": "T6.4.1.2",
+   "parent": "T6.4.1",
+   "title": "文档路：检索加对象引用",
+   "kind": "概念",
+   "one_line": "文档片段只当数据，命中实体回填 object id",
+   "criteria": "检索结果带来源与对象 id",
+   "source": "M3-N36｜EXT-B §3",
+   "state": "★"
+  },
+  {
+   "id": "T6.4.1.3",
+   "parent": "T6.4.1",
+   "title": "冲突裁决：以本体为准",
+   "kind": "判据",
+   "one_line": "文档与本体口径冲突时以本体为准并记录冲突",
+   "criteria": "抽查冲突样例有裁决记录",
+   "source": "M2-N03｜EXT-B §3",
+   "state": "★"
+  },
+  {
+   "id": "T6.4.2",
+   "parent": "T6.4",
+   "title": "不接本体：同一事实两处口径",
+   "kind": "反例",
+   "one_line": "向量库与业务库各存一份，答出来的数对不上",
+   "criteria": "抽查同一指标两处取值一致",
+   "source": "M2-N39｜EXT-B §4",
+   "state": "★"
+  },
+  {
+   "id": "T6.4.3",
+   "parent": "T6.4",
+   "title": "验收方法：来源表三字段抽查",
+   "kind": "判据",
+   "one_line": "每个知识源写出来源、更新频率与责任人",
+   "criteria": "来源表每行三字段齐全",
+   "source": "总纲 §3.4C S3-K2｜EXT-B §2 对",
+   "state": "★"
+  },
+  {
+   "id": "T6.5.1",
+   "parent": "T6.5",
+   "title": "本体接入：判据取对象与动作",
+   "kind": "方法",
+   "one_line": "用例期望值追到对象类型、动作与权限三级",
+   "criteria": "每条用例标出对象、动作与是否越权",
+   "source": "M2-N38｜总纲 §3.4C S3-K4",
+   "state": "★"
+  },
+  {
+   "id": "T6.5.2",
+   "parent": "T6.5",
+   "title": "不接本体：只评文本不评动作",
+   "kind": "反例",
+   "one_line": "只比输出文字像不像，没查动作与写回是否合规",
+   "criteria": "用例表含动作断言与权限断言两类",
+   "source": "M3-N10｜M2-N38",
+   "state": "【记】"
+  },
+  {
+   "id": "T6.5.3",
+   "parent": "T6.5",
+   "title": "验收方法：一条命令复跑对比",
+   "kind": "判据",
+   "one_line": "改提示、工具或模型都能一键复跑并给分",
+   "criteria": "有可复跑命令与上版得分对比",
+   "source": "EXT-B §2 对｜M3-N41",
+   "state": "★"
+  },
+  {
+   "id": "T6.6.1",
+   "parent": "T6.6",
+   "title": "本体接入：trace 带对象与动作标签",
+   "kind": "方法",
+   "one_line": "每条 trace 记 object id、动作名、run_id",
+   "criteria": "四信号可按对象类型与租户切片",
+   "source": "M3-N26｜EXT-B §2 对",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.6.2",
+   "parent": "T6.6",
+   "title": "不接本体：只记模型调用",
+   "kind": "反例",
+   "one_line": "只见模型耗时与 token，看不见改了哪个对象",
+   "criteria": "抽查一条 trace 能拉出动作与对象",
+   "source": "M3-N26｜M3-N35",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.6.3",
+   "parent": "T6.6",
+   "title": "验收方法：按 run_id 拉一条链",
+   "kind": "判据",
+   "one_line": "按 run_id 能拉出请求、输出、工具、审批、写回",
+   "criteria": "一条命令返回全链且无缺口",
+   "source": "M3-N26｜总纲 §3.6D",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.7.1",
+   "parent": "T6.7",
+   "title": "本体接入：记忆以对象为键",
+   "kind": "概念",
+   "one_line": "事件与结论挂 object id，可回溯到真实对象",
+   "criteria": "每条记忆写明所挂对象类型或对象 id",
+   "source": "EXT-B §2 缺｜M2-N07",
+   "state": "★"
+  },
+  {
+   "id": "T6.7.1.1",
+   "parent": "T6.7.1",
+   "title": "情景记忆：按对象 id 存事件",
+   "kind": "概念",
+   "one_line": "一次运行的关键事件挂对象 id 与 run_id",
+   "criteria": "按对象 id 能拉出相关事件",
+   "source": "EXT-B §2 缺",
+   "state": "★"
+  },
+  {
+   "id": "T6.7.1.2",
+   "parent": "T6.7.1",
+   "title": "语义记忆：只存能回源的结论",
+   "kind": "概念",
+   "one_line": "结论必带来源与对象 id，回不了源的不入记忆",
+   "criteria": "抽查 3 条记忆均有来源指针",
+   "source": "M2-N01｜EXT-B §2 缺",
+   "state": "★"
+  },
+  {
+   "id": "T6.7.1.3",
+   "parent": "T6.7.1",
+   "title": "程序记忆：落成技能不落自由文本",
+   "kind": "概念",
+   "one_line": "可复用的做法写成 skill 或动作模板",
+   "criteria": "做法类记忆都以技能或模板形式存在",
+   "source": "EXT-A §1.4 K｜M3-N36",
+   "state": "★"
+  },
+  {
+   "id": "T6.7.2",
+   "parent": "T6.7",
+   "title": "不接本体：写成散文本地记忆",
+   "kind": "反例",
+   "one_line": "记忆是自由文本，与对象脱钩，过期也不自知",
+   "criteria": "抽查记忆能追到对象或来源",
+   "source": "M3-N36｜EXT-B §2 缺",
+   "state": "★"
+  },
+  {
+   "id": "T6.7.3",
+   "parent": "T6.7",
+   "title": "验收方法：三条策略逐条查数值",
+   "kind": "判据",
+   "one_line": "写什么、留多久、怎么删三条写明",
+   "criteria": "三条策略都有数值或判定",
+   "source": "EXT-B §2 缺",
+   "state": "★"
+  },
+  {
+   "id": "T6.8.1",
+   "parent": "T6.8",
+   "title": "本体接入：两套权限合一",
+   "kind": "概念",
+   "one_line": "对象级与属性级策略、工具级角色、动作准入三道串行",
+   "criteria": "越权调用在任一道被拒且留痕",
+   "source": "M2-N17｜M2-N36｜M3-N13",
+   "state": "★"
+  },
+  {
+   "id": "T6.8.1.1",
+   "parent": "T6.8.1",
+   "title": "对象级策略：行",
+   "kind": "概念",
+   "one_line": "按角色限定能看见哪些对象行",
+   "criteria": "越权行查询返回空",
+   "source": "M2-N36",
+   "state": "★"
+  },
+  {
+   "id": "T6.8.1.2",
+   "parent": "T6.8.1",
+   "title": "属性级策略：列",
+   "kind": "概念",
+   "one_line": "按角色限定能看见哪些属性列",
+   "criteria": "越权列返回空",
+   "source": "M2-N36",
+   "state": "★"
+  },
+  {
+   "id": "T6.8.1.3",
+   "parent": "T6.8.1",
+   "title": "动作准入：submission criteria",
+   "kind": "概念",
+   "one_line": "提交动作时校验限组与条件，非法输入被拒",
+   "criteria": "合法与非法输入各试一次",
+   "source": "M2-N16｜总纲 §3.3D",
+   "state": "★"
+  },
+  {
+   "id": "T6.8.1.4",
+   "parent": "T6.8.1",
+   "title": "工具级角色：读写分池",
+   "kind": "概念",
+   "one_line": "工具按读写分角色授权，写工具另需审批角色",
+   "criteria": "工具表有角色列且读写分池",
+   "source": "M3-N23｜M3-N13",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.8.2",
+   "parent": "T6.8",
+   "title": "不接本体：只靠提示词求守规",
+   "kind": "反例",
+   "one_line": "权限写成提示词里的一句请求，模型越权无从拦",
+   "criteria": "越权测试有拦截证据而非提示词",
+   "source": "M3-N32｜M2-N09",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.8.3",
+   "parent": "T6.8",
+   "title": "验收方法：三级越权各试一次",
+   "kind": "判据",
+   "one_line": "行、列、单元格各试一次越权，均被拒并留痕",
+   "criteria": "三条用例有原始输出",
+   "source": "M4-N19｜M2-N38",
+   "state": "★"
+  },
+  {
+   "id": "T6.9.1",
+   "parent": "T6.9",
+   "title": "本体接入：审批按动作分档",
+   "kind": "方法",
+   "one_line": "审批档位按动作改动面与不可逆性定",
+   "criteria": "每个写动作标出审批级数与角色",
+   "source": "M2-N24｜M2-N33｜M3-N32",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.9.1.1",
+   "parent": "T6.9.1",
+   "title": "只读动作不审",
+   "kind": "概念",
+   "one_line": "查询类调用不设审批，只留审计",
+   "criteria": "只读工具清单无审批列要求",
+   "source": "M3-N32",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.9.1.2",
+   "parent": "T6.9.1",
+   "title": "写动作按改动面分档",
+   "kind": "概念",
+   "one_line": "改一个对象一审，批量改或发送类两级审",
+   "criteria": "档位表每行有改动面与角色",
+   "source": "M2-N24｜总纲 §3.4D",
+   "state": "★"
+  },
+  {
+   "id": "T6.9.2",
+   "parent": "T6.9",
+   "title": "不接本体：审批与动作两套",
+   "kind": "反例",
+   "one_line": "审批清单按工具名手写，动作一改清单就对不上",
+   "criteria": "审批表按动作类型列而非工具名",
+   "source": "M3-N32｜M2-N33",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.9.3",
+   "parent": "T6.9",
+   "title": "验收方法：抽一次审批看跃迁",
+   "kind": "判据",
+   "one_line": "草案、待审、通过或驳回、已写回每次跃迁有记录",
+   "criteria": "抽查一次审批能拉出操作人与时间",
+   "source": "M3-N24｜总纲 §3.4D",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.10.1",
+   "parent": "T6.10",
+   "title": "本体接入：检查点存对象 id",
+   "kind": "概念",
+   "one_line": "检查点存 object id 与动作结果，恢复后可复现",
+   "criteria": "恢复后能复现上一动作引用的对象与原值",
+   "source": "M2-N07｜M3-N38",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.10.2",
+   "parent": "T6.10",
+   "title": "不接本体：检查点存自由文本",
+   "kind": "反例",
+   "one_line": "恢复后靠模型记忆猜对象，写回对不上原对象",
+   "criteria": "抽查一次恢复有对象 id 对应",
+   "source": "EXT-B §2 缺｜M2-N39",
+   "state": "★"
+  },
+  {
+   "id": "T6.10.3",
+   "parent": "T6.10",
+   "title": "验收方法：中途中断后续跑比对",
+   "kind": "判据",
+   "one_line": "中途中断后从检查点续跑，结果与不中断一致",
+   "criteria": "续跑结果比对一致或差异可解释",
+   "source": "EXT-B §2 缺｜M3-N38",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.11.1",
+   "parent": "T6.11",
+   "title": "本体接入：成本按对象与动作归因",
+   "kind": "方法",
+   "one_line": "token 与轮次记到 run_id、对象类型与动作三维",
+   "criteria": "成本表能按对象类型与动作汇总",
+   "source": "M3-N40｜M5-N31",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.11.2",
+   "parent": "T6.11",
+   "title": "不接本体：只记月度总账",
+   "kind": "反例",
+   "one_line": "花在哪类任务、哪个动作上说不清",
+   "criteria": "抽样一次运行能给出对象与动作标签",
+   "source": "M3-N40｜M3-N45",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.11.3",
+   "parent": "T6.11",
+   "title": "验收方法：超限样例看回执",
+   "kind": "判据",
+   "one_line": "两个上限都有数值，超限即停并记审计",
+   "criteria": "超限样例返回部分结果并留痕",
+   "source": "M3-N40｜总纲 §3.4D",
+   "state": "★"
+  },
+  {
+   "id": "T6.12.1",
+   "parent": "T6.12",
+   "title": "本体接入：约束与准入复用为护栏",
+   "kind": "方法",
+   "one_line": "对象约束与动作准入条件复用作输入校验规则",
+   "criteria": "每条护栏规则能指到对象约束或动作准入",
+   "source": "W3C SHACL 2017-07-20 ★｜M2-N16｜M3-N35",
+   "state": "★"
+  },
+  {
+   "id": "T6.12.1.1",
+   "parent": "T6.12.1",
+   "title": "输入护栏：类型与值域约束",
+   "kind": "概念",
+   "one_line": "入参按对象属性类型与值域校验，不合即拒",
+   "criteria": "非法值样例被拒并给出字段名",
+   "source": "M2-N26｜W3C SHACL 2017-07-20 ★",
+   "state": "★"
+  },
+  {
+   "id": "T6.12.1.2",
+   "parent": "T6.12.1",
+   "title": "输出护栏：可写面白名单",
+   "kind": "概念",
+   "one_line": "模型输出只能落入已登记的对象与动作",
+   "criteria": "未登记字段被拒并记日志",
+   "source": "M3-N35｜M2-N33",
+   "state": "★"
+  },
+  {
+   "id": "T6.12.1.3",
+   "parent": "T6.12.1",
+   "title": "注入护栏：外内容只当数据",
+   "kind": "概念",
+   "one_line": "检索与工具返回当数据，不执行其中指令",
+   "criteria": "注入样例不改系统行为",
+   "source": "M3-N08｜EXT-B §4 AI 应用风险",
+   "state": "★"
+  },
+  {
+   "id": "T6.12.2",
+   "parent": "T6.12",
+   "title": "不接本体：护栏另写一套规则",
+   "kind": "反例",
+   "one_line": "护栏规则与本体约束两份，改一边另一边就漏",
+   "criteria": "同一约束在两边一致或明确同源",
+   "source": "M3-N45｜M2-N39",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.12.3",
+   "parent": "T6.12",
+   "title": "验收方法：控制点表逐行查落点",
+   "kind": "判据",
+   "one_line": "六类风险逐条有组件落点，无落点不算过",
+   "criteria": "控制点表六行都有函数或表名",
+   "source": "M3-N35｜总纲 §3.4D",
+   "state": "★"
+  },
+  {
+   "id": "T6.13.1",
+   "parent": "T6.13",
+   "title": "本体接入：差异视图读对象原值",
+   "kind": "方法",
+   "one_line": "待办与差异视图字段取本体对象属性，原值现读",
+   "criteria": "差异两侧字段名与对象属性名一致",
+   "source": "M3-N14｜M2-N26",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.13.2",
+   "parent": "T6.13",
+   "title": "不接本体：前端自造字段",
+   "kind": "反例",
+   "one_line": "界面字段另起名，审批通过后对不上对象属性",
+   "criteria": "界面字段清单能映射到属性名",
+   "source": "M2-N10｜M2-N39",
+   "state": "★"
+  },
+  {
+   "id": "T6.13.3",
+   "parent": "T6.13",
+   "title": "验收方法：抽 3 个页面看三项",
+   "kind": "判据",
+   "one_line": "一屏内能看到提案、原值与批准按钮",
+   "criteria": "抽 3 个页面都有这三项",
+   "source": "M3-N14｜总纲 §3.4C",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.14.1",
+   "parent": "T6.14",
+   "title": "本体接入：四类接口以 id 为键",
+   "kind": "方法",
+   "one_line": "任务、运行、产物、审计四类接口，读写带 object id",
+   "criteria": "接口文档写明本体读写函数与鉴权",
+   "source": "M3-N16｜M2-N07",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.14.2",
+   "parent": "T6.14",
+   "title": "不接本体：前端直连数据库",
+   "kind": "反例",
+   "one_line": "前端或服务绕过接口直写库，审计无入口",
+   "criteria": "抽查无直连库的连接配置",
+   "source": "M3-N16｜M2-N37",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.14.3",
+   "parent": "T6.14",
+   "title": "验收方法：同一请求重放两次",
+   "kind": "判据",
+   "one_line": "同一请求重放结果一致，不重复建单",
+   "criteria": "重放两次结果一致",
+   "source": "M3-N16｜M3-N38",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.15.1",
+   "parent": "T6.15",
+   "title": "本体接入：库只存运行记录",
+   "kind": "方法",
+   "one_line": "库存运行记录、审计与向量，本体对象以 id 引用",
+   "criteria": "表结构里没有复制本体全量字段的表",
+   "source": "M3-N26｜EXT-B §2 全栈骨架",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.15.2",
+   "parent": "T6.15",
+   "title": "不接本体：另建一份表镜像",
+   "kind": "反例",
+   "one_line": "库里镜像一份本体字段，两处口径随改随分叉",
+   "criteria": "抽查一致性与更新责任人有结论",
+   "source": "M2-N39｜EXT-B §4 一致性",
+   "state": "★"
+  },
+  {
+   "id": "T6.15.3",
+   "parent": "T6.15",
+   "title": "验收方法：一键导出并读回",
+   "kind": "判据",
+   "one_line": "表结构、字段说明与外键可一键导出",
+   "criteria": "导出文件可读且字段齐全",
+   "source": "总纲 §3.4C｜EXT-B §2 全栈骨架",
+   "state": "★"
+  },
+  {
+   "id": "T6.16.1",
+   "parent": "T6.16",
+   "title": "本体接入：应用角色映射本体角色",
+   "kind": "方法",
+   "one_line": "登录角色映射到本体角色，不另造一套权限集",
+   "criteria": "角色对照表逐行有对应",
+   "source": "M3-N28｜M2-N17",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.16.2",
+   "parent": "T6.16",
+   "title": "不接本体：两套角色表",
+   "kind": "反例",
+   "one_line": "应用一套角色、本体一套策略，审批人的权限两头不一致",
+   "criteria": "抽查同一角色在两边可见范围一致",
+   "source": "M3-N20｜M2-N36",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.16.3",
+   "parent": "T6.16",
+   "title": "验收方法：三个角色各点一次",
+   "kind": "判据",
+   "one_line": "登录方式、会话时长、角色权限表三件齐",
+   "criteria": "三个角色各点一次通过按钮如预期",
+   "source": "M3-N28｜总纲 §3.4D",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.17.1",
+   "parent": "T6.17",
+   "title": "本体接入：写回只走动作类型",
+   "kind": "方法",
+   "one_line": "写回经动作类型，带准入条件与回滚快照",
+   "criteria": "写回调用表里只有动作名没有表名",
+   "source": "M2-N06｜M2-N16｜M3-N38",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.17.1.1",
+   "parent": "T6.17.1",
+   "title": "写前存原值快照",
+   "kind": "概念",
+   "one_line": "写前存原值 JSON，回滚可一键还原",
+   "criteria": "快照字段与对象属性一致",
+   "source": "M3-N38",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.17.1.2",
+   "parent": "T6.17.1",
+   "title": "幂等键用动作加对象 id",
+   "kind": "概念",
+   "one_line": "同动作同对象的重复请求返回同一结果",
+   "criteria": "重放两次只写一次",
+   "source": "M3-N38｜M2-N07",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.17.2",
+   "parent": "T6.17",
+   "title": "不接本体：直写业务表",
+   "kind": "反例",
+   "one_line": "绕过动作类型直写表，准入校验与审计都缺失",
+   "criteria": "写回路径清单无直连表项",
+   "source": "M2-N33｜M3-N35",
+   "state": "★"
+  },
+  {
+   "id": "T6.17.3",
+   "parent": "T6.17",
+   "title": "验收方法：读演练记录",
+   "kind": "判据",
+   "one_line": "回滚路径写明且上线前演一次，记录用时与结果",
+   "criteria": "演练记录有对账一致的结论",
+   "source": "M3-N38｜总纲 §3.4C",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.18.1",
+   "parent": "T6.18",
+   "title": "本体接入：审计带对象与动作五元组",
+   "kind": "方法",
+   "one_line": "每条审计算输入摘要、输出、工具、审批、时间加 object id",
+   "criteria": "抽查一条审计能回放对象与动作",
+   "source": "M3-N26｜M2-N07",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.18.2",
+   "parent": "T6.18",
+   "title": "不接本体：只存模型输出",
+   "kind": "反例",
+   "one_line": "日志没有对象与动作，复现不了改了什么",
+   "criteria": "审计样例含 object id 与动作名",
+   "source": "M3-N26｜M3-N35",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.18.3",
+   "parent": "T6.18",
+   "title": "验收方法：试改一条日志",
+   "kind": "判据",
+   "one_line": "日志可检索且只增不改，按运行号可拉全链",
+   "criteria": "尝试改一条日志被拒",
+   "source": "M3-N26｜总纲 §3.4D",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.19.1",
+   "parent": "T6.19",
+   "title": "本体接入：长任务状态挂对象 id",
+   "kind": "概念",
+   "one_line": "异步作业进度记 object id 与 run_id，回执可查",
+   "criteria": "进度接口返回带 object id",
+   "source": "EXT-B §2 全栈骨架｜M3-N16",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.19.2",
+   "parent": "T6.19",
+   "title": "不接本体：进度与业务对象脱节",
+   "kind": "反例",
+   "one_line": "流式输出完了不知道改的是哪个对象",
+   "criteria": "流式结果带对象 id 与动作名",
+   "source": "M3-N26｜M3-N16",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.19.3",
+   "parent": "T6.19",
+   "title": "验收方法：跑一个失败样例",
+   "kind": "判据",
+   "one_line": "长任务给进度、失败给原因与重试入口",
+   "criteria": "失败样例返回可读原因",
+   "source": "EXT-B §2 全栈骨架",
+   "state": "★"
+  },
+  {
+   "id": "T6.20.1",
+   "parent": "T6.20",
+   "title": "本体接入：后台改的是本体角色与策略",
+   "kind": "方法",
+   "one_line": "用户、角色、授权变更落到本体对象级与属性级策略",
+   "criteria": "每次授权变更能指出改的策略条目",
+   "source": "M2-N36｜M3-N13",
+   "state": "★"
+  },
+  {
+   "id": "T6.20.2",
+   "parent": "T6.20",
+   "title": "不接本体：后台只改应用角色",
+   "kind": "反例",
+   "one_line": "后台改的角色传不到本体权限，改了等于没改",
+   "criteria": "抽查一次变更后越权测试结果有变化",
+   "source": "M2-N36｜M3-N20",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.20.3",
+   "parent": "T6.20",
+   "title": "验收方法：查一条变更记录",
+   "kind": "判据",
+   "one_line": "每次授权变更记操作人、时间与前后值",
+   "criteria": "变更记录可查前后差异",
+   "source": "总纲 §3.4D｜M3-N26",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.1.1.1",
+   "parent": "T7.1.1",
+   "title": "指标线：成功指标转判据",
+   "kind": "方法",
+   "one_line": "S1 成功指标逐行落成判据，不另起口径",
+   "criteria": "每条 S1 指标在判据表有对应行",
+   "source": "总纲 §3.5B 步1｜M4-N13",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.1.1.2",
+   "parent": "T7.1.1",
+   "title": "验收线：九条验收并入",
+   "kind": "判据",
+   "one_line": "九条验收逐条进表或标不适用",
+   "criteria": "九条各有一行判据或一条不适用理由",
+   "source": "M4-N13｜总纲 §3.5B 步1",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.1.1.3",
+   "parent": "T7.1.1",
+   "title": "评测线：三层 eval 各一行",
+   "kind": "判据",
+   "one_line": "冒烟、离线、在线三层各至少一条判据",
+   "criteria": "三层各至少 1 条，在线层标后补",
+   "source": "M4-N28｜总纲 §3.5B 步1",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.1.2.1",
+   "parent": "T7.1.2",
+   "title": "测量方式：采集点写清",
+   "kind": "方法",
+   "one_line": "每条判据写明在哪采、用什么脚本测",
+   "criteria": "抽查 3 条能照写明步骤复跑",
+   "source": "M4-N06",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.1.2.2",
+   "parent": "T7.1.2",
+   "title": "阈值带样本量与区间",
+   "kind": "判据",
+   "one_line": "阈值附样本量与置信区间，单次不判",
+   "criteria": "有阈值且标样本量或区间",
+   "source": "M4-N10｜总纲 §3.5D",
+   "state": "★"
+  },
+  {
+   "id": "T7.1.2.3",
+   "parent": "T7.1.2",
+   "title": "判定时点：进哪个闸",
+   "kind": "判据",
+   "one_line": "每条判据标冒烟、离线或上线门判定",
+   "criteria": "每条有判定时点且属三层之一",
+   "source": "M4-N06｜M4-N28",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.1.3.1",
+   "parent": "T7.1.3",
+   "title": "签批材料四件",
+   "kind": "工件",
+   "one_line": "范围、护栏、评测、成功判据装订成一页",
+   "criteria": "四件齐并可定位到页",
+   "source": "EXT-A §1.1 步05",
+   "state": "★"
+  },
+  {
+   "id": "T7.1.3.2",
+   "parent": "T7.1.3",
+   "title": "先签后建：签批早于开工",
+   "kind": "判据",
+   "one_line": "签到日必须早于首个构建提交日",
+   "criteria": "两个日期在档且签批在先",
+   "source": "EXT-A §0 缺1",
+   "state": "★"
+  },
+  {
+   "id": "T7.1.3.3",
+   "parent": "T7.1.3",
+   "title": "判据变更需重签",
+   "kind": "判据",
+   "one_line": "判据改动走变更并重签，不留口头许可",
+   "criteria": "有版本号与重签记录",
+   "source": "总纲 §4.5｜EXT-A §1.1 步05",
+   "state": "★"
+  },
+  {
+   "id": "T7.2.1",
+   "parent": "T7.2",
+   "title": "三路原料去重",
+   "kind": "方法",
+   "one_line": "三路重复只留一行并标主来源",
+   "criteria": "判据表无重复行，每行有主来源",
+   "source": "M4-N13",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.2.2",
+   "parent": "T7.2",
+   "title": "判据表五列",
+   "kind": "工件",
+   "one_line": "判据｜来源｜测量方式｜阈值｜判定时点",
+   "criteria": "五列齐全，缺列的行退回",
+   "source": "M4-N21｜总纲 §3.5C",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.2.3",
+   "parent": "T7.2",
+   "title": "判据与成功标准双向对账",
+   "kind": "判据",
+   "one_line": "成功标准有判据行，判据也能追回标准",
+   "criteria": "对账表两侧均无孤儿行",
+   "source": "总纲 §3.5B 步1｜M4-N08",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.2.4",
+   "parent": "T7.2",
+   "title": "判据表独立评审",
+   "kind": "方法",
+   "one_line": "生成方不写判据，另派一人复核",
+   "criteria": "复核人署名与复核意见在档",
+   "source": "M4-N04｜M4-N08",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.3.1",
+   "parent": "T7.3",
+   "title": "定例取样来自真实问题",
+   "kind": "方法",
+   "one_line": "取真实高频问题与主路径，不写想象样例",
+   "criteria": "每条定例标来源工单或会话号",
+   "source": "M4-N14",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.3.2",
+   "parent": "T7.3",
+   "title": "定例条数 10–30",
+   "kind": "判据",
+   "one_line": "少了测不出，多了跑不完",
+   "criteria": "条数在 10–30 且全跑在时限内",
+   "source": "M4-N14",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.3.3",
+   "parent": "T7.3",
+   "title": "提交即触发",
+   "kind": "判据",
+   "one_line": "每次提交自动跑，失败即阻断合并",
+   "criteria": "有触发记录与一次失败阻断记录",
+   "source": "M4-N14｜M4-N17",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.4.1",
+   "parent": "T7.4",
+   "title": "黄金集五列字段",
+   "kind": "工件",
+   "one_line": "输入｜期望或评分规则｜分层｜来源｜标",
+   "criteria": "五列无空缺，期望可判定对错",
+   "source": "M4-N33",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.4.2",
+   "parent": "T7.4",
+   "title": "配额分层四档",
+   "kind": "判据",
+   "one_line": "高频四成、变体三成、长尾两成、对抗一成",
+   "criteria": "各层占比报数并附样本量，容差以试跑定",
+   "source": "总纲 §3.5D",
+   "state": "★"
+  },
+  {
+   "id": "T7.4.3",
+   "parent": "T7.4",
+   "title": "集合三分：开发、回归、留出",
+   "kind": "判据",
+   "one_line": "三分互斥，留出集不参与迭代",
+   "criteria": "三分有编号且留出集未被查看",
+   "source": "总纲 §3.5D",
+   "state": "★"
+  },
+  {
+   "id": "T7.4.4",
+   "parent": "T7.4",
+   "title": "扩样与去毒",
+   "kind": "方法",
+   "one_line": "线上新失败进集，去重防答案泄漏",
+   "criteria": "新增条目有来源与去重记录",
+   "source": "M4-N15",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.5.1",
+   "parent": "T7.5",
+   "title": "打分器四选表",
+   "kind": "工件",
+   "one_line": "程序断言、LLM 判官、人工、业务指标",
+   "criteria": "每条判据选出一种并写风险",
+   "source": "M4-N29",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.5.2",
+   "parent": "T7.5",
+   "title": "结构化输出走断言",
+   "kind": "判据",
+   "one_line": "格式、数值、字段用程序断言不用判官",
+   "criteria": "断言类判据无一条交给 LLM 判官",
+   "source": "总纲 §3.5D",
+   "state": "★"
+  },
+  {
+   "id": "T7.5.3",
+   "parent": "T7.5",
+   "title": "打分器与生成不同源",
+   "kind": "判据",
+   "one_line": "写规则的一方不当裁判",
+   "criteria": "打分器作者与生成作者非同一人",
+   "source": "M4-N04｜M4-N08",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.5.4",
+   "parent": "T7.5",
+   "title": "无判据裸奔",
+   "kind": "判据",
+   "one_line": "判据表每行都有打分器，缺则不发布",
+   "criteria": "判据表与打分器清单一一对应",
+   "source": "M4-N16",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.6.1",
+   "parent": "T7.6",
+   "title": "回归触发时机",
+   "kind": "判据",
+   "one_line": "发布前跑全量，日常改动跑冒烟",
+   "criteria": "发布单附回归运行号",
+   "source": "M4-N17",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.6.2",
+   "parent": "T7.6",
+   "title": "原始输出落盘可复跑",
+   "kind": "工件",
+   "one_line": "每次回归的原始输出与指针落盘",
+   "criteria": "凭运行号可重跑出同分",
+   "source": "M4-N23",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.6.3",
+   "parent": "T7.6",
+   "title": "两次比较同集同打分器",
+   "kind": "判据",
+   "one_line": "集版本或打分器变了就不能直接比",
+   "criteria": "比较记录的两版集与打分器一致",
+   "source": "M4-N17｜M4-N10",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.7.1",
+   "parent": "T7.7",
+   "title": "人工标注对照批 50 条",
+   "kind": "判据",
+   "one_line": "抽 50 条人工标注，与判官同批判",
+   "criteria": "样本不少于 50 条且有标注人署名",
+   "source": "总纲 §3.5B 步6",
+   "state": "★"
+  },
+  {
+   "id": "T7.7.2",
+   "parent": "T7.7",
+   "title": "一致率门槛",
+   "kind": "判据",
+   "one_line": "一致率不到门槛不得启用 LLM 判官",
+   "criteria": "一致率报数并附样本量，门槛以判据表定稿值为准，未过则停用",
+   "source": "总纲 §3.5D",
+   "state": "★"
+  },
+  {
+   "id": "T7.7.3",
+   "parent": "T7.7",
+   "title": "偏差防御三条",
+   "kind": "方法",
+   "one_line": "换候选顺序、长度不进 rubric、不与被测同模型",
+   "criteria": "三条各有一次对照实验记录",
+   "source": "总纲 §3.5D",
+   "state": "★"
+  },
+  {
+   "id": "T7.7.4",
+   "parent": "T7.7",
+   "title": "分歧复核与 rubric 修订",
+   "kind": "方法",
+   "one_line": "逐条看分歧样例，改 rubric 或换判官",
+   "criteria": "分歧逐条有一行处置",
+   "source": "M4-N18",
+   "state": "【记】"
+  },
+  {
+   "id": "T7.8.1",
+   "parent": "T7.8",
+   "title": "越权用例表",
+   "kind": "工件",
+   "one_line": "角色×层级×预期×越权账号怎么造",
+   "criteria": "行、列、单元格三级各至少一条用例",
+   "source": "M4-N32",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.8.2",
+   "parent": "T7.8",
+   "title": "越权返回 null 实测",
+   "kind": "判据",
+   "one_line": "越权属性返回空值，不报错也不返真值",
+   "criteria": "三级实测均为 null 且留原始响应",
+   "source": "M4-N11｜M4-N24",
+   "state": "★"
+  },
+  {
+   "id": "T7.8.3",
+   "parent": "T7.8",
+   "title": "越权测试记录 S4-K4",
+   "kind": "工件",
+   "one_line": "角色×层级×预期三列成表，三级各一次",
+   "criteria": "三级均有 null 结果与原始响应指针",
+   "source": "M4-N24｜总纲 §3.5C",
+   "state": "★"
+  },
+  {
+   "id": "T7.9.1",
+   "parent": "T7.9",
+   "title": "影子流量复制口径",
+   "kind": "方法",
+   "one_line": "复制比例、时段与双跑边界写清楚",
+   "criteria": "复制比例与时段有书面口径",
+   "source": "EXT-A §1.1 步10",
+   "state": "★"
+  },
+  {
+   "id": "T7.9.2",
+   "parent": "T7.9",
+   "title": "影子不对外生效",
+   "kind": "判据",
+   "one_line": "只记录不写回、不发通知、不影响用户",
+   "criteria": "影子期零对外写入与零通知记录",
+   "source": "总纲 §3.6D",
+   "state": "★"
+  },
+  {
+   "id": "T7.9.3",
+   "parent": "T7.9",
+   "title": "新旧输出差异比对",
+   "kind": "工件",
+   "one_line": "逐条比对差异，按类归因分级",
+   "criteria": "差异表逐条有类别与处置",
+   "source": "总纲 §3.6D｜EXT-A §1.1 步10",
+   "state": "★"
+  },
+  {
+   "id": "T7.9.4",
+   "parent": "T7.9",
+   "title": "影子期退出口",
+   "kind": "判据",
+   "one_line": "差异率低于阈值且归因清才可退出",
+   "criteria": "致命差异为零，差异率低于判据表阈值，样本量达签批值",
+   "source": "EXT-A §1.1 步10",
+   "state": "★"
+  },
+  {
+   "id": "T7.9.3.1",
+   "parent": "T7.9.3",
+   "title": "差异分级：致命、重要、可接受",
+   "kind": "判据",
+   "one_line": "按影响定级，致命级必须为零",
+   "criteria": "每条差异有级别且致命级为零",
+   "source": "总纲 §3.6D",
+   "state": "★"
+  },
+  {
+   "id": "T7.9.3.2",
+   "parent": "T7.9.3",
+   "title": "差异归因四类",
+   "kind": "判据",
+   "one_line": "归因到模型、检索、数据或口径",
+   "criteria": "每条差异归因到四类之一",
+   "source": "总纲 §3.6D",
+   "state": "★"
+  },
+  {
+   "id": "T7.9.3.3",
+   "parent": "T7.9.3",
+   "title": "差异率与样本量口径",
+   "kind": "判据",
+   "one_line": "差异率附样本量，样本不够不下结论",
+   "criteria": "报差异率时同时报样本量",
+   "source": "M4-N10",
+   "state": "★"
+  },
+  {
+   "id": "T7.10.1",
+   "parent": "T7.10",
+   "title": "签核前置三件",
+   "kind": "判据",
+   "one_line": "判据全过、越权过、影子过才进签核",
+   "criteria": "三件各有证据指针",
+   "source": "M4-N20",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.10.2",
+   "parent": "T7.10",
+   "title": "未过项与处置",
+   "kind": "判据",
+   "one_line": "每条未过项有责任人与期限",
+   "criteria": "未过项逐条有处置一行",
+   "source": "总纲 §3.5C",
+   "state": "★"
+  },
+  {
+   "id": "T7.10.3",
+   "parent": "T7.10",
+   "title": "签收单签字页",
+   "kind": "工件",
+   "one_line": "逐条结论加未过项，双签加日期",
+   "criteria": "含逐条结论、未过项、双方签字与日期四栏",
+   "source": "M4-N27",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.10.4",
+   "parent": "T7.10",
+   "title": "签核后变更需重签",
+   "kind": "判据",
+   "one_line": "签核后改判据或改范围须重新签核",
+   "criteria": "签核后有变更即有重签记录",
+   "source": "EXT-A §1.1 步11",
+   "state": "★"
+  },
+  {
+   "id": "T7.10.5",
+   "parent": "T7.10",
+   "title": "UAT 验收测试 可选",
+   "kind": "方法",
+   "one_line": "Owner 按真实工单抽样做验收测试",
+   "criteria": "有抽样工单与验收通过记录",
+   "source": "总纲 §3.5D",
+   "state": "★"
+  },
+  {
+   "id": "T7.10.3.1",
+   "parent": "T7.10.3",
+   "title": "逐条结论三值",
+   "kind": "判据",
+   "one_line": "每条只许过、未过、不适用三值",
+   "criteria": "全文无模糊结论词",
+   "source": "总纲 §3.5C",
+   "state": "★"
+  },
+  {
+   "id": "T7.10.3.2",
+   "parent": "T7.10.3",
+   "title": "签字方：Owner 与 FDE",
+   "kind": "角色",
+   "one_line": "业务 Owner 签放行，FDE 签技术结论",
+   "criteria": "两方签名与日期齐",
+   "source": "M4-N12｜M4-N27",
+   "state": "【推断】"
+  },
+  {
+   "id": "T7.10.3.3",
+   "parent": "T7.10.3",
+   "title": "签收单归档并下传 T8",
+   "kind": "工件",
+   "one_line": "签收单归档，T8 上线门照单核",
+   "criteria": "T8.1 核验引用同一份签收单",
+   "source": "M4-N27｜M5-N11",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.1.1",
+   "parent": "T8.1",
+   "title": "核验三件",
+   "kind": "判据",
+   "one_line": "判据全过、越权过、签收单齐才进部署",
+   "criteria": "判据表、越权记录、签收单三份文件齐且各有指针",
+   "source": "M5-N11",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.1.2",
+   "parent": "T8.1",
+   "title": "形态与值班已定",
+   "kind": "判据",
+   "one_line": "形态与 7×24 值班人未定不进部署",
+   "criteria": "形态决策有结论且值班人有名",
+   "source": "M5-N11｜M5-N12",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.1.3",
+   "parent": "T8.1",
+   "title": "缺项退回并留痕",
+   "kind": "判据",
+   "one_line": "缺项退回记一行，不接受口头放行",
+   "criteria": "退回记录有缺项与补交日期",
+   "source": "M5-N11",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.2.1",
+   "parent": "T8.2",
+   "title": "四问按序走，先命中先定",
+   "kind": "方法",
+   "one_line": "四问有先后，首问命中即停，不再往下问",
+   "criteria": "四问按序作答并停在首个命中",
+   "source": "M5-N25",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.2.2",
+   "parent": "T8.2",
+   "title": "形态五档表",
+   "kind": "工件",
+   "one_line": "SaaS、VPC、私有化、气隙、边缘各带归属",
+   "criteria": "选定形态有对应档与运维归属",
+   "source": "M5-N26｜M5-N20",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.2.3",
+   "parent": "T8.2",
+   "title": "运维面归属与升级方式",
+   "kind": "判据",
+   "one_line": "谁值班、多久升级一次写进形态决策",
+   "criteria": "归属与升级频率各有结论",
+   "source": "M5-N20",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.2.4",
+   "parent": "T8.2",
+   "title": "每客户一实例的运维账",
+   "kind": "工件",
+   "one_line": "客户数乘运维人时要提前算出来",
+   "criteria": "有客户数与运维人时的估算表",
+   "source": "M5-N03",
+   "state": "★"
+  },
+  {
+   "id": "T8.3.1",
+   "parent": "T8.3",
+   "title": "五类策略对照表",
+   "kind": "工件",
+   "one_line": "每类写改什么、回滚速度与前提",
+   "criteria": "五类各有一行且前提可判",
+   "source": "M5-N27",
+   "state": "★"
+  },
+  {
+   "id": "T8.3.2",
+   "parent": "T8.3",
+   "title": "部署与发布分离",
+   "kind": "判据",
+   "one_line": "代码进生产不等于功能对用户可见",
+   "criteria": "发布计划有开关门控一项",
+   "source": "M5-N02｜M5-N06",
+   "state": "★"
+  },
+  {
+   "id": "T8.3.3",
+   "parent": "T8.3",
+   "title": "每条策略先写回滚路径",
+   "kind": "判据",
+   "one_line": "没写回滚路径的策略不得选",
+   "criteria": "S5-K2 每行有回滚路径",
+   "source": "M5-N09",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.3.4",
+   "parent": "T8.3",
+   "title": "开关清单与治理",
+   "kind": "工件",
+   "one_line": "开关名、默认值、责任人与清理期限",
+   "criteria": "每条有责任人与到期日",
+   "source": "总纲 §3.6C",
+   "state": "★"
+  },
+  {
+   "id": "T8.3.5",
+   "parent": "T8.3",
+   "title": "12-Factor 十二条基线",
+   "kind": "判据",
+   "one_line": "构建、发布、运行分离等十二条逐条核",
+   "criteria": "逐条标符合或不适用",
+   "source": "M5-N33",
+   "state": "★"
+  },
+  {
+   "id": "T8.4.1",
+   "parent": "T8.4",
+   "title": "Trace：一次请求的 span 链",
+   "kind": "工件",
+   "one_line": "一次请求可追到每一步与耗时",
+   "criteria": "抽一次请求能追全链路",
+   "source": "M5-N28",
+   "state": "★"
+  },
+  {
+   "id": "T8.4.2",
+   "parent": "T8.4",
+   "title": "Metrics：延迟、错误、饱和度",
+   "kind": "工件",
+   "one_line": "三指标各有采集点与看板",
+   "criteria": "三指标在看板可查",
+   "source": "M5-N28",
+   "state": "★"
+  },
+  {
+   "id": "T8.4.3",
+   "parent": "T8.4",
+   "title": "Logs：脱敏后只存指针",
+   "kind": "判据",
+   "one_line": "prompt 与回复不落明文",
+   "criteria": "抽查 3 条日志无明文敏感字段",
+   "source": "总纲 §3.6D",
+   "state": "★"
+  },
+  {
+   "id": "T8.4.4",
+   "parent": "T8.4",
+   "title": "Eval 在线抽样",
+   "kind": "工件",
+   "one_line": "生产抽样评分并记人工修改率",
+   "criteria": "抽样比例按判据表规定值，修改率＝修改条数／抽样条数",
+   "source": "总纲 §3.6D",
+   "state": "★"
+  },
+  {
+   "id": "T8.4.5",
+   "parent": "T8.4",
+   "title": "按租户与会话切片",
+   "kind": "判据",
+   "one_line": "四信号都能切到租户与会话粒度",
+   "criteria": "抽查一个租户能切出全部四信号",
+   "source": "M5-N08",
+   "state": "★"
+  },
+  {
+   "id": "T8.5.1",
+   "parent": "T8.5",
+   "title": "SLI 选取",
+   "kind": "方法",
+   "one_line": "成功率、延迟分位、质量分各写公式",
+   "criteria": "每个 SLI 有公式与数据来源",
+   "source": "M5-N22",
+   "state": "★"
+  },
+  {
+   "id": "T8.5.2",
+   "parent": "T8.5",
+   "title": "目标值与统计周期",
+   "kind": "判据",
+   "one_line": "每个 SLI 写目标值与统计周期",
+   "criteria": "目标值与周期两列无空缺",
+   "source": "M5-N15",
+   "state": "★"
+  },
+  {
+   "id": "T8.5.3",
+   "parent": "T8.5",
+   "title": "错误预算与冻结策略",
+   "kind": "判据",
+   "one_line": "预算内照常发布，超支冻结功能发布",
+   "criteria": "预算口径与超支处置写明",
+   "source": "M5-N29",
+   "state": "★"
+  },
+  {
+   "id": "T8.5.4",
+   "parent": "T8.5",
+   "title": "无 SLO 不灰度",
+   "kind": "判据",
+   "one_line": "灰度引用的指标必须在 SLO 表里",
+   "criteria": "灰度配置指标在 SLO 表可查",
+   "source": "M5-N07",
+   "state": "★"
+  },
+  {
+   "id": "T8.5.3.1",
+   "parent": "T8.5.3",
+   "title": "预算公式与滚动周期",
+   "kind": "判据",
+   "one_line": "预算等于一减目标，按周期滚动",
+   "criteria": "有公式、周期与清零规则",
+   "source": "M5-N29",
+   "state": "★"
+  },
+  {
+   "id": "T8.5.3.2",
+   "parent": "T8.5.3",
+   "title": "超支冻结与解冻",
+   "kind": "判据",
+   "one_line": "超支即停功能发布，回预算内解冻",
+   "criteria": "冻结与解冻各有触发条件",
+   "source": "M5-N29",
+   "state": "★"
+  },
+  {
+   "id": "T8.5.3.3",
+   "parent": "T8.5.3",
+   "title": "预算报表进周会",
+   "kind": "方法",
+   "one_line": "每周期出预算消耗并在周会过一遍",
+   "criteria": "周会记录含预算页",
+   "source": "M5-N29",
+   "state": "★"
+  },
+  {
+   "id": "T8.6.1",
+   "parent": "T8.6",
+   "title": "上线前真回滚一次",
+   "kind": "判据",
+   "one_line": "演练要真回，不是纸上推演",
+   "criteria": "演练记录含开始与结束时间",
+   "source": "M5-N16",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.6.2",
+   "parent": "T8.6",
+   "title": "回滚用时与回滚后验证",
+   "kind": "判据",
+   "one_line": "记录用时，并验证回滚后功能可用",
+   "criteria": "演练记录含回滚用时（分钟）与回滚后功能验证结论",
+   "source": "M5-N16｜M5-N09",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.6.3",
+   "parent": "T8.6",
+   "title": "变更后重演",
+   "kind": "判据",
+   "one_line": "策略或架构变了就重演一次",
+   "criteria": "变更后有重演记录",
+   "source": "M5-N09｜总纲 §3.6B 步5",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.7.1",
+   "parent": "T8.7",
+   "title": "阈值写进配置",
+   "kind": "判据",
+   "one_line": "阈值放配置不放文档",
+   "criteria": "配置有阈值与自动回滚项",
+   "source": "M5-N17",
+   "state": "★"
+  },
+  {
+   "id": "T8.7.2",
+   "parent": "T8.7",
+   "title": "越阈自动回滚",
+   "kind": "判据",
+   "one_line": "越阈即由流水线执行回滚，不等人工确认",
+   "criteria": "有自动回滚或仿真记录",
+   "source": "M5-N37｜总纲 §3.6D",
+   "state": "★"
+  },
+  {
+   "id": "T8.7.3",
+   "parent": "T8.7",
+   "title": "灰度放量节奏",
+   "kind": "方法",
+   "one_line": "小比例起量，逐档放大，每档停留观察",
+   "criteria": "档位与停留时长有表",
+   "source": "M5-N06",
+   "state": "★"
+  },
+  {
+   "id": "T8.8.1",
+   "parent": "T8.8",
+   "title": "每条告警有下一步",
+   "kind": "判据",
+   "one_line": "告警清单逐条配处置动作，无无处置告警",
+   "criteria": "告警清单无无动作行",
+   "source": "M5-N18",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.8.2",
+   "parent": "T8.8",
+   "title": "桌面演练一次",
+   "kind": "方法",
+   "one_line": "照本演练一遍，看接方能否回放",
+   "criteria": "演练记录在档且参与人签到",
+   "source": "M5-N24",
+   "state": "★"
+  },
+  {
+   "id": "T8.8.3",
+   "parent": "T8.8",
+   "title": "升级路径与联系人",
+   "kind": "工件",
+   "one_line": "一到三级升级人、时限与联系方式",
+   "criteria": "每级有联系人与时限",
+   "source": "M5-N18",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.8.4",
+   "parent": "T8.8",
+   "title": "事故复盘与全组织分享",
+   "kind": "方法",
+   "one_line": "无指责复盘，经干系人审阅并分享",
+   "criteria": "每起事故有复盘单与分享记录",
+   "source": "总纲 §3.6D｜M5-N30",
+   "state": "★"
+  },
+  {
+   "id": "T8.8.5",
+   "parent": "T8.8",
+   "title": "on-call 值守与应急响应",
+   "kind": "方法",
+   "one_line": "谁接告警、多久响应、向谁升级",
+   "criteria": "值班表与响应时限有明文",
+   "source": "总纲 §3.6D｜M5-N30",
+   "state": "★"
+  },
+  {
+   "id": "T8.9.1",
+   "parent": "T8.9",
+   "title": "渠道分级晋升",
+   "kind": "方法",
+   "one_line": "内部、试点、全量逐级晋升",
+   "criteria": "渠道表有晋升条件",
+   "source": "M5-N19｜M5-N35",
+   "state": "★"
+  },
+  {
+   "id": "T8.9.2",
+   "parent": "T8.9",
+   "title": "浸泡期与健康阈值",
+   "kind": "判据",
+   "one_line": "泡够且健康才升格，不健康即召回",
+   "criteria": "浸泡时长按天记，健康阈值引晋升管线数值 0.95",
+   "source": "M5-N35",
+   "state": "★"
+  },
+  {
+   "id": "T8.9.3",
+   "parent": "T8.9",
+   "title": "计时口径",
+   "kind": "判据",
+   "one_line": "写明计时含不含周末与节假日",
+   "criteria": "晋升表与发布计划两处口径一致，写明周末与节假日是否计入",
+   "source": "M5-N35",
+   "state": "★"
+  },
+  {
+   "id": "T8.10.1",
+   "parent": "T8.10",
+   "title": "四层账：租户到单次",
+   "kind": "工件",
+   "one_line": "四维每层可汇总也可下钻",
+   "criteria": "四维各抽出一次汇总",
+   "source": "M5-N31",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.10.2",
+   "parent": "T8.10",
+   "title": "token 与延迟同账",
+   "kind": "判据",
+   "one_line": "费用与延迟记在同一本账",
+   "criteria": "每条含 token、模型名与延迟",
+   "source": "总纲 §3.6D",
+   "state": "★"
+  },
+  {
+   "id": "T8.10.3",
+   "parent": "T8.10",
+   "title": "预算上限与超限处置",
+   "kind": "判据",
+   "one_line": "单租户超预算有上限与超限动作",
+   "criteria": "有上限值、超限动作与通知人",
+   "source": "总纲 §4.3｜M5-N31",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.10.4",
+   "parent": "T8.10",
+   "title": "DORA 五指标量交付效能",
+   "kind": "判据",
+   "one_line": "吞吐三项加不稳定两项，按周期量",
+   "criteria": "五指标各有周期数与基线",
+   "source": "M5-N32｜总纲 §4.1",
+   "state": "★"
+  },
+  {
+   "id": "T9.1.1",
+   "parent": "T9.1",
+   "title": "组织线：Kotter 八加速器",
+   "kind": "方法",
+   "one_line": "八项各有主责与短期成果",
+   "criteria": "八项各有主责并落到采用计划",
+   "source": "M6-N20｜M6-N08",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.1.2",
+   "parent": "T9.1",
+   "title": "个体线：ADKAR 五要素",
+   "kind": "方法",
+   "one_line": "逐人判卡在认知还是能力",
+   "criteria": "逐人卡点有判定并落到培训计划",
+   "source": "M6-N21｜M6-N08",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.1.3",
+   "parent": "T9.1",
+   "title": "人群线：Rogers 首批名单",
+   "kind": "工件",
+   "one_line": "取创新者与早期采用者做首批",
+   "criteria": "首批名单有名有角色",
+   "source": "M6-N22",
+   "state": "★"
+  },
+  {
+   "id": "T9.1.4",
+   "parent": "T9.1",
+   "title": "采用度量四指标",
+   "kind": "判据",
+   "one_line": "周活跃占比、关键动作完成率、人工兜底率、回退率",
+   "criteria": "四指标有基线并有周期数",
+   "source": "M6-N26",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.2.1",
+   "parent": "T9.2",
+   "title": "移交版多两清单",
+   "kind": "工件",
+   "one_line": "补过期凭据清单与特性开关清单",
+   "criteria": "两清单各有责任人与到期日",
+   "source": "总纲 §3.7C",
+   "state": "★"
+  },
+  {
+   "id": "T9.2.2",
+   "parent": "T9.2",
+   "title": "接方值守一次实操",
+   "kind": "判据",
+   "one_line": "接方照本值班并处置一次告警",
+   "criteria": "值守记录有接方签名",
+   "source": "M6-N13",
+   "state": "★"
+  },
+  {
+   "id": "T9.2.3",
+   "parent": "T9.2",
+   "title": "桌面演练与回放校验",
+   "kind": "方法",
+   "one_line": "演练一遍，看接方能否照本回放",
+   "criteria": "演练记录在档且可回放",
+   "source": "M6-N13",
+   "state": "★"
+  },
+  {
+   "id": "T9.3.1",
+   "parent": "T9.3",
+   "title": "拓扑与依赖图",
+   "kind": "工件",
+   "one_line": "每个外部依赖有地址、协议与联系人",
+   "criteria": "依赖逐项有地址与联系人",
+   "source": "M6-N14",
+   "state": "★"
+  },
+  {
+   "id": "T9.3.2",
+   "parent": "T9.3",
+   "title": "数据字典与口径",
+   "kind": "工件",
+   "one_line": "字段、来源、口径、更新频率",
+   "criteria": "字典覆盖生产表全部字段",
+   "source": "M6-N14",
+   "state": "★"
+  },
+  {
+   "id": "T9.3.3",
+   "parent": "T9.3",
+   "title": "密钥归属与轮换",
+   "kind": "判据",
+   "one_line": "每个密钥有归属人、存放处与轮换周期",
+   "criteria": "密钥表无无主项且每条有轮换周期与到期日",
+   "source": "M6-N14",
+   "state": "★"
+  },
+  {
+   "id": "T9.3.4",
+   "parent": "T9.3",
+   "title": "访问回收表",
+   "kind": "工件",
+   "one_line": "人走权消，谁在何时回收",
+   "criteria": "每类账号有回收责任人与时限",
+   "source": "M6-N14",
+   "state": "★"
+  },
+  {
+   "id": "T9.3.5",
+   "parent": "T9.3",
+   "title": "迁移演练一次",
+   "kind": "方法",
+   "one_line": "按契约迁一次，记录问题",
+   "criteria": "演练有记录与用时",
+   "source": "总纲 §3.7C",
+   "state": "★"
+  },
+  {
+   "id": "T9.4.1",
+   "parent": "T9.4",
+   "title": "事故类 RACI",
+   "kind": "工件",
+   "one_line": "每类事故谁执行、谁负责、谁被咨询",
+   "criteria": "事故清单逐类填满四角色",
+   "source": "M6-N15",
+   "state": "★"
+  },
+  {
+   "id": "T9.4.2",
+   "parent": "T9.4",
+   "title": "变更类 RACI",
+   "kind": "工件",
+   "one_line": "每类变更谁批、谁做、谁被通知",
+   "criteria": "变更类型逐类有 A 与 R",
+   "source": "M6-N15",
+   "state": "★"
+  },
+  {
+   "id": "T9.4.3",
+   "parent": "T9.4",
+   "title": "双方确认版与签字",
+   "kind": "判据",
+   "one_line": "双方各签一份并注日期",
+   "criteria": "签字与日期在档",
+   "source": "M6-N15",
+   "state": "★"
+  },
+  {
+   "id": "T9.5.1",
+   "parent": "T9.5",
+   "title": "服务目录与 owner",
+   "kind": "工件",
+   "one_line": "每个服务有 owner、级别与联系方式",
+   "criteria": "目录逐项有 owner 与升级路径",
+   "source": "M6-N16",
+   "state": "★"
+  },
+  {
+   "id": "T9.5.2",
+   "parent": "T9.5",
+   "title": "状态页与对外口径",
+   "kind": "工件",
+   "one_line": "事件怎么发、发什么话有模板",
+   "criteria": "状态页有模板与发布人",
+   "source": "M6-N16",
+   "state": "★"
+  },
+  {
+   "id": "T9.5.3",
+   "parent": "T9.5",
+   "title": "首个统计周期报表",
+   "kind": "判据",
+   "one_line": "按周期出达成率与预算消耗",
+   "criteria": "首周期报表有实际达成数",
+   "source": "M6-N16",
+   "state": "★"
+  },
+  {
+   "id": "T9.6.1",
+   "parent": "T9.6",
+   "title": "逐条可测判据",
+   "kind": "判据",
+   "one_line": "每条写判据、证据、日期三栏",
+   "criteria": "每条可判是或否，无模糊句",
+   "source": "M6-N17｜M6-N06",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.6.2",
+   "parent": "T9.6",
+   "title": "已知限制与后续建议",
+   "kind": "工件",
+   "one_line": "没做到的逐条列，附建议",
+   "criteria": "限制逐条有责任归属",
+   "source": "总纲 §3.7C",
+   "state": "★"
+  },
+  {
+   "id": "T9.6.3",
+   "parent": "T9.6",
+   "title": "退出记录逐条销项",
+   "kind": "判据",
+   "one_line": "退出条件逐条销项留记录，FDE 才退场",
+   "criteria": "逐条有销项标记、证据与日期",
+   "source": "M6-N11｜M6-N17",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.6.4",
+   "parent": "T9.6",
+   "title": "六件点验与交接包",
+   "kind": "工件",
+   "one_line": "六件逐件点验合成交接包",
+   "criteria": "六件各有验收证据与签字方",
+   "source": "M6-N19｜M6-N10",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.6.5",
+   "parent": "T9.6",
+   "title": "接收方书面确认",
+   "kind": "判据",
+   "one_line": "接收方书面确认前不算移交完成",
+   "criteria": "书面确认在档且有确认人",
+   "source": "M6-N19｜总纲 §3.7B 步6",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.7.1",
+   "parent": "T9.7",
+   "title": "课程与考核",
+   "kind": "工件",
+   "one_line": "课有大纲，考有记录",
+   "criteria": "课程大纲与考核成绩单在档",
+   "source": "M6-N18",
+   "state": "★"
+  },
+  {
+   "id": "T9.7.2",
+   "parent": "T9.7",
+   "title": "持证名单",
+   "kind": "工件",
+   "one_line": "谁通过、能独立做什么",
+   "criteria": "名单有姓名、角色、级别、日期",
+   "source": "M6-N18",
+   "state": "★"
+  },
+  {
+   "id": "T9.7.3",
+   "parent": "T9.7",
+   "title": "能力四级梯子",
+   "kind": "判据",
+   "one_line": "影随、同驾、反影、独行逐人定级",
+   "criteria": "关键岗位每人有当前级别",
+   "source": "M6-N23",
+   "state": "★"
+  },
+  {
+   "id": "T9.7.4",
+   "parent": "T9.7",
+   "title": "Bus factor 不低于 2",
+   "kind": "判据",
+   "one_line": "关键运维至少两人能独行",
+   "criteria": "每个关键岗位独行人头不少于 2",
+   "source": "M6-N23｜总纲 §3.7C",
+   "state": "★"
+  },
+  {
+   "id": "T9.8.1",
+   "parent": "T9.8",
+   "title": "上线后指定 owner",
+   "kind": "角色",
+   "one_line": "谁负责这个系统，有名有责",
+   "criteria": "owner 有名、职责与接手日",
+   "source": "EXT-A §1.1 步13",
+   "state": "★"
+  },
+  {
+   "id": "T9.8.2",
+   "parent": "T9.8",
+   "title": "人审比例递减表",
+   "kind": "判据",
+   "one_line": "按周期逐档下调人工复核比例",
+   "criteria": "递减表有周期与比例",
+   "source": "EXT-A §0 缺3",
+   "state": "★"
+  },
+  {
+   "id": "T9.8.3",
+   "parent": "T9.8",
+   "title": "递减护栏：质量不降才减",
+   "kind": "判据",
+   "one_line": "抽检质量或差错率反弹即回档",
+   "criteria": "回档触发条件有阈值",
+   "source": "EXT-A §1.1 步13",
+   "state": "★"
+  },
+  {
+   "id": "T9.9.1",
+   "parent": "T9.9",
+   "title": "沉淀三层：手册、组件、平台",
+   "kind": "工件",
+   "one_line": "三层各有条目、位置与责任人",
+   "criteria": "三层各至少一条可查条目",
+   "source": "M6-N12",
+   "state": "★"
+  },
+  {
+   "id": "T9.9.2",
+   "parent": "T9.9",
+   "title": "沉淀触发规则",
+   "kind": "判据",
+   "one_line": "第二客户进模板，第三次进组件",
+   "criteria": "触发规则可逐条核对",
+   "source": "总纲 §3.7D",
+   "state": "★"
+  },
+  {
+   "id": "T9.9.3",
+   "parent": "T9.9",
+   "title": "复制阶梯 L0 到 L3",
+   "kind": "工件",
+   "one_line": "单场景、模板、组件、产品逐级有闸",
+   "criteria": "每级有升级判据与当前级别",
+   "source": "M6-N24",
+   "state": "★"
+  },
+  {
+   "id": "T9.9.4",
+   "parent": "T9.9",
+   "title": "复用清单",
+   "kind": "工件",
+   "one_line": "条目名、来源客户、类型、位置、判据",
+   "criteria": "至少 1 条附复用判据与验证方式",
+   "source": "总纲 §3.7D",
+   "state": "★"
+  },
+  {
+   "id": "T9.9.3.1",
+   "parent": "T9.9.3",
+   "title": "L0 单场景：指标有据可查",
+   "kind": "判据",
+   "one_line": "现场能跑，客户侧指标可查",
+   "criteria": "有现场实例与客户指标记录",
+   "source": "总纲 §3.7D",
+   "state": "★"
+  },
+  {
+   "id": "T9.9.3.2",
+   "parent": "T9.9.3",
+   "title": "L1 模板：第二客户零改动复用",
+   "kind": "判据",
+   "one_line": "换客户不改代码只改配置",
+   "criteria": "第二客户复用以零改动验收",
+   "source": "总纲 §3.7D",
+   "state": "★"
+  },
+  {
+   "id": "T9.9.3.3",
+   "parent": "T9.9.3",
+   "title": "L2 组件：平台内可集中升级",
+   "kind": "判据",
+   "one_line": "组件进平台，可被约束与集中升级",
+   "criteria": "有组件位置与升级记录",
+   "source": "总纲 §3.7D",
+   "state": "★"
+  },
+  {
+   "id": "T9.9.3.4",
+   "parent": "T9.9.3",
+   "title": "L3 产品：开通不需 FDE 常驻",
+   "kind": "判据",
+   "one_line": "新客户自助开通，FDE 不常驻",
+   "criteria": "新客户开通不需 FDE 在场",
+   "source": "总纲 §3.7D",
+   "state": "★"
+  },
+  {
+   "id": "T9.10",
+   "parent": "T9",
+   "title": "交接包",
+   "kind": "工件",
+   "one_line": "S6-K1 到 S6-K6 六件合集，点验成包",
+   "criteria": "六件齐且各有验收证据与签字方，接收方书面确认",
+   "source": "M6-N19｜M6-N10｜总纲 §3.7C",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.12.1.4",
+   "parent": "T6.12.1",
+   "title": "SHACL 形状到入参护栏映射",
+   "kind": "方法",
+   "one_line": "对象属性 shape 的约束逐项对应到入参 schema 字段",
+   "criteria": "任取一条护栏规则能指回具体 shape 与属性",
+   "source": "T4.4.4.3｜M2-N16｜【推断】",
+   "state": "【推断】"
+  },
+  {
+   "id": "T6.12.1.5",
+   "parent": "T6.12.1",
+   "title": "映射未定时的降级",
+   "kind": "方法",
+   "one_line": "无一手条文时按 JSON Schema 自建护栏并标【推断】",
+   "criteria": "每条自建规则注明未定来源与复核人",
+   "source": "T4.4.4.4｜EXT-B §2 缺｜【推断】",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.7.2.1",
+   "parent": "T8.7.2",
+   "title": "阈值来自 SLO 与错误预算",
+   "kind": "判据",
+   "one_line": "阈值取自 SLO 与错误预算，不另拍数",
+   "criteria": "每个阈值能指回一条 SLO 或错误预算",
+   "source": "总纲 §3.6B 步6｜M5-N17",
+   "state": "★"
+  },
+  {
+   "id": "T8.7.2.2",
+   "parent": "T8.7.2",
+   "title": "模拟越阈的演练记录",
+   "kind": "工件",
+   "one_line": "仿真一次越阈，看流水线是否自动回滚",
+   "criteria": "有一次越阈演练记录与用时",
+   "source": "总纲 §3.6B 步5、6｜M5-N16",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.7.2.3",
+   "parent": "T8.7.2",
+   "title": "值班停发与升级口",
+   "kind": "判据",
+   "one_line": "灰度期内值班可一键停发并升级",
+   "criteria": "值班人、升级路径与时限写明",
+   "source": "总纲 §3.6C S5-K5｜M5-N18",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.10.3.1",
+   "parent": "T8.10.3",
+   "title": "单租户预算上限",
+   "kind": "工件",
+   "one_line": "每个租户写月度预算上限与计量口径",
+   "criteria": "每个租户有上限数值与计量口径",
+   "source": "总纲 §4.3 L1｜M3-N40",
+   "state": "★"
+  },
+  {
+   "id": "T8.10.3.2",
+   "parent": "T8.10.3",
+   "title": "超限动作三档",
+   "kind": "判据",
+   "one_line": "超限先告警，再降级，仍超即停并有回执",
+   "criteria": "三档动作各写触发值与执行人",
+   "source": "总纲 §4.3 L2｜M3-N40",
+   "state": "★"
+  },
+  {
+   "id": "T8.10.3.3",
+   "parent": "T8.10.3",
+   "title": "超限通知与留痕",
+   "kind": "工件",
+   "one_line": "每次超限记值班人、时间与处置结果",
+   "criteria": "有超限记录且含处置结果",
+   "source": "总纲 §4.3 L3｜M5-N31",
+   "state": "【推断】"
+  },
+  {
+   "id": "T8.3.3.1",
+   "parent": "T8.3.3",
+   "title": "回滚步骤与责任人",
+   "kind": "工件",
+   "one_line": "每行写清回滚步骤、责任人与预计用时",
+   "criteria": "每行三列无空缺",
+   "source": "总纲 §3.6C S5-K2｜M5-N21",
+   "state": "★"
+  },
+  {
+   "id": "T8.3.3.2",
+   "parent": "T8.3.3",
+   "title": "回滚触发条件",
+   "kind": "判据",
+   "one_line": "触发条件写成可判的指标或时点",
+   "criteria": "每条触发条件可判是／否",
+   "source": "总纲 §3.6B 步2｜M5-N13",
+   "state": "★"
+  },
+  {
+   "id": "T8.3.3.3",
+   "parent": "T8.3.3",
+   "title": "不可回滚项清单",
+   "kind": "工件",
+   "one_line": "写明哪些改动不可回滚及替代方案",
+   "criteria": "每条不可回滚项有替代或人工补偿",
+   "source": "总纲 §3.6D 发布策略表",
+   "state": "★"
+  },
+  {
+   "id": "T9.10.1",
+   "parent": "T9.10",
+   "title": "六件清单与签字方",
+   "kind": "工件",
+   "one_line": "S6-K1 到 S6-K6 逐件列验收证据与签字方",
+   "criteria": "六件各有验收证据与签字方",
+   "source": "总纲 §3.7C｜M6-N19",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.10.2",
+   "parent": "T9.10",
+   "title": "点验记录与证据指针",
+   "kind": "工件",
+   "one_line": "六件逐件点验打勾，每件附证据指针",
+   "criteria": "逐件有证据指针，无件缺记",
+   "source": "总纲 §3.7B 步6｜M6-N10",
+   "state": "【推断】"
+  },
+  {
+   "id": "T9.10.3",
+   "parent": "T9.10",
+   "title": "接收方书面确认",
+   "kind": "闸",
+   "one_line": "接收方书面确认前不算完成，保持待确认",
+   "criteria": "有接收方书面确认与日期",
+   "source": "总纲 §3.7B 修-M6-G6｜M6-N17",
+   "state": "★"
+  }
+ ],
+ "links": [
+  {
+   "from": "T0.2",
+   "to": "T9.4",
+   "rel": "related",
+   "note": "干系人三圈名单是 T9.4 RACI 的角色底稿",
+   "raw": "reference"
+  },
+  {
+   "from": "T0.3",
+   "to": "T3",
+   "rel": "constrains",
+   "note": "非目标三条约束 T3 选型范围，越界先改约定卡",
+   "raw": "constrains"
+  },
+  {
+   "from": "T0.4",
+   "to": "T7.1",
+   "rel": "feeds",
+   "note": "成功标准初稿是 T7.1 验收标准前移的起点",
+   "raw": "feeds"
+  },
+  {
+   "from": "T0.6",
+   "to": "T6.8",
+   "rel": "lands",
+   "note": "访问权限边界在权限与沙箱处落成实现",
+   "raw": "reference"
+  },
+  {
+   "from": "T1.4",
+   "to": "T7.4",
+   "rel": "related",
+   "note": "假设挂的验证方式可与 T7.4 黄金集用例对照（推断）",
+   "raw": "reference"
+  },
+  {
+   "from": "T1.5",
+   "to": "T8.10",
+   "rel": "related",
+   "note": "TCO 七项与 T8.10 成本归因四维同一套口径（推断）",
+   "raw": "reference"
+  },
+  {
+   "from": "T1.7",
+   "to": "T2",
+   "rel": "gates",
+   "note": "数据就绪审计是 T2 数据治理闸的入口条件，可用 ≥1 才放行",
+   "raw": "gate"
+  },
+  {
+   "from": "T1.7.3",
+   "to": "T2.11",
+   "rel": "extends",
+   "note": "PII 判定在 T2.11 分类分级与 PII 处细化",
+   "raw": "extends"
+  },
+  {
+   "from": "T1.8",
+   "to": "T7.1",
+   "rel": "feeds",
+   "note": "试点章程的指标表与成功判据是 T7.1 判据来源第一路",
+   "raw": "feeds"
+  },
+  {
+   "from": "T1.9",
+   "to": "T9.1",
+   "rel": "feeds",
+   "note": "上线后新闻稿与 FAQ 是 T9.1 采用三线的沟通材料（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T3.1.4",
+   "to": "T4.1",
+   "rel": "feeds",
+   "note": "选型记录是 T4 可选性判定的输入",
+   "raw": "喂给"
+  },
+  {
+   "from": "T3.5",
+   "to": "T4.1",
+   "rel": "gates",
+   "note": "T3.5 命中才进 T4，本体＋映射与 T4 本体建模同物",
+   "raw": "前置"
+  },
+  {
+   "from": "T3.2.4.2",
+   "to": "T7.4",
+   "rel": "feeds",
+   "note": "直连错答 SQL 进黄金集，评测在 T7 统一跑",
+   "raw": "并入"
+  },
+  {
+   "from": "T3.7.4.2",
+   "to": "T7.4",
+   "rel": "feeds",
+   "note": "召回评测集并入黄金集，口径同 T7.4",
+   "raw": "并入"
+  },
+  {
+   "from": "T3.9.4.1",
+   "to": "T6.1.3",
+   "rel": "feeds",
+   "note": "上下文层是检索注入层的上游数据源",
+   "raw": "注入源"
+  },
+  {
+   "from": "T2.11.3",
+   "to": "T6.12",
+   "rel": "lands",
+   "note": "PII 禁入规则在护栏节点落成检查",
+   "raw": "控制点"
+  },
+  {
+   "from": "T2.4.2",
+   "to": "T6.8",
+   "rel": "lands",
+   "note": "行列级权限在权限与沙箱节点复用",
+   "raw": "控制点"
+  },
+  {
+   "from": "T2.5.1",
+   "to": "T4.5",
+   "rel": "feeds",
+   "note": "来源授权与接口清单是接数据主链路的输入",
+   "raw": "前置"
+  },
+  {
+   "from": "T2.9.4",
+   "to": "T4.8",
+   "rel": "evidences",
+   "note": "血缘回源对应九条验收第 8 条",
+   "raw": "验收项"
+  },
+  {
+   "from": "T2.6.1",
+   "to": "T6.4",
+   "rel": "feeds",
+   "note": "文件归口名录是知识库节点的语料来源清单",
+   "raw": "喂给"
+  },
+  {
+   "from": "T7.8",
+   "to": "T2.12",
+   "rel": "evidences",
+   "note": "三级越权测试记录为 T2.12 控制点提供证据",
+   "raw": "evidences"
+  },
+  {
+   "from": "T3.4.4",
+   "to": "T2.8.2",
+   "rel": "lands",
+   "note": "指标唯一定义处由语义层指标字典承接",
+   "raw": "落点"
+  },
+  {
+   "from": "T2.10.1",
+   "to": "T7.1.2",
+   "rel": "related",
+   "note": "质量阈值与验收阈值同用目标值、周期、判定人三件",
+   "raw": "related"
+  },
+  {
+   "from": "T3.8.4",
+   "to": "T6.12",
+   "rel": "feeds",
+   "note": "规则表可作护栏的确定性判定源",
+   "raw": "控制点"
+  },
+  {
+   "from": "T4.4.4.3.3",
+   "to": "T4.4.4.1",
+   "rel": "related",
+   "note": "OWL 推理出隐含事实，SHACL 只校验显式三元组",
+   "raw": "related"
+  },
+  {
+   "from": "T4.4.4.3.5",
+   "to": "T4.4.4.3.2",
+   "rel": "anti",
+   "note": "shape 无 target 时校验空转，占着校验名却没有违规",
+   "raw": "anti"
+  },
+  {
+   "from": "T4.6.5",
+   "to": "T6.2",
+   "rel": "feeds",
+   "note": "对象、链接、动作、函数四面注册为 T6.2 的工具",
+   "raw": "feeds"
+  },
+  {
+   "from": "T4.6.5.5",
+   "to": "T6.8",
+   "rel": "feeds",
+   "note": "对象级与属性级策略约束 T6.8 权限与沙箱",
+   "raw": "feeds"
+  },
+  {
+   "from": "T4.6.5.5",
+   "to": "T6.16",
+   "rel": "feeds",
+   "note": "角色到权限的映射进 T6.16 身份与会话",
+   "raw": "feeds"
+  },
+  {
+   "from": "T4.6.5.3",
+   "to": "T6.18",
+   "rel": "feeds",
+   "note": "动作写回留痕进 T6.18 审计日志",
+   "raw": "feeds"
+  },
+  {
+   "from": "T4.8",
+   "to": "T7.1.1",
+   "rel": "feeds",
+   "note": "九条验收是 T7.1.1 判据来源三路之一",
+   "raw": "feeds"
+  },
+  {
+   "from": "T4.5",
+   "to": "T2.9",
+   "rel": "requires",
+   "note": "血缘回源依赖 T2.9 元数据与血缘",
+   "raw": "requires"
+  },
+  {
+   "from": "T4.7",
+   "to": "T2.11",
+   "rel": "related",
+   "note": "marking 与 T2.11 分类分级、PII 同口径对照",
+   "raw": "feeds"
+  },
+  {
+   "from": "T4.1",
+   "to": "T3",
+   "rel": "derives",
+   "note": "T3 选到本体路线才进 T4.1 判定",
+   "raw": "derives"
+  },
+  {
+   "from": "T4.9.4",
+   "to": "T3.4",
+   "rel": "related",
+   "note": "语义层管指标口径，本体管对象、动作与权限",
+   "raw": "related"
+  },
+  {
+   "from": "T4.9.2",
+   "to": "T4.4.2",
+   "rel": "anti",
+   "note": "uuid 或 rank 当主键是主键铁律的反例",
+   "raw": "anti"
+  },
+  {
+   "from": "T6.1",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "上下文里的工具面来自动作与函数",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.1",
+   "to": "T4.7",
+   "rel": "requires",
+   "note": "可见对象与属性由权限策略定",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.1.6",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "注入的对象类型与主键口径取自 T4.4",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.2",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "工具映射动作类型与函数",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.2",
+   "to": "T4.7",
+   "rel": "requires",
+   "note": "工具角色复用对象级属性级策略",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.2.1",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "一工具一动作，准入条件作入参 schema",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.2.1.1",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "读工具走对象与链接查询",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.2.1.2",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "写工具只调带准入条件的动作",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.2.1.3",
+   "to": "T4.7",
+   "rel": "requires",
+   "note": "工具权限挂对象级与属性级策略",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.3",
+   "to": "T4.2",
+   "rel": "requires",
+   "note": "分支按决策倒推出的对象类型路由",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.4",
+   "to": "T4.5",
+   "rel": "requires",
+   "note": "结构路走本体数据接入链路",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.4.1.1",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "对象查询与链接遍历走链接类型",
+   "raw": "requires"
+  },
+  {
+   "from": "T4.8",
+   "to": "T6.5",
+   "rel": "gates",
+   "note": "九条验收是评估组件的准入口径",
+   "raw": "gates"
+  },
+  {
+   "from": "T6.5.1",
+   "to": "T4.8",
+   "rel": "requires",
+   "note": "评估用例的期望值取自九条验收测量方式",
+   "raw": "evidences"
+  },
+  {
+   "from": "T6.6",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "trace 记 object id 与主键口径",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.7",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "记忆以对象 id 为键",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.8",
+   "to": "T4.7",
+   "rel": "requires",
+   "note": "沙箱复用对象级与属性级策略",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.8",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "动作准入作越权闸",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.8.1.3",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "submission criteria 逐字复用",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.9",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "审批档位按动作改动面分",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.9",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "审批对象是按主键指向的对象",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.10",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "检查点存 object id",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.11",
+   "to": "T4.2",
+   "rel": "requires",
+   "note": "成本按对象类型与动作归因",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.12",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "护栏复用动作准入条件",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.12.1.1",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "类型与值域约束取自对象属性定义",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.13",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "差异视图字段对齐对象属性",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.14",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "接口读写以 object id 为键",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.15",
+   "to": "T4.5",
+   "rel": "requires",
+   "note": "库以 id 引用本体，不复制字段",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.16",
+   "to": "T4.7",
+   "rel": "requires",
+   "note": "应用角色映射本体角色与策略",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.17",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "写回只走动作类型",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.18",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "审计记 object id 与动作名",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.19",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "长任务状态挂 object id",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.20",
+   "to": "T4.7",
+   "rel": "requires",
+   "note": "后台改的是本体角色与策略",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.2.4",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "步骤读链接与动作",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.3.4",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "工具面即动作与函数",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.3.4.2",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "写路只给带准入条件的动作",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.3.4.3",
+   "to": "T4.7",
+   "rel": "requires",
+   "note": "读路受对象级与属性级策略约束",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.4.4",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "脚本调本体函数与动作",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.6.4",
+   "to": "T4.4",
+   "rel": "requires",
+   "note": "前端与后端传 object id",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.7.4",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "MCP 工具对应动作与函数",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.5.4",
+   "to": "T4.6",
+   "rel": "requires",
+   "note": "宿主已用的本体对象与动作",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.3",
+   "to": "T6",
+   "rel": "requires",
+   "note": "agent 形态需要 harness 十二件",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.2",
+   "to": "T6.3",
+   "rel": "requires",
+   "note": "步骤分支即轻量编排",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.6",
+   "to": "T6.13",
+   "rel": "requires",
+   "note": "全栈形态含工作台一块",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.5",
+   "to": "T6.13",
+   "rel": "requires",
+   "note": "copilot 要嵌进宿主界面",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.8",
+   "to": "T5.3",
+   "rel": "gates",
+   "note": "判定树放行 agent 档",
+   "raw": "gates"
+  },
+  {
+   "from": "T6.4",
+   "to": "T3.7",
+   "rel": "requires",
+   "note": "文档语料走向量检索档",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.4",
+   "to": "T3.5",
+   "rel": "requires",
+   "note": "结构化关系走本体加映射档",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.12",
+   "to": "T2.12",
+   "rel": "requires",
+   "note": "护栏对照 OWASP LLM 风险清单",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.5",
+   "to": "T7.4",
+   "rel": "feeds",
+   "note": "评估层黄金集进验证段",
+   "raw": "feeds"
+  },
+  {
+   "from": "T6.5",
+   "to": "T7.2",
+   "rel": "feeds",
+   "note": "判据表汇入验证段",
+   "raw": "feeds"
+  },
+  {
+   "from": "T7.8",
+   "to": "T6.8",
+   "rel": "evidences",
+   "note": "三级越权测试为 T6.8 权限拦截图提供证据",
+   "raw": "evidences"
+  },
+  {
+   "from": "T6.6",
+   "to": "T8.4",
+   "rel": "feeds",
+   "note": "trace 进可观测四信号",
+   "raw": "feeds"
+  },
+  {
+   "from": "T6.18",
+   "to": "T8.4",
+   "rel": "feeds",
+   "note": "审计日志进可观测",
+   "raw": "feeds"
+  },
+  {
+   "from": "T6.11",
+   "to": "T8.10",
+   "rel": "feeds",
+   "note": "成本归因接部署段四维",
+   "raw": "feeds"
+  },
+  {
+   "from": "T6.9",
+   "to": "T6.8",
+   "rel": "requires",
+   "note": "审批前先过权限闸",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.14",
+   "to": "T6.13",
+   "rel": "feeds",
+   "note": "接口供工作台取数",
+   "raw": "feeds"
+  },
+  {
+   "from": "T6.2",
+   "to": "T6.12",
+   "rel": "requires",
+   "note": "工具入参过护栏校验",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.3",
+   "to": "T6.10",
+   "rel": "requires",
+   "note": "编排断点靠检查点恢复",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.7",
+   "to": "T6.10",
+   "rel": "requires",
+   "note": "记忆与检查点分开存",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.1",
+   "to": "T4.6.5.5",
+   "rel": "requires",
+   "note": "权限策略接口定可见范围",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.2",
+   "to": "T4.6.5.4",
+   "rel": "requires",
+   "note": "函数接口注册为工具进工具表",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.2",
+   "to": "T4.6.5.3",
+   "rel": "requires",
+   "note": "动作类型接口即写工具",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.2.1.1",
+   "to": "T4.6.5.1",
+   "rel": "requires",
+   "note": "读工具走 object types 接口",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.2.1.1",
+   "to": "T4.6.5.2",
+   "rel": "requires",
+   "note": "链接遍历走 link types 接口",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.8",
+   "to": "T4.7.1",
+   "rel": "requires",
+   "note": "对象级行策略",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.8",
+   "to": "T4.7.2",
+   "rel": "requires",
+   "note": "属性级列策略",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.8.1.3",
+   "to": "T4.6.2",
+   "rel": "requires",
+   "note": "动作准入 submission criteria",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.12.1",
+   "to": "T4.4.4",
+   "rel": "requires",
+   "note": "约束表示见本体表示与约束",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.12.1.1",
+   "to": "T4.4.4.3",
+   "rel": "requires",
+   "note": "SHACL 形状作出参校验",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.9.1.2",
+   "to": "T4.6.4",
+   "rel": "requires",
+   "note": "动作回滚策略定审批档位",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.17.1",
+   "to": "T4.6.4",
+   "rel": "requires",
+   "note": "写回回滚策略",
+   "raw": "requires"
+  },
+  {
+   "from": "T6.4.1.1",
+   "to": "T4.6.5.6",
+   "rel": "requires",
+   "note": "度量与语义接口",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.1.1.1",
+   "to": "T1.5",
+   "rel": "requires",
+   "note": "指标线取自 S1 价值账的基线数",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.2.3",
+   "to": "T0.4",
+   "rel": "requires",
+   "note": "成功标准基线在约定卡第 5 字段",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.8.2",
+   "to": "T4.7",
+   "rel": "requires",
+   "note": "越权判据继承对象级与属性级权限",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.9.1",
+   "to": "T6.6",
+   "rel": "requires",
+   "note": "影子双跑以 harness trace 为比对底",
+   "raw": "requires"
+  },
+  {
+   "from": "T8.4.4",
+   "to": "T6.5",
+   "rel": "requires",
+   "note": "在线抽样复用 harness 评估组件",
+   "raw": "requires"
+  },
+  {
+   "from": "T8.8.4",
+   "to": "T6.18",
+   "rel": "requires",
+   "note": "复盘取证读审计日志",
+   "raw": "requires"
+  },
+  {
+   "from": "T8.10.2",
+   "to": "T6.11",
+   "rel": "requires",
+   "note": "token 计量来自成本预算组件",
+   "raw": "requires"
+  },
+  {
+   "from": "T9.3.3",
+   "to": "T6.16",
+   "rel": "requires",
+   "note": "密钥归属接力身份与会话",
+   "raw": "requires"
+  },
+  {
+   "from": "T9.8.1",
+   "to": "T6.20",
+   "rel": "requires",
+   "note": "owner 与角色在管理后台维护",
+   "raw": "requires"
+  },
+  {
+   "from": "T9.9.1",
+   "to": "T5.4",
+   "rel": "feeds",
+   "note": "组件沉淀成 skill 包可被发现加载",
+   "raw": "feeds"
+  },
+  {
+   "from": "T9.6.3",
+   "to": "T0.3",
+   "rel": "requires",
+   "note": "退出条件对齐 S0-K1 范围行",
+   "raw": "requires"
+  },
+  {
+   "from": "T9.2",
+   "to": "T9.10",
+   "rel": "part",
+   "note": "S6-K1 Runbook 是交接包六件之一",
+   "raw": "part"
+  },
+  {
+   "from": "T9.3",
+   "to": "T9.10",
+   "rel": "part",
+   "note": "S6-K2 架构与数据契约是六件之一",
+   "raw": "part"
+  },
+  {
+   "from": "T9.4",
+   "to": "T9.10",
+   "rel": "part",
+   "note": "S6-K3 RACI 是六件之一",
+   "raw": "part"
+  },
+  {
+   "from": "T9.5",
+   "to": "T9.10",
+   "rel": "part",
+   "note": "S6-K4 SLO 与服务目录是六件之一",
+   "raw": "part"
+  },
+  {
+   "from": "T9.6",
+   "to": "T9.10",
+   "rel": "part",
+   "note": "S6-K5 退出条件清单是六件之一",
+   "raw": "part"
+  },
+  {
+   "from": "T9.7",
+   "to": "T9.10",
+   "rel": "part",
+   "note": "S6-K6 培训与能力确认是六件之一",
+   "raw": "part"
+  },
+  {
+   "from": "T9.6.4",
+   "to": "T9.10",
+   "rel": "feeds",
+   "note": "六件点验与合成交接包的动作在 T9.6.4，成品是 T9.10",
+   "raw": "feeds"
+  },
+  {
+   "from": "T6.12.1.4",
+   "to": "T4.4.4.3",
+   "rel": "derives",
+   "note": "映射口径派生自 SHACL 形状语法",
+   "raw": "derives"
+  },
+  {
+   "from": "T6.12.1.5",
+   "to": "T4.4.4.4",
+   "rel": "requires",
+   "note": "降级路径用 JSON Schema 自建入参校验",
+   "raw": "requires"
+  },
+  {
+   "from": "T4.4.4.3",
+   "to": "T6.12.1",
+   "rel": "lands",
+   "note": "SHACL 形状在入参护栏节点落成检查",
+   "raw": "lands"
+  },
+  {
+   "from": "T8.7.2.1",
+   "to": "T8.5.3",
+   "rel": "requires",
+   "note": "阈值取自 SLO 与错误预算",
+   "raw": "requires"
+  },
+  {
+   "from": "T8.3.3.1",
+   "to": "T8.6",
+   "rel": "related",
+   "note": "回滚步骤与回滚演练同一清单",
+   "raw": "related"
+  },
+  {
+   "from": "T0.1",
+   "to": "T1.8",
+   "rel": "feeds",
+   "note": "点名出的 Owner 在试点章程签名栏落名",
+   "raw": "feeds"
+  },
+  {
+   "from": "T0.5",
+   "to": "T9.6",
+   "rel": "related",
+   "note": "里程碑日期与退出条件日期同一口径（推断）",
+   "raw": "related"
+  },
+  {
+   "from": "T0.7",
+   "to": "T9.6",
+   "rel": "feeds",
+   "note": "约定卡范围行是退出条件对齐的依据",
+   "raw": "feeds"
+  },
+  {
+   "from": "T1.1",
+   "to": "T6.13",
+   "rel": "feeds",
+   "note": "一线访谈原话进工作台术语与文案（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T1.2",
+   "to": "T7.4",
+   "rel": "feeds",
+   "note": "现场时间线是黄金集用例来源（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T1.3",
+   "to": "T4.2",
+   "rel": "feeds",
+   "note": "一句话问题里的对象决定本体对象范围（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T1.6",
+   "to": "T3.1",
+   "rel": "feeds",
+   "note": "五维评分的候选池与选型三问共用",
+   "raw": "feeds"
+  },
+  {
+   "from": "T2.1",
+   "to": "T9.4",
+   "rel": "feeds",
+   "note": "数据 Owner 进 RACI 的 R／A 位（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T2.2",
+   "to": "T4.2",
+   "rel": "feeds",
+   "note": "实体关系图喂给对象清单（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T2.3",
+   "to": "T6.15",
+   "rel": "feeds",
+   "note": "落库位置决定应用侧数据库选型（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T2.4",
+   "to": "T6.8",
+   "rel": "feeds",
+   "note": "认证与访问控制在权限与沙箱落地",
+   "raw": "feeds"
+  },
+  {
+   "from": "T2.5",
+   "to": "T4.5",
+   "rel": "feeds",
+   "note": "接口与频率清单是接数据链路的输入",
+   "raw": "feeds"
+  },
+  {
+   "from": "T2.6",
+   "to": "T3.7",
+   "rel": "feeds",
+   "note": "文件合口名录决定语料走向量档（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T2.7",
+   "to": "T4.3",
+   "rel": "feeds",
+   "note": "主数据唯一版本是本体复用的对象来源（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T2.8",
+   "to": "T3.4",
+   "rel": "feeds",
+   "note": "指标出处影响语义层选型（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T2.9",
+   "to": "T4.8",
+   "rel": "evidences",
+   "note": "血缘可回源是九条验收第 8 条的证据",
+   "raw": "evidences"
+  },
+  {
+   "from": "T2.10",
+   "to": "T7.2",
+   "rel": "feeds",
+   "note": "质量阈值判据汇入判据表",
+   "raw": "feeds"
+  },
+  {
+   "from": "T2.11",
+   "to": "T6.12",
+   "rel": "lands",
+   "note": "PII 禁入规则在护栏落成检查",
+   "raw": "lands"
+  },
+  {
+   "from": "T3.1",
+   "to": "T4.1",
+   "rel": "gates",
+   "note": "三问里有实体关系与推理需求才进本体判定",
+   "raw": "gates"
+  },
+  {
+   "from": "T3.2",
+   "to": "T7.4",
+   "rel": "feeds",
+   "note": "直连错答 SQL 进黄金集",
+   "raw": "feeds"
+  },
+  {
+   "from": "T3.3",
+   "to": "T2.8",
+   "rel": "feeds",
+   "note": "每个视图的 Owner 与口径挂到数仓与 BI 归口",
+   "raw": "feeds"
+  },
+  {
+   "from": "T3.4",
+   "to": "T8.5",
+   "rel": "related",
+   "note": "指标口径与 SLI 计算同源",
+   "raw": "related"
+  },
+  {
+   "from": "T3.6",
+   "to": "T7.4",
+   "rel": "feeds",
+   "note": "实体关系抽取评测样例进黄金集（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T3.7",
+   "to": "T7.4",
+   "rel": "feeds",
+   "note": "召回评测集并入黄金集",
+   "raw": "feeds"
+  },
+  {
+   "from": "T3.8",
+   "to": "T6.12",
+   "rel": "feeds",
+   "note": "规则表是可做护栏的确定性判定源",
+   "raw": "feeds"
+  },
+  {
+   "from": "T3.9",
+   "to": "T6.1.3",
+   "rel": "feeds",
+   "note": "上下文层是检索注入层的上游数据源",
+   "raw": "feeds"
+  },
+  {
+   "from": "T4.2",
+   "to": "T6.13",
+   "rel": "feeds",
+   "note": "对象清单决定工作台待办与详情字段（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T4.3",
+   "to": "T9.9",
+   "rel": "feeds",
+   "note": "复用记录进复制台账（推断）",
+   "raw": "feeds"
+  },
+  {
+   "from": "T4.4",
+   "to": "T6.15",
+   "rel": "feeds",
+   "note": "主键规则约束应用库引用方式",
+   "raw": "feeds"
+  },
+  {
+   "from": "T4.9",
+   "to": "T3.4",
+   "rel": "related",
+   "note": "语义层管指标口径，本体管对象、动作与权限",
+   "raw": "related"
+  },
+  {
+   "from": "T5.1",
+   "to": "T7.5",
+   "rel": "related",
+   "note": "单次调用多用程序断言判分",
+   "raw": "related"
+  },
+  {
+   "from": "T5.4",
+   "to": "T6.2",
+   "rel": "requires",
+   "note": "skill 包调用的工具须在工具表登记",
+   "raw": "requires"
+  },
+  {
+   "from": "T5.7",
+   "to": "T6.2",
+   "rel": "feeds",
+   "note": "MCP 工具服务注册进工具表",
+   "raw": "feeds"
+  },
+  {
+   "from": "T7.1",
+   "to": "T4.8",
+   "rel": "requires",
+   "note": "验收标准前移的判据取自九条验收",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.2",
+   "to": "T1.8",
+   "rel": "requires",
+   "note": "判据表三路原料第一路是试点章程",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.3",
+   "to": "T6.5",
+   "rel": "requires",
+   "note": "冒烟层跑在 harness 评估组件上",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.4",
+   "to": "T1.1",
+   "rel": "requires",
+   "note": "黄金集用例原文取自一线访谈记录",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.5",
+   "to": "T4.8",
+   "rel": "related",
+   "note": "打分器的测量方式对齐九条验收",
+   "raw": "related"
+  },
+  {
+   "from": "T7.6",
+   "to": "T6.5",
+   "rel": "requires",
+   "note": "离线回归在评估组件上复跑",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.7",
+   "to": "T6.5",
+   "rel": "requires",
+   "note": "判官是评估组件的一种打分器",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.8",
+   "to": "T4.7",
+   "rel": "requires",
+   "note": "越权用例继承对象级与属性级权限",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.9",
+   "to": "T6.6",
+   "rel": "requires",
+   "note": "影子双跑以 harness trace 为比对底",
+   "raw": "requires"
+  },
+  {
+   "from": "T7.10",
+   "to": "T9.6",
+   "rel": "feeds",
+   "note": "签核单是退出条件清单的证据来源",
+   "raw": "feeds"
+  },
+  {
+   "from": "T8.1",
+   "to": "T7.10",
+   "rel": "requires",
+   "note": "上线门照上线签核单逐项核",
+   "raw": "requires"
+  },
+  {
+   "from": "T8.2",
+   "to": "T1.7",
+   "rel": "requires",
+   "note": "数据能否出边界由数据就绪表定",
+   "raw": "requires"
+  },
+  {
+   "from": "T8.3",
+   "to": "T7.9",
+   "rel": "related",
+   "note": "影子作为发布策略之一已在 T7.9 前移",
+   "raw": "related"
+  },
+  {
+   "from": "T8.4",
+   "to": "T7.9",
+   "rel": "related",
+   "note": "影子期比对读数取自四信号看板",
+   "raw": "related"
+  },
+  {
+   "from": "T8.5",
+   "to": "T6.6",
+   "rel": "requires",
+   "note": "SLO 指标取 harness trace 与 metrics",
+   "raw": "requires"
+  },
+  {
+   "from": "T8.6",
+   "to": "T6.17",
+   "rel": "related",
+   "note": "回滚路径与写回回滚用同一清单",
+   "raw": "related"
+  },
+  {
+   "from": "T8.7",
+   "to": "T8.5",
+   "rel": "requires",
+   "note": "灰度阈值取自 SLO 与错误预算",
+   "raw": "requires"
+  },
+  {
+   "from": "T8.8",
+   "to": "T6.18",
+   "rel": "requires",
+   "note": "告警定位读审计日志",
+   "raw": "requires"
+  },
+  {
+   "from": "T8.9",
+   "to": "T9.9",
+   "rel": "related",
+   "note": "渠道发布与复制阶梯共用版本纪律",
+   "raw": "related"
+  },
+  {
+   "from": "T8.10",
+   "to": "T6.11",
+   "rel": "requires",
+   "note": "token 计量来自成本预算组件",
+   "raw": "requires"
+  },
+  {
+   "from": "T9.1",
+   "to": "T1.1",
+   "rel": "requires",
+   "note": "首批采用名单取自一线访谈",
+   "raw": "requires"
+  },
+  {
+   "from": "T9.8",
+   "to": "T6.9",
+   "rel": "requires",
+   "note": "人审递减靠 HITL 审批开关",
+   "raw": "requires"
+  },
+  {
+   "from": "T9.9",
+   "to": "T5.4",
+   "rel": "related",
+   "note": "组件沉淀成 skill 包",
+   "raw": "related"
+  },
+  {
+   "from": "T9.10",
+   "to": "T0.7",
+   "rel": "related",
+   "note": "约定卡接收确认与交接包同用书面签字口径（推断）",
+   "raw": "related"
+  },
+  {
+   "from": "T2.12",
+   "to": "T6.12",
+   "rel": "lands",
+   "note": "风险清单在护栏节点落成控制点",
+   "raw": "lands"
+  },
+  {
+   "from": "T4.6",
+   "to": "T7.8",
+   "rel": "evidences",
+   "note": "对象级属性级与动作准入是越权测试的判定对象",
+   "raw": "evidences"
+  }
+ ]
+}

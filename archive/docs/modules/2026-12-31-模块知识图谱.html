@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE 部署 · 模块知识图谱</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f4;
+  --panel: #ffffff;
+  --ink: #1f2328;
+  --ink2: #5b6470;
+  --ink3: #8a929c;
+  --line: #d9dde2;
+  --line-soft: #e6e9ec;
+  --card: #ffffff;
+  --card-edge: #c6ccd4;
+  --accent: #2f6fed;
+  --accent-soft: rgba(47, 111, 237, 0.10);
+  --edge: #9aa3ad;
+  --mono: ui-monospace, SFMono-Regular, Consolas, "Cascadia Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --panel: #1b1e22;
+    --ink: #e4e7ea;
+    --ink2: #a2aab5;
+    --ink3: #79828d;
+    --line: #2c3037;
+    --line-soft: #25292e;
+    --card: #21252a;
+    --card-edge: #3a4048;
+    --accent: #6ea0ff;
+    --accent-soft: rgba(110, 160, 255, 0.14);
+    --edge: #6d7682;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font: 13px/1.5 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.hd-kicker { font-size: 12px; color: var(--ink3); }
+#tb-title { font-size: 15px; }
+#tb-stage { font-size: 12px; color: var(--ink3); margin-left: 8px; }
+#tb-stats { font-size: 12px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.tools { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+#search {
+  width: 210px; padding: 5px 9px; font: inherit; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px; outline: none;
+}
+#search:focus { border-color: var(--accent); }
+#search-count { font-size: 12px; color: var(--ink2); min-width: 3.5em; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink2); cursor: pointer; user-select: none; }
+.toggle input { margin: 0; accent-color: var(--accent); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { padding: 4px 10px; font: inherit; font-size: 12px; color: var(--ink2); background: var(--panel); border: 0; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { color: var(--accent); background: var(--accent-soft); }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 208px minmax(0, 1fr) 304px; }
+
+#modules { border-right: 1px solid var(--line); background: var(--panel); overflow: auto; padding: 12px 10px; display: flex; flex-direction: column; }
+.mi { display: grid; grid-template-columns: 28px 1fr auto; align-items: baseline; gap: 6px; width: 100%; text-align: left; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.mi:hover { background: var(--bg); }
+.mi.on { background: var(--accent-soft); color: var(--accent); }
+.mi-code { font-family: var(--mono); font-size: 12px; color: var(--ink3); }
+.mi.on .mi-code { color: var(--accent); }
+.mi-n { font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; }
+.mi.on .mi-n { color: var(--accent); }
+details.legend { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line-soft); font-size: 12px; color: var(--ink2); }
+details.legend summary { cursor: pointer; outline: none; }
+.lg-row { display: grid; grid-template-columns: 62px 1fr; gap: 6px; margin-top: 6px; line-height: 1.45; }
+.lg-rel { font-family: var(--mono); font-size: 11px; color: var(--ink3); }
+.lg-note { margin-top: 8px; color: var(--ink3); line-height: 1.5; }
+
+#stage { overflow: auto; background: var(--bg); position: relative; }
+#graph { display: block; }
+.band { fill: none; stroke: var(--line-soft); stroke-width: 1; }
+.band-l { font-size: 11px; fill: var(--ink2); letter-spacing: 0.04em; }
+.node { cursor: pointer; }
+.node .card { fill: var(--card); stroke: var(--card-edge); stroke-width: 1; }
+.node .nid { font-family: var(--mono); font-size: 10.5px; fill: var(--ink3); }
+.node .ntag { font-size: 10px; fill: var(--accent); }
+.node .nlabel { font-size: 12px; fill: var(--ink); }
+.node:hover .card { stroke: var(--accent); }
+.node.nb .card { stroke: var(--accent); stroke-width: 1.3; }
+.node.active .card { stroke: var(--accent); stroke-width: 1.8; fill: var(--accent-soft); }
+.node.sel .card { stroke: var(--accent); stroke-width: 2; }
+.node.match .card { stroke: var(--accent); stroke-width: 1.8; }
+.node.dim { opacity: 0.22; }
+.node.ghost .card { stroke-dasharray: 4 3; stroke: var(--ink3); fill: transparent; }
+.node.ghost.nb .card, .node.ghost.active .card, .node.ghost:hover .card { stroke: var(--accent); }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.1; opacity: 0.55; marker-end: url(#ar); pointer-events: none; }
+.edge.hi { stroke: var(--accent); stroke-width: 1.7; opacity: 1; marker-end: url(#ar-hi); }
+.edge.sel { stroke: var(--accent); stroke-width: 2.2; opacity: 1; marker-end: url(#ar-hi); }
+.edge.dim { opacity: 0.1; }
+.ehit { fill: none; stroke: transparent; stroke-width: 9; pointer-events: stroke; cursor: pointer; }
+.elabel { font-size: 9.5px; fill: var(--ink2); paint-order: stroke; stroke: var(--bg); stroke-width: 3; stroke-linejoin: round; pointer-events: none; }
+.elabel.hi, .elabel.sel { fill: var(--accent); }
+.elabel.dim { opacity: 0.15; }
+#scene.nolabels .elabel { display: none; }
+#ar path { fill: var(--edge); }
+#ar-hi path { fill: var(--accent); }
+
+#detail { border-left: 1px solid var(--line); background: var(--panel); overflow: auto; padding: 14px 16px 28px; }
+.d-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.d-id { font-family: var(--mono); font-size: 12px; color: var(--ink2); }
+.chip { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink2); white-space: nowrap; }
+.chip.lay { color: var(--accent); border-color: var(--accent); }
+.d-label { font-size: 16px; line-height: 1.45; margin: 2px 0 8px; }
+.d-def { font-size: 13px; line-height: 1.65; margin-bottom: 12px; }
+.d-meta { display: grid; grid-template-columns: 44px 1fr; gap: 4px 10px; font-size: 12px; margin: 0 0 14px; }
+.d-meta dt { color: var(--ink3); }
+.d-meta dd { margin: 0; color: var(--ink2); word-break: break-word; }
+.d-sec { font-size: 12px; color: var(--ink3); margin: 16px 0 6px; letter-spacing: 0.03em; }
+.d-sec .n { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.ei { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line-soft); background: transparent; padding: 7px 2px; font: inherit; color: inherit; cursor: pointer; }
+.ei:hover { background: var(--bg); }
+.ei-1 { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.ei-rel { font-family: var(--mono); font-size: 11px; color: var(--ink2); background: var(--bg); border: 1px solid var(--line-soft); border-radius: 4px; padding: 0 5px; }
+.ei-id { font-family: var(--mono); font-size: 11.5px; color: var(--ink3); }
+.ei-lab { font-size: 12.5px; }
+.ei-note { font-size: 12px; color: var(--ink3); margin-top: 2px; line-height: 1.5; }
+.ei.x .ei-id { color: var(--accent); }
+.hint { font-size: 12px; color: var(--ink3); line-height: 1.6; }
+.layer-list { font-size: 12px; color: var(--ink2); line-height: 1.9; }
+.layer-row { display: flex; justify-content: space-between; max-width: 180px; }
+.lr-v { font-variant-numeric: tabular-nums; color: var(--ink3); }
+.btn-row { display: flex; gap: 8px; margin-top: 14px; }
+.btn { padding: 4px 10px; font: inherit; font-size: 12px; color: var(--ink2); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.rp { margin-top: 18px; font-size: 12px; color: var(--ink2); }
+.rp summary { cursor: pointer; outline: none; color: var(--ink3); }
+.rp-list { display: flex; flex-wrap: wrap; gap: 3px 4px; margin-top: 8px; line-height: 1.9; }
+.rp-id { font-family: var(--mono); font-size: 11px; color: var(--ink2); background: transparent; border: 0; padding: 0 2px; cursor: pointer; }
+.rp-id:hover { color: var(--accent); }
+.rp-sep { color: var(--ink3); font-size: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="hd-kicker">FDE 部署 · 模块知识图谱</span>
+  <div><span id="tb-title">M0 入场</span><span id="tb-stage">S0 · §3.1</span></div>
+  <div id="tb-stats">节点 0 ｜ 边 0</div>
+  <div class="tools">
+    <span id="search-count"></span>
+    <input id="search" type="search" placeholder="搜索 id 或 label" autocomplete="off" spellcheck="false">
+    <label class="toggle"><input type="checkbox" id="tg-labels"> 边标签</label>
+    <div class="seg" role="group" aria-label="布局方向">
+      <button type="button" id="dir-v" class="on">纵向</button>
+      <button type="button" id="dir-h">横向</button>
+    </div>
+  </div>
+</header>
+<main>
+  <nav id="modules" aria-label="模块列表"></nav>
+  <section id="stage">
+    <svg id="graph">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z"></path></marker>
+        <marker id="ar-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z"></path></marker>
+      </defs>
+      <g id="scene"></g>
+    </svg>
+  </section>
+  <aside id="detail" aria-label="节点详情"></aside>
+</main>
+<script type="application/json" id="graph-data">[{"module":"M0","title":"入场","stage":"S0","stage_ref":"§3.1","reading_path":["M0-N01","M0-N02","M0-N03","M0-N04","M0-N05","M0-N06","M0-N07","M0-N08","M0-N09","M0-N10","M0-N11","M0-N12","M0-N13","M0-N14","M0-N15","M0-N16","M0-N17","M0-N18","M0-N19","M0-N20","M0-N21","M0-N22","M0-N23","M0-N24","M0-N25","M0-N26","M0-N27","M0-N28","M0-N29","M0-N30","M0-N31","M0-N32","M0-N33","M0-N34","M0-N35","M0-N36","M0-N37"],"nodes":[{"id":"M0-N01","label":"入场（S0）","layer":"L0","def":"把一句合作意向变成被授权、有边界、可验收的合作框架","source":"总纲 §2.1、§3.1","state":"[推断]"},{"id":"M0-N02","label":"端到端结果责任","layer":"L0","def":"对从范围、原型、验证、上线到采纳的整段结果负责","source":"稿A1.3","state":"★"},{"id":"M0-N03","label":"授权先于动手","layer":"L0","def":"数据、系统、人的访问权与 Owner 认可，先于任何分析动作","source":"FISTA S2","state":"★"},{"id":"M0-N04","label":"角色双轨","layer":"L0","def":"工程轨 FDE 与策略轨 Deployment Strategist 同场并存","source":"稿A1.1","state":"★"},{"id":"M0-N05","label":"无 Owner 不开工","layer":"L1","def":"没有点名且有权的工作流 Owner，不开第一张分析单","source":"FISTA S2；总纲 §3.1E","state":"★"},{"id":"M0-N06","label":"范围有边界","layer":"L1","def":"目标一句＋非目标三条；改范围先改卡再动手","source":"FISTA S2；总纲 §3.1D","state":"★"},{"id":"M0-N07","label":"成功标准先立","layer":"L1","def":"动手前写出指标与基线；无量纲形容词不算成功标准","source":"FISTA S2；superml S1","state":"★"},{"id":"M0-N08","label":"角色边界可判定","layer":"L1","def":"约定卡写清 FDE 与客户方各自做什么、不做什么、谁签字","source":"稿A4 F3；总纲 §3.1 自拟","state":"[推断]"},{"id":"M0-N09","label":"先签后取数","layer":"L1","def":"数据条款、保密与安全入场完成之后，才申请与使用真实数据","source":"FISTA S2","state":"★"},{"id":"M0-N10","label":"承诺保守","layer":"L1","def":"承诺写进卡，做不到的写进非目标；超范围先改卡","source":"总纲 §3.1E 自拟","state":"[推断]"},{"id":"M0-N11","label":"反模式·无人验收","layer":"L1","def":"三个月后问谁验收没人能答；根因是没点业务 Owner","source":"总纲 §3.1E；FISTA S2","state":"★"},{"id":"M0-N12","label":"反模式·角色未定义","layer":"L1","def":"FDE 被当成万能角色，交付标准随人而变","source":"稿A4 F3","state":"★"},{"id":"M0-N13","label":"点名业务 Owner","layer":"L2","def":"从发起人问出谁验收，写姓名、职务、验收权","source":"FISTA S2；总纲 §3.1B 步1","state":"★"},{"id":"M0-N14","label":"干系人扫描","layer":"L2","def":"头 48 小时画三圈图，交叉三份名单，第 3 天末出一页访谈名单","source":"superml S1","state":"★"},{"id":"M0-N15","label":"写目标一句与非目标三条","layer":"L2","def":"目标句含对象与结果；非目标三条逐条可判「不做」","source":"FISTA S2；总纲 §3.1D","state":"★"},{"id":"M0-N16","label":"写成功标准初稿","layer":"L2","def":"每个指标配基线或取基线计划，未测的基线标待测","source":"FISTA S2","state":"★"},{"id":"M0-N17","label":"排里程碑与首交日","layer":"L2","def":"3–5 个里程碑，每个 2–4 周，首个 ≤2 周，各带产物与判定","source":"总纲 §3.1D","state":"[推断]"},{"id":"M0-N18","label":"申请访问权限","layer":"L2","def":"按清单申请身份、仓库、环境、数据与人员引荐，指定延迟升级人","source":"FISTA S2","state":"★"},{"id":"M0-N19","label":"签保密与数据协议","layer":"L2","def":"合同、知识产权、数据条款签署，密钥与数据处理政策确认","source":"FISTA S2","state":"★"},{"id":"M0-N20","label":"定团队编成与沟通节奏","layer":"L2","def":"执行赞助人、业务 Owner、技术对口人到位，约定周度评审与升级路径","source":"FISTA S2","state":"★"},{"id":"M0-N21","label":"约定卡定稿留 Owner 确认","layer":"L2","def":"五字段齐，取 Owner 书面回复留档，作为入场完成物","source":"总纲 §3.1B 步4","state":"[推断]"},{"id":"M0-N22","label":"S0-K1 参与约定卡","layer":"L3","def":"目标一句｜非目标三条｜干系人｜里程碑｜成功标准初稿","source":"总纲 §3.1C","state":"[推断]"},{"id":"M0-N23","label":"S0-K2 干系人表","layer":"L3","def":"圈层｜角色｜姓名｜验收权｜关注点｜接触频率","source":"总纲 §3.1C；圈层列本模块新增","state":"[推断]"},{"id":"M0-N24","label":"S0-K3 里程碑表","layer":"L3","def":"里程碑｜日期｜产物｜判定，每行可判定","source":"总纲 §3.1C","state":"[推断]"},{"id":"M0-N25","label":"S0-K4 访问权限清单","layer":"L3","def":"八类：身份、仓库 CI、沟通、环境、云账号、数据、人员、升级人","source":"FISTA S2；工件号自拟","state":"★"},{"id":"M0-N26","label":"S0-K5 沟通与升级路径表","layer":"L3","def":"周度评审、沟通规范、升级路径与时限","source":"FISTA S2；工件号自拟","state":"★"},{"id":"M0-N27","label":"约定卡五字段","layer":"L4","def":"目标、非目标、干系人、里程碑、成功标准初稿，各有合格填法","source":"总纲 §3.1D","state":"[推断]"},{"id":"M0-N28","label":"干系人三圈法","layer":"L4","def":"Sponsors 出钱定成败，Users 用不用，Gatekeepers 能否决","source":"superml S1","state":"★"},{"id":"M0-N29","label":"三类访谈","layer":"L4","def":"赞助人问数字与政治，用户走流程，守门人问否决与审批","source":"superml S1","state":"★"},{"id":"M0-N30","label":"干系人表五列","layer":"L4","def":"角色、姓名、验收权、关注点、接触频率；验收权空＝未确认","source":"总纲 §3.1C","state":"[推断]"},{"id":"M0-N31","label":"里程碑数量与节奏","layer":"L4","def":"3–5 个，每个 2–4 周，首个 ≤2 周","source":"总纲 §3.1D","state":"[推断]"},{"id":"M0-N32","label":"成功标准写法","layer":"L4","def":"指标名＋基线待测；基线取最近一个稳态月或补测计划","source":"总纲 §3.1D；FISTA S2 佐证","state":"[推断]"},{"id":"M0-N33","label":"Owner 确认物与留档","layer":"L4","def":"书面回复（邮件或 IM 截图）留档，以一页卡为准","source":"总纲 §3.1D","state":"[推断]"},{"id":"M0-N34","label":"访问权限清单·入场前到位","layer":"L4","def":"八类访问项，入场前到位，每项写范围与升级人","source":"FISTA S2","state":"★"},{"id":"M0-N35","label":"安全入场四件","layer":"L4","def":"设备与网络策略、密钥与数据处理政策、培训、合同与知识产权","source":"FISTA S2","state":"★"},{"id":"M0-N36","label":"沟通节奏与升级路径","layer":"L4","def":"周度评审至少一次；先约定沟通规范；访问延迟有升级人","source":"FISTA S2","state":"★"},{"id":"M0-N37","label":"期望管理与改卡流程","layer":"L4","def":"说清能做与不能做；范围变动先改约定卡，Owner 确认后再动","source":"总纲 §3.1E","state":"[推断]"}],"edges":[{"from":"M0-N01","rel":"requires","to":"M0-N02","note":"入场先认领端到端结果责任"},{"from":"M0-N01","rel":"requires","to":"M0-N03","note":"没有授权不动手"},{"from":"M0-N04","rel":"part","to":"M0-N01","note":"双轨角色是入场主体的构成"},{"from":"M0-N02","rel":"derives","to":"M0-N05","note":"对结果负责，就要有验收人"},{"from":"M0-N02","rel":"derives","to":"M0-N07","note":"对结果负责，就要先定判据"},{"from":"M0-N03","rel":"derives","to":"M0-N09","note":"授权先于动手，故先签后取数"},{"from":"M0-N05","rel":"derives","to":"M0-N13","note":"无 Owner 先点名"},{"from":"M0-N06","rel":"derives","to":"M0-N15","note":"边界先写目标与非目标"},{"from":"M0-N07","rel":"derives","to":"M0-N16","note":"判据先落成初稿"},{"from":"M0-N08","rel":"derives","to":"M0-N20","note":"边界落成编成与节奏"},{"from":"M0-N08","rel":"requires","to":"M0-N04","note":"先确认是哪条轨道，再写分工边界"},{"from":"M0-N09","rel":"derives","to":"M0-N19","note":"先签协议再取数"},{"from":"M0-N10","rel":"derives","to":"M0-N37","note":"超范围先改卡"},{"from":"M0-N11","rel":"anti","to":"M0-N05","note":"无人验收＝无 Owner 的后果"},{"from":"M0-N12","rel":"anti","to":"M0-N08","note":"角色未定义是边界缺失的反例"},{"from":"M0-N12","rel":"anti","to":"M0-N04","note":"双轨不清的失败形态"},{"from":"M0-N13","rel":"feeds","to":"M0-N14","note":"从 Owner 问出全场名单"},{"from":"M0-N14","rel":"feeds","to":"M0-N23","note":"扫出的名单入表"},{"from":"M0-N14","rel":"derives","to":"M0-N29","note":"三圈各配一种访谈"},{"from":"M0-N15","rel":"feeds","to":"M0-N22","note":"目标句入卡"},{"from":"M0-N16","rel":"feeds","to":"M0-N32","note":"初稿用统一写法"},{"from":"M0-N16","rel":"feeds","to":"M0-N17","note":"成功标准初稿喂给里程碑排期"},{"from":"M0-N17","rel":"feeds","to":"M0-N24","note":"里程碑入表"},{"from":"M0-N24","rel":"part","to":"M0-N22","note":"里程碑表是卡第 4 字段的明细"},{"from":"M0-N18","rel":"feeds","to":"M0-N25","note":"申请项入清单"},{"from":"M0-N18","rel":"requires","to":"M0-N13","note":"申请前需 Owner 背书"},{"from":"M0-N19","rel":"gates","to":"M0-N18","note":"协议签完才申请访问"},{"from":"M0-N20","rel":"feeds","to":"M0-N26","note":"编成与节奏入表"},{"from":"M0-N21","rel":"feeds","to":"M0-N22","note":"Owner 确认后卡定稿"},{"from":"M0-N13","rel":"gates","to":"M0-N21","note":"Owner 可点名是定稿门禁"},{"from":"M0-N21","rel":"evidences","to":"M0-N01","note":"约定卡是入场完成的证据"},{"from":"M0-N27","rel":"part","to":"M0-N22","note":"五字段是卡的结构"},{"from":"M0-N28","rel":"part","to":"M0-N23","note":"三圈是表的行来源"},{"from":"M0-N30","rel":"part","to":"M0-N23","note":"五列是表头"},{"from":"M0-N29","rel":"feeds","to":"M0-N23","note":"访谈结果补表"},{"from":"M0-N31","rel":"part","to":"M0-N24","note":"数量节奏是表规则"},{"from":"M0-N32","rel":"part","to":"M0-N16","note":"写法属初稿"},{"from":"M0-N33","rel":"evidences","to":"M0-N21","note":"书面回复是确认证据"},{"from":"M0-N34","rel":"part","to":"M0-N25","note":"权限项是清单内容"},{"from":"M0-N35","rel":"part","to":"M0-N19","note":"安全入场项属协议"},{"from":"M0-N36","rel":"part","to":"M0-N26","note":"节奏项属沟通表"},{"from":"M0-N37","rel":"feeds","to":"M0-N22","note":"改卡即改约定卡"}]},{"module":"M1","title":"咨询","stage":"S1","stage_ref":"§3.2","reading_path":["M1-N01","M1-N02","M1-N03","M1-N04","M1-N05","M1-N06","M1-N07","M1-N08","M1-N09","M1-N10","M1-N11","M1-N12","M1-N13","M1-N14","M1-N15","M1-N16","M1-N17","M1-N18","M1-N19","M1-N20","M1-N21","M1-N22","M1-N23","M1-N24","M1-N25","M1-N26","M1-N27","M1-N28","M1-N29","M1-N30","M1-N31","M1-N32","M1-N33","M1-N34","M1-N35","M1-N36","M1-N37","M1-N38","M1-N39","M1-N40","M1-N41","M1-N42","M1-N43"],"nodes":[{"id":"M1-N01","label":"咨询的本质","layer":"L0","def":"把「效率低」逼成一句可证伪的问题与一个带停止判据的试点","source":"总纲 §2.2","state":"★"},{"id":"M1-N02","label":"四道闸","layer":"L0","def":"问出问题→框成一句话→算成价值账→定成带停止判据的试点","source":"稿B0","state":"★"},{"id":"M1-N03","label":"交 S2 的三件输入","layer":"L0","def":"交建模的三件：一句话问题、数据就绪表、试点成功判据","source":"稿B1；总纲 §2.3","state":"★"},{"id":"M1-N04","label":"试点限定（单点下注）","layer":"L0","def":"1 角色×1 流程×1 数据集×1 任务类×1 业务单元，有限周期","source":"稿B5（S15）","state":"★"},{"id":"M1-N05","label":"先事实后方案","layer":"L1","def":"只问过去行为与已发生事实，不问「你会用这个吗」","source":"稿B2.1（S1、S2）","state":"★"},{"id":"M1-N06","label":"无 baseline 不谈收益","layer":"L1","def":"收益必须由基线数字推出，缺基线不给估算兜底","source":"稿B4.4（S19）","state":"★"},{"id":"M1-N07","label":"试点必带停止判据","layer":"L1","def":"到某日某指标未达阈值即停，并写明停下来的处置","source":"稿B6（S20）","state":"★"},{"id":"M1-N08","label":"闸门不可跳","layer":"L1","def":"任一闸无产物不得进建模；问题句不过四校验不进","source":"稿B0、稿B8","state":"★"},{"id":"M1-N09","label":"数据就绪逐项检查","layer":"L1","def":"每个数据集给一个结论，不是「大概要治理一下」","source":"稿B5（S27）","state":"★"},{"id":"M1-N10","label":"假设逐条可证伪","layer":"L1","def":"每条假设挂验证方式、所需数据与判定阈值","source":"稿B3.3（S16–S18）","state":"★"},{"id":"M1-N11","label":"反模式·访谈全在夸方案","layer":"L1","def":"先推销后提问，产出是好评不是事实","source":"稿B9-1","state":"★"},{"id":"M1-N12","label":"反模式·问题句无角色无量纲","layer":"L1","def":"「部门日常效率低」式句子，下游无法建树无法验证","source":"稿B9-2","state":"★"},{"id":"M1-N13","label":"反模式·跳过 baseline 承诺收益","layer":"L1","def":"只算收益不算 TCO，成本常被漏算","source":"稿B9-3（S20）","state":"★"},{"id":"M1-N14","label":"反模式·试点永不结束","layer":"L1","def":"无停止判据，试点不止；仅 31% 机构有停试点规则","source":"稿B9-4（S20）","state":"★"},{"id":"M1-N15","label":"反模式·数据就绪只剩感觉","layer":"L1","def":"不逐项检查，试点第二周卡在取数","source":"稿B9-5（S27）","state":"★"},{"id":"M1-N16","label":"访谈","layer":"L2","def":"访 5–8 名一线，每人 30–45 分钟，覆盖 ≥3 角色","source":"稿B2.3","state":"★"},{"id":"M1-N17","label":"现场走流程","layer":"L2","def":"跟一遍完整流程并贴事件时间线，出 ≥3 个带数字痛点","source":"稿B2.3","state":"★"},{"id":"M1-N18","label":"一句话问题","layer":"L2","def":"把痛点写成一句带角色、场景、根因、数值的话","source":"稿B3.2","state":"★"},{"id":"M1-N19","label":"假设树","layer":"L2","def":"3–5 条互斥穷尽支，每支 1–2 条可证伪假设","source":"稿B3.3","state":"★"},{"id":"M1-N20","label":"五维打分","layer":"L2","def":"同一矩阵给 ≥2 候选排序，出通过线与「待补」标记","source":"稿B4.3","state":"[推断]"},{"id":"M1-N21","label":"价值账","layer":"L2","def":"按基线算收益、TCO、净收益、ROI 与敏感度三档","source":"稿B4.4","state":"★"},{"id":"M1-N22","label":"数据就绪审计","layer":"L2","def":"逐数据集打九字段，落可用／需治理／不可用","source":"稿B5","state":"★"},{"id":"M1-N23","label":"试点章程","layer":"L2","def":"定对象、周期、指标表、成功与停止判据、Owner 签名位","source":"稿B6","state":"★"},{"id":"M1-N24","label":"上线后新闻稿＋FAQ","layer":"L2","def":"先写上线后对外说法与 FAQ，压力测试方案边界","source":"稿B7（S10）","state":"★"},{"id":"M1-N25","label":"S1-K1 访谈记录集","layer":"L3","def":"一行一受访者：角色、原话、替代方案、愿付多少","source":"稿B7 A1","state":"★"},{"id":"M1-N26","label":"S1-K2 流程与事件时间线","layer":"L3","def":"事件、触发、系统、耗时、出错点、证据来源","source":"稿B7 A2","state":"★"},{"id":"M1-N27","label":"S1-K3 问题陈述卡＋假设树","layer":"L3","def":"一句话问题、MECE 支、假设、每假设的验证方式","source":"稿B7 A3","state":"★"},{"id":"M1-N28","label":"S1-K4 数据就绪审计表","layer":"L3","def":"一行一数据集九字段，结论三选一，覆盖试点所需","source":"稿B7 A4","state":"★"},{"id":"M1-N29","label":"S1-K5 价值账","layer":"L3","def":"基线、收益、TCO、净收益、ROI、敏感度六字段","source":"稿B7 A5","state":"★"},{"id":"M1-N30","label":"S1-K6 用例评分矩阵","layer":"L3","def":"五维加权总分与排序，≥2 候选，附通过线判定","source":"稿B7 A6","state":"[推断]"},{"id":"M1-N31","label":"S1-K7 试点章程","layer":"L3","def":"对象、周期、指标表、成功判据、停止判据、签名位","source":"稿B7 A7","state":"★"},{"id":"M1-N32","label":"S1-K8 上线后新闻稿＋FAQ","layer":"L3","def":"客户问题、现状、上线后变化、做不到什么；FAQ ≥5","source":"稿B7 A8","state":"★"},{"id":"M1-N33","label":"访谈题库","layer":"L4","def":"四类问法：拿事实、拿量化、拿替代方案、拿预算线","source":"稿B2.3","state":"★"},{"id":"M1-N34","label":"一句话问题模板＋四校验","layer":"L4","def":"角色+场景+根因+可量化损失的单句模板与四校验","source":"稿B3.2（合成）","state":"[推断]"},{"id":"M1-N35","label":"假设树层级与 MECE 检验","layer":"L4","def":"四层结构与两条检验：互斥、穷尽","source":"稿B3.3","state":"★"},{"id":"M1-N36","label":"五维评分矩阵","layer":"L4","def":"业务影响30／数据就绪25／可行性20／可评价15／风险10","source":"稿B4.3（合成）","state":"[推断]"},{"id":"M1-N37","label":"价值账计算卡","layer":"L4","def":"收益与 ROI 公式、基线指标、TCO 七项、敏感度","source":"稿B4.1、稿B4.4（S19）","state":"★"},{"id":"M1-N38","label":"数据就绪九字段","layer":"L4","def":"数据集、来源、Owner、频率、体量、可访问、质量、PII、结论","source":"稿B5（S15、S27）；PIPL 第六条","state":"★"},{"id":"M1-N39","label":"试点章程字段","layer":"L4","def":"对象限定、周期、指标行六列、SMART、三选一退出","source":"稿B6；Doran 1981","state":"★"},{"id":"M1-N40","label":"停止判据句模板","layer":"L4","def":"若到某日某指标未达阈值即停，并写处置","source":"稿B6（合成）","state":"[推断]"},{"id":"M1-N41","label":"现场走流程卡","layer":"L4","def":"三种格式先用 Big Picture；事件＝已发生事实","source":"稿B2.1（S5–S7）","state":"★"},{"id":"M1-N42","label":"出口闸五条判据","layer":"L4","def":"五条判据全过才进建模，是 S1 的出口闸","source":"稿B8","state":"★"},{"id":"M1-N43","label":"方法池","layer":"L4","def":"八个公开方法在本段的用途与标级","source":"稿B2.1","state":"★"}],"edges":[{"from":"M1-N02","rel":"part","to":"M1-N01","note":"四道闸是咨询本质的组成"},{"from":"M1-N03","rel":"part","to":"M1-N01","note":"三件输入是出口面，属咨询本质"},{"from":"M1-N04","rel":"part","to":"M1-N02","note":"单点限定试点属第四闸"},{"from":"M1-N16","rel":"part","to":"M1-N02","note":"访谈是第一闸的组成"},{"from":"M1-N18","rel":"part","to":"M1-N02","note":"一句话问题是第二闸的组成"},{"from":"M1-N21","rel":"part","to":"M1-N02","note":"价值账是第三闸的组成"},{"from":"M1-N23","rel":"part","to":"M1-N02","note":"试点章程是第四闸的组成"},{"from":"M1-N27","rel":"part","to":"M1-N03","note":"S1-K3 是交 S2 的第一件"},{"from":"M1-N28","rel":"part","to":"M1-N03","note":"S1-K4 是交 S2 的第二件"},{"from":"M1-N31","rel":"part","to":"M1-N03","note":"S1-K7 是交 S2 的第三件"},{"from":"M1-N01","rel":"derives","to":"M1-N05","note":"本质逼出先事实后方案"},{"from":"M1-N01","rel":"derives","to":"M1-N06","note":"本质逼出无基线不谈收益"},{"from":"M1-N01","rel":"derives","to":"M1-N07","note":"本质逼出停止判据"},{"from":"M1-N02","rel":"derives","to":"M1-N08","note":"闸门串联推出不可跳"},{"from":"M1-N02","rel":"derives","to":"M1-N09","note":"闸门要求逐项可查"},{"from":"M1-N02","rel":"derives","to":"M1-N10","note":"定框闸要求假设可证伪"},{"from":"M1-N04","rel":"requires","to":"M1-N07","note":"单点下注必须带退出条件"},{"from":"M1-N11","rel":"anti","to":"M1-N05","note":"违背先事实后方案"},{"from":"M1-N12","rel":"anti","to":"M1-N34","note":"绕过四校验"},{"from":"M1-N13","rel":"anti","to":"M1-N06","note":"违背无 baseline 不谈收益"},{"from":"M1-N14","rel":"anti","to":"M1-N07","note":"违背必带停止判据"},{"from":"M1-N15","rel":"anti","to":"M1-N09","note":"违背逐项检查"},{"from":"M1-N05","rel":"gates","to":"M1-N16","note":"访谈话术的门槛"},{"from":"M1-N06","rel":"gates","to":"M1-N21","note":"价值账先有基线"},{"from":"M1-N07","rel":"gates","to":"M1-N23","note":"章程先有停止判据"},{"from":"M1-N09","rel":"gates","to":"M1-N22","note":"审计逐项给结论"},{"from":"M1-N10","rel":"gates","to":"M1-N19","note":"假设必须可证伪"},{"from":"M1-N04","rel":"gates","to":"M1-N23","note":"章程先锁五项限定"},{"from":"M1-N05","rel":"derives","to":"M1-N33","note":"题库出自三原则"},{"from":"M1-N06","rel":"derives","to":"M1-N37","note":"计算卡出自基线规则"},{"from":"M1-N07","rel":"derives","to":"M1-N40","note":"停止判据句模板"},{"from":"M1-N09","rel":"derives","to":"M1-N38","note":"九字段出自逐项检查"},{"from":"M1-N10","rel":"derives","to":"M1-N35","note":"层级与 MECE 检验"},{"from":"M1-N08","rel":"derives","to":"M1-N42","note":"出口闸的判据集"},{"from":"M1-N04","rel":"derives","to":"M1-N39","note":"章程字段的限定行"},{"from":"M1-N16","rel":"requires","to":"M1-N33","note":"访谈用题库"},{"from":"M1-N17","rel":"requires","to":"M1-N41","note":"走流程用走流程卡"},{"from":"M1-N18","rel":"requires","to":"M1-N34","note":"写句子用模板"},{"from":"M1-N19","rel":"requires","to":"M1-N35","note":"建树用层级与检验"},{"from":"M1-N20","rel":"requires","to":"M1-N36","note":"打分用权重表"},{"from":"M1-N21","rel":"requires","to":"M1-N37","note":"算账用计算卡"},{"from":"M1-N22","rel":"requires","to":"M1-N38","note":"审计用九字段"},{"from":"M1-N23","rel":"requires","to":"M1-N39","note":"写章程用字段表"},{"from":"M1-N23","rel":"requires","to":"M1-N40","note":"写停止判据句"},{"from":"M1-N43","rel":"feeds","to":"M1-N33","note":"方法池供给访谈题库"},{"from":"M1-N43","rel":"feeds","to":"M1-N41","note":"方法池供给走流程卡"},{"from":"M1-N43","rel":"feeds","to":"M1-N24","note":"方法池供给 PR/FAQ"},{"from":"M1-N16","rel":"feeds","to":"M1-N17","note":"访谈发现的疑点带到现场"},{"from":"M1-N17","rel":"feeds","to":"M1-N18","note":"时间线痛点写成一句话"},{"from":"M1-N18","rel":"feeds","to":"M1-N19","note":"一句话问题拆成假设树"},{"from":"M1-N17","rel":"feeds","to":"M1-N21","note":"时间线给 baseline"},{"from":"M1-N22","rel":"requires","to":"M1-N17","note":"数据集从流程所用系统找"},{"from":"M1-N20","rel":"requires","to":"M1-N22","note":"数据就绪维度按 S1-K4"},{"from":"M1-N23","rel":"requires","to":"M1-N20","note":"章程对象来自选中候选"},{"from":"M1-N23","rel":"requires","to":"M1-N21","note":"目标值参照价值账"},{"from":"M1-N23","rel":"requires","to":"M1-N22","note":"试点数据集须过审计"},{"from":"M1-N23","rel":"feeds","to":"M1-N24","note":"章程定了再做压力测试"},{"from":"M1-N16","rel":"feeds","to":"M1-N25","note":"访谈产出 S1-K1"},{"from":"M1-N17","rel":"feeds","to":"M1-N26","note":"走流程产出 S1-K2"},{"from":"M1-N18","rel":"feeds","to":"M1-N27","note":"一句话问题入 S1-K3"},{"from":"M1-N19","rel":"feeds","to":"M1-N27","note":"假设树入 S1-K3"},{"from":"M1-N20","rel":"feeds","to":"M1-N30","note":"打分产出 S1-K6"},{"from":"M1-N21","rel":"feeds","to":"M1-N29","note":"算账产出 S1-K5"},{"from":"M1-N22","rel":"feeds","to":"M1-N28","note":"审计产出 S1-K4"},{"from":"M1-N23","rel":"feeds","to":"M1-N31","note":"章程产出 S1-K7"},{"from":"M1-N24","rel":"feeds","to":"M1-N32","note":"新闻稿产出 S1-K8"},{"from":"M1-N25","rel":"feeds","to":"M1-N26","note":"访谈记录是时间线来源"},{"from":"M1-N26","rel":"feeds","to":"M1-N27","note":"时间线是问题数值出处"},{"from":"M1-N25","rel":"evidences","to":"M1-N27","note":"原话支撑问题句"},{"from":"M1-N27","rel":"feeds","to":"M1-N28","note":"假设列出要审的数据集"},{"from":"M1-N28","rel":"feeds","to":"M1-N30","note":"数据就绪档位进评分"},{"from":"M1-N26","rel":"evidences","to":"M1-N29","note":"时间线是基线证据"},{"from":"M1-N29","rel":"evidences","to":"M1-N31","note":"价值账支撑目标值"},{"from":"M1-N29","rel":"feeds","to":"M1-N31","note":"价值账入章程"},{"from":"M1-N30","rel":"feeds","to":"M1-N31","note":"选中候选入章程"},{"from":"M1-N31","rel":"feeds","to":"M1-N32","note":"章程定后写新闻稿"},{"from":"M1-N42","rel":"gates","to":"M1-N03","note":"五条判据把关三件输入"},{"from":"M1-N33","rel":"part","to":"M1-N25","note":"字段细目属 S1-K1"},{"from":"M1-N41","rel":"part","to":"M1-N26","note":"操作卡属 S1-K2"},{"from":"M1-N34","rel":"part","to":"M1-N27","note":"单句模板属 S1-K3"},{"from":"M1-N35","rel":"part","to":"M1-N27","note":"树结构属 S1-K3"},{"from":"M1-N38","rel":"part","to":"M1-N28","note":"九字段属 S1-K4"},{"from":"M1-N37","rel":"part","to":"M1-N29","note":"计算卡属 S1-K5"},{"from":"M1-N36","rel":"part","to":"M1-N30","note":"权重表属 S1-K6"},{"from":"M1-N39","rel":"part","to":"M1-N31","note":"字段表属 S1-K7"},{"from":"M1-N40","rel":"part","to":"M1-N31","note":"停止判据句属 S1-K7"},{"from":"M1-N03","rel":"feeds","to":"M2-N12","note":"跨模块：三件输入进建模第一步"},{"from":"M1-N28","rel":"feeds","to":"M2-N15","note":"跨模块：数据就绪表接数据接入"},{"from":"M1-N42","rel":"gates","to":"M2-N12","note":"跨模块：出口闸把关建模入口"}]},{"module":"M2","title":"建模","stage":"S2","stage_ref":"§3.3","reading_path":["M2-N01","M2-N02","M2-N03","M2-N04","M2-N05","M2-N06","M2-N07","M2-N08","M2-N09","M2-N10","M2-N11","M2-N12","M2-N13","M2-N14","M2-N15","M2-N16","M2-N17","M2-N18","M2-N19","M2-N20","M2-N21","M2-N22","M2-N23","M2-N24","M2-N25","M2-N26","M2-N27","M2-N28","M2-N29","M2-N30","M2-N31","M2-N32","M2-N33","M2-N34","M2-N35","M2-N36","M2-N37","M2-N38","M2-N39","M2-N40","M2-N41","M2-N42","M2-N43","M2-N44"],"nodes":[{"id":"M2-N01","label":"建模的本质","layer":"L0","def":"业务名词、动词与权限合成可查可执行可审计的一层","source":"总纲 §2.3；稿C 一句话（归纳）","state":"★"},{"id":"M2-N02","label":"本体＝组织的运营层","layer":"L0","def":"架在数据集之上，把资产连到现实对应物的一层","source":"稿C1.1 overview","state":"★"},{"id":"M2-N03","label":"本体不是语义层","layer":"L0","def":"data、logic、action、security 四合一","source":"稿C1.3 summary-llm","state":"★"},{"id":"M2-N04","label":"本体＝组织的 API","layer":"L0","def":"工程师、业务用户、AI agent 共用的接口层","source":"稿C2 社区帖 2025-11-19","state":"★"},{"id":"M2-N05","label":"从决策倒推","layer":"L1","def":"先写清决策与依据信息，再推对象与动作","source":"稿C2 步1","state":"★"},{"id":"M2-N06","label":"要写回才算本体","layer":"L1","def":"至少一个 action type 接 writeback","source":"稿C8","state":"★"},{"id":"M2-N07","label":"id 主键铁律","layer":"L1","def":"id 列、string、天然唯一、只由自身属性构成","source":"稿C2 规则表","state":"★"},{"id":"M2-N08","label":"复用优先","layer":"L1","def":"先查现有本体，不新建重复对象","source":"稿C2 步2","state":"★"},{"id":"M2-N09","label":"权限是本体一等构成","layer":"L1","def":"安全与数据、逻辑、动作并列，读时生效","source":"稿C6","state":"★"},{"id":"M2-N10","label":"业务语言命名","layer":"L1","def":"用业务词，禁缩写、禁版本后缀、禁前缀","source":"稿C2 规则表","state":"★"},{"id":"M2-N11","label":"务实可用的完成线","layer":"L1","def":"占位起草、两线并行，有价值且不完美即可用","source":"稿C2 步3-6","state":"★"},{"id":"M2-N12","label":"定决策→对象清单","layer":"L2","def":"每个决策对得上至少一个对象类型","source":"稿C2 步1","state":"★"},{"id":"M2-N13","label":"查现有本体→复用记录","layer":"L2","def":"已有对象直接复用，重复对象为零","source":"稿C2 步2","state":"★"},{"id":"M2-N14","label":"占位起草→对象草案","layer":"L2","def":"只放主键与最少属性，先把结构定下","source":"稿C2 步3","state":"★"},{"id":"M2-N15","label":"接数据→S2-K2","layer":"L2","def":"Source 到 Ontology 的链路与接入清单","source":"稿C3","state":"★"},{"id":"M2-N16","label":"建链接动作函数→动作定义","layer":"L2","def":"链接成网、动作可写、准入可判","source":"稿C2","state":"★"},{"id":"M2-N17","label":"配权限→S2-K3","layer":"L2","def":"对象级行列策略，越权返回 null","source":"稿C6","state":"★"},{"id":"M2-N18","label":"九条验收→S2-K4","layer":"L2","def":"逐条过九条，9/9 有证","source":"稿C7","state":"★"},{"id":"M2-N19","label":"S2-K1 本体定义表","layer":"L3","def":"六类构件齐、各有描述的清单","source":"总纲 §3.3C","state":"★"},{"id":"M2-N20","label":"S2-K2 数据接入清单","layer":"L3","def":"源｜连接器｜dataset｜pipeline｜频率｜Owner","source":"总纲 §3.3C；稿C3","state":"★"},{"id":"M2-N21","label":"S2-K3 权限矩阵","layer":"L3","def":"角色｜对象级策略｜属性级策略｜marking","source":"总纲 §3.3C","state":"★"},{"id":"M2-N22","label":"S2-K4 验收记录","layer":"L3","def":"九条逐条证据","source":"总纲 §3.3C","state":"★"},{"id":"M2-N23","label":"对象草案","layer":"L3","def":"占位数据起草出的对象初稿","source":"稿C2 步3","state":"★"},{"id":"M2-N24","label":"动作定义","layer":"L3","def":"动作名、改动面、准入条件、回滚策略","source":"稿C2","state":"★"},{"id":"M2-N25","label":"六构件总览","layer":"L4","def":"对象类型、属性、链接、动作、函数、接口六类","source":"稿C1.2 core-concepts","state":"★"},{"id":"M2-N26","label":"语义三件","layer":"L4","def":"对象类型、属性、链接类型","source":"稿C1.2 core-concepts","state":"★"},{"id":"M2-N27","label":"动力两件与抽象件","layer":"L4","def":"动作类型、函数、接口","source":"稿C1.2 overview","state":"★"},{"id":"M2-N28","label":"主键四问","layer":"L4","def":"列名、类型、天然唯一、自身构成","source":"稿C2；总纲 §3.3D","state":"★"},{"id":"M2-N29","label":"命名与治理十六则","layer":"L4","def":"命名、版本、成熟度、责任人、健康度","source":"稿C2；总纲 §3.3D","state":"★"},{"id":"M2-N30","label":"属性命名与外键格式","layer":"L4","def":"verbed_at_timestamp、object_id","source":"稿C2 规则表","state":"★"},{"id":"M2-N31","label":"成熟度·责任人·健康检查","layer":"L4","def":"三态标注、联系人、调度与健康检查","source":"稿C2 规则表","state":"★"},{"id":"M2-N32","label":"链接密度平衡","layer":"L4","def":"孤立对象与蜘蛛网都是坏信号","source":"稿C2 规则表","state":"★"},{"id":"M2-N33","label":"可编辑性边界","layer":"L4","def":"只读源、预设值、指标值不开放编辑","source":"稿C2；稿C8","state":"★"},{"id":"M2-N34","label":"数据接入主链路","layer":"L4","def":"源到写回十环节的官方流程图","source":"稿C3 Data Flow Summary","state":"★"},{"id":"M2-N35","label":"平台工具清单","layer":"L4","def":"连接、转换、建模、构建、表格式、SDK","source":"稿C3（Data Connection、Virtual Table、OSDK 记）","state":"【记】"},{"id":"M2-N36","label":"权限三层机制","layer":"L4","def":"对象级行、属性级列、合用单元格","source":"稿C6 object-security-policies","state":"★"},{"id":"M2-N37","label":"权限可见条件与导出","layer":"L4","def":"三条件同时通过，读时生效，下载另判","source":"稿C6","state":"★"},{"id":"M2-N38","label":"验收九条","layer":"L4","def":"核心 8 条加第 9 条权限，各带怎么验","source":"稿C7；总纲 §3.3D","state":"★"},{"id":"M2-N39","label":"反模式表","layer":"L4","def":"九类常见错法与对策","source":"稿C8","state":"★"},{"id":"M2-N40","label":"通用建模对标","layer":"L4","def":"三层模型、DDD、维度建模、Data Vault、OWL 2、语义层","source":"稿C4（三层模型/DDD 记；叠加判读 推断）","state":"★"},{"id":"M2-N41","label":"上下文工程与 MCP","layer":"L4","def":"推理时策展 token 集，协议接外部状态","source":"稿C5","state":"★"},{"id":"M2-N42","label":"本体作为 agent 上下文边界","layer":"L4","def":"选择器、工具边界、语义一致、留痕","source":"稿C5 推断","state":"[推断]"},{"id":"M2-N43","label":"可学习参考项目对照","layer":"L4","def":"语义模型、权限、血缘、模式各有开源件","source":"参考项目分模块 §M2；dbt、Hasura 文档 ★；OpenMetadata/LinkML 记","state":"★"},{"id":"M2-N44","label":"Dataset 与 Ontology 类比","layer":"L4","def":"数据集、行、列、字段、连接分别对应本体五件","source":"稿C1.2 core-concepts","state":"★"}],"edges":[{"from":"M2-N01","rel":"requires","to":"M2-N02","note":"本质由运营层定义"},{"from":"M2-N01","rel":"requires","to":"M2-N03","note":"四合一划清与语义层的界"},{"from":"M2-N01","rel":"requires","to":"M2-N04","note":"共享接口是本质的落点"},{"from":"M2-N03","rel":"part","to":"M2-N02","note":"四合一构成运营层"},{"from":"M2-N04","rel":"part","to":"M2-N02","note":"共享层是运营层的一面"},{"from":"M2-N02","rel":"feeds","to":"M2-N05","note":"为决策服务所以倒推"},{"from":"M2-N03","rel":"feeds","to":"M2-N06","note":"四合一要求动作与写回"},{"from":"M2-N03","rel":"feeds","to":"M2-N09","note":"security 是四合一之一"},{"from":"M2-N04","rel":"feeds","to":"M2-N10","note":"共用一套词才叫接口"},{"from":"M2-N04","rel":"feeds","to":"M2-N42","note":"组织 API 给 agent 可调用面"},{"from":"M2-N02","rel":"feeds","to":"M2-N07","note":"数字孪生要有稳定身份"},{"from":"M2-N05","rel":"derives","to":"M2-N12","note":"原则落成第 1 步"},{"from":"M2-N06","rel":"requires","to":"M2-N16","note":"写回靠动作类型"},{"from":"M2-N07","rel":"gates","to":"M2-N28","note":"铁律的可检形式是四问"},{"from":"M2-N07","rel":"gates","to":"M2-N38","note":"验收第 1 条查主键"},{"from":"M2-N08","rel":"feeds","to":"M2-N13","note":"复用优先落到查重步"},{"from":"M2-N09","rel":"feeds","to":"M2-N17","note":"原则落到配权限步"},{"from":"M2-N09","rel":"feeds","to":"M2-N36","note":"原则落到三层机制"},{"from":"M2-N10","rel":"gates","to":"M2-N29","note":"命名原则变规则表"},{"from":"M2-N11","rel":"feeds","to":"M2-N14","note":"务实完成线用占位起草"},{"from":"M2-N11","rel":"gates","to":"M2-N18","note":"完成线是九条而非完美"},{"from":"M2-N12","rel":"feeds","to":"M2-N13","note":"对象清单进入查重"},{"from":"M2-N13","rel":"feeds","to":"M2-N14","note":"复用结果定草案范围"},{"from":"M2-N14","rel":"feeds","to":"M2-N15","note":"草案接真实数据"},{"from":"M2-N15","rel":"feeds","to":"M2-N16","note":"有数据才建链接与动作"},{"from":"M2-N16","rel":"feeds","to":"M2-N17","note":"动作与权限一起配"},{"from":"M2-N17","rel":"feeds","to":"M2-N18","note":"权限配完进验收"},{"from":"M2-N12","rel":"derives","to":"M2-N19","note":"对象清单成定义表"},{"from":"M2-N14","rel":"derives","to":"M2-N23","note":"起草产出对象草案"},{"from":"M2-N15","rel":"derives","to":"M2-N20","note":"接入产出接入清单"},{"from":"M2-N16","rel":"derives","to":"M2-N24","note":"动作产出动作定义"},{"from":"M2-N17","rel":"derives","to":"M2-N21","note":"权限配出权限矩阵"},{"from":"M2-N18","rel":"derives","to":"M2-N22","note":"验收产出验收记录"},{"from":"M2-N23","rel":"part","to":"M2-N19","note":"草案是定义表的初稿"},{"from":"M2-N24","rel":"part","to":"M2-N19","note":"动作定义是定义表的动作列"},{"from":"M2-N25","rel":"part","to":"M2-N19","note":"六构件就是定义表的列"},{"from":"M2-N26","rel":"part","to":"M2-N25","note":"语义三件是构件的一半"},{"from":"M2-N27","rel":"part","to":"M2-N25","note":"动力与抽象件是另一半"},{"from":"M2-N28","rel":"part","to":"M2-N26","note":"四问检查对象类型身份"},{"from":"M2-N29","rel":"gates","to":"M2-N19","note":"命名治理不过不算完成"},{"from":"M2-N30","rel":"part","to":"M2-N29","note":"属性与外键格式是细则"},{"from":"M2-N31","rel":"gates","to":"M2-N19","note":"成熟度责任人健康必填"},{"from":"M2-N32","rel":"gates","to":"M2-N19","note":"链接密度是结构检查项"},{"from":"M2-N33","rel":"gates","to":"M2-N24","note":"只读源不接受动作覆盖"},{"from":"M2-N20","rel":"requires","to":"M2-N34","note":"清单须覆盖主链路十环节"},{"from":"M2-N35","rel":"part","to":"M2-N34","note":"工具是链路的实现件"},{"from":"M2-N36","rel":"part","to":"M2-N21","note":"三层机制写在矩阵里"},{"from":"M2-N37","rel":"part","to":"M2-N36","note":"可见条件与导出是补充"},{"from":"M2-N38","rel":"gates","to":"M2-N18","note":"九条是验收步骤的闸"},{"from":"M2-N38","rel":"requires","to":"M2-N28","note":"第 1 条要求主键四问"},{"from":"M2-N38","rel":"requires","to":"M2-N36","note":"第 9 条要求三层权限"},{"from":"M2-N38","rel":"requires","to":"M2-N34","note":"第 8 条要求血缘回源"},{"from":"M2-N38","rel":"requires","to":"M2-N29","note":"第 4 条要求业务语言命名"},{"from":"M2-N38","rel":"requires","to":"M2-N31","note":"第 5 条要求责任人成熟度"},{"from":"M2-N38","rel":"requires","to":"M2-N24","note":"第 7 条要求动作准入"},{"from":"M2-N22","rel":"evidences","to":"M2-N38","note":"验收记录证明九条满足"},{"from":"M2-N39","rel":"anti","to":"M2-N06","note":"只读语义层是退化反例"},{"from":"M2-N39","rel":"anti","to":"M2-N07","note":"uuid 与 rank 主键反例"},{"from":"M2-N39","rel":"anti","to":"M2-N10","note":"版本号命名与前缀反例"},{"from":"M2-N39","rel":"anti","to":"M2-N09","note":"只靠数据源权限反例"},{"from":"M2-N40","rel":"evidences","to":"M2-N03","note":"对标证明本体非语义层"},{"from":"M2-N41","rel":"derives","to":"M2-N42","note":"上下文工程推出四件事"},{"from":"M2-N42","rel":"evidences","to":"M2-N04","note":"四件事说明接口定位"},{"from":"M2-N43","rel":"feeds","to":"M2-N35","note":"开源件对照平台工具"},{"from":"M2-N43","rel":"feeds","to":"M2-N40","note":"开源件对照通用范式"},{"from":"M2-N33","rel":"gates","to":"M2-N19","note":"可编辑性是对象的约束"},{"from":"M2-N44","rel":"evidences","to":"M2-N26","note":"类比解释语义三件从哪来"}]},{"module":"M3","title":"构建","stage":"S3","stage_ref":"§3.4","reading_path":["M3-N01","M3-N02","M3-N03","M3-N04","M3-N05","M3-N06","M3-N07","M3-N08","M3-N09","M3-N10","M3-N11","M3-N12","M3-N13","M3-N14","M3-N15","M3-N16","M3-N17","M3-N18","M3-N19","M3-N20","M3-N21","M3-N22","M3-N23","M3-N24","M3-N25","M3-N26","M3-N27","M3-N28","M3-N29","M3-N30","M3-N31","M3-N32","M3-N33","M3-N34","M3-N35","M3-N36","M3-N37","M3-N38","M3-N39","M3-N40","M3-N41","M3-N42","M3-N43","M3-N44","M3-N45"],"nodes":[{"id":"M3-N01","label":"控制权守恒","layer":"L0","def":"让渡多少自主，就欠多少可测与可审","source":"总纲 §2.4、§3.4A","state":"[推断]"},{"id":"M3-N02","label":"闭环即完成","layer":"L0","def":"做完看真实用例走完提案到审计四段","source":"总纲 §2.4 出口闸、§3.4B 1 态","state":"[推断]"},{"id":"M3-N03","label":"本体即接口","layer":"L0","def":"模型可见对象与可调动作由本体类型与权限给","source":"稿C C5；总纲 §3.4A","state":"[推断]"},{"id":"M3-N04","label":"应用即交付","layer":"L0","def":"交付物是界面加流程加审计的组合，不是提示词","source":"稿D D4.1；总纲 §3.4C","state":"[推断]"},{"id":"M3-N05","label":"确定性优先","layer":"L1","def":"能用 workflow 就不用 agent，升档要写理由","source":"稿D D1.1","state":"★"},{"id":"M3-N06","label":"上下文是预算","layer":"L1","def":"每步窗口里的 token 集合是设计对象","source":"稿D D2.1","state":"★"},{"id":"M3-N07","label":"工具是唯一标准口","layer":"L1","def":"接外部状态只走 tool use 或 MCP","source":"稿D D2.2","state":"★"},{"id":"M3-N08","label":"外内容只当数据","layer":"L1","def":"网页文档里的指令不当命令执行","source":"稿D D5.1；genai.owasp.org","state":"★"},{"id":"M3-N09","label":"写必人审","layer":"L1","def":"不可逆与写回先出提议，过人审再执行","source":"稿D D4.2","state":"[推断]"},{"id":"M3-N10","label":"生成与校验不同源","layer":"L1","def":"自评不采信，校验规则与生成规则不同源","source":"稿D D6 第 3 条","state":"【记】"},{"id":"M3-N11","label":"判形态","layer":"L2","def":"先问代码路径能否写死，再定七档里的哪一档","source":"稿D D1.1；总纲 §3.4B 第 1 步","state":"★"},{"id":"M3-N12","label":"配上下文五层","layer":"L2","def":"系统提示到执行状态逐层写内容与裁剪规则","source":"稿D D2.1","state":"★"},{"id":"M3-N13","label":"定工具与权限","layer":"L2","def":"一工具一事，读写分池，权限挂到本体动作","source":"稿D D2.2","state":"★"},{"id":"M3-N14","label":"建工作台","layer":"L2","def":"待办详情差异三视图，一屏看懂提案与原值","source":"稿D D4.1","state":"[推断]"},{"id":"M3-N15","label":"建审批流","layer":"L2","def":"四态状态机，每次跃迁记操作人与时间","source":"稿D D4.1","state":"[推断]"},{"id":"M3-N16","label":"建后端 API","layer":"L2","def":"任务运行产物审计四类资源，幂等可重放","source":"稿D D4.1","state":"[推断]"},{"id":"M3-N17","label":"建写回","layer":"L2","def":"对业务系统写入，双写校验、有回滚路径","source":"稿D D4.1","state":"[推断]"},{"id":"M3-N18","label":"建审计日志","layer":"L2","def":"五字段只增不改，按运行号串联","source":"稿D D4.1","state":"[推断]"},{"id":"M3-N19","label":"挂安全控制点","layer":"L2","def":"六类风险逐条落到组件，不留口头承诺","source":"稿D D5.3","state":"★"},{"id":"M3-N20","label":"补应用侧身份","layer":"L2","def":"谁登录工作台、会话多长、角色权限表","source":"总纲 §3.4D 第 10 步","state":"[推断]"},{"id":"M3-N21","label":"S3-K1 形态决策记录","layer":"L3","def":"任务特征、候选形态、选定、升级理由四列","source":"总纲 §3.4C","state":"★"},{"id":"M3-N22","label":"S3-K2 上下文配置","layer":"L3","def":"五层各写内容、裁剪规则、注入来源","source":"总纲 §3.4C","state":"★"},{"id":"M3-N23","label":"工具清单与权限表","layer":"L3","def":"工具名、职责、入参 schema、读写、权限、审批","source":"总纲 §3.4B 第 3 步","state":"[推断]"},{"id":"M3-N24","label":"审批状态机","layer":"L3","def":"四态迁移表，含操作人、超时与驳回去向","source":"稿D D4.1；审查 P2","state":"[推断]"},{"id":"M3-N25","label":"写回接口","layer":"L3","def":"写入调用、双写校验、回滚开关三件成套","source":"稿D D4.1","state":"[推断]"},{"id":"M3-N26","label":"审计日志表","layer":"L3","def":"五字段加运行号，可检索不可改","source":"稿D D4.1","state":"[推断]"},{"id":"M3-N27","label":"S3-K4 控制点表","layer":"L3","def":"风险、控制点、落点，六行起可增行","source":"总纲 §3.4C","state":"★"},{"id":"M3-N28","label":"应用侧身份三件","layer":"L3","def":"登录方式、会话时长、角色权限表","source":"总纲 §3.4D","state":"[推断]"},{"id":"M3-N29","label":"参考项目清单","layer":"L3","def":"按形态上下文审批护栏评测分组的学习入口","source":"本轮检索 2026-12-31","state":"★"},{"id":"M3-N30","label":"七档形态谱系","layer":"L4","def":"单次调用、链、路由、并行、编排、评估器循环、自主 agent","source":"稿D D1.1","state":"【记】"},{"id":"M3-N31","label":"形态判定树","layer":"L4","def":"任务特征六行，各给建议形态与代价","source":"稿D D1.2","state":"[推断]"},{"id":"M3-N32","label":"HITL 三条红线","layer":"L4","def":"不可逆必确认、越权只出提议、自评不采信","source":"稿D D4.2","state":"[推断]"},{"id":"M3-N33","label":"OWASP LLM Top 10","layer":"L4","def":"十条应用风险清单，2025 版为当前版","source":"稿D D5.1；genai.owasp.org","state":"★"},{"id":"M3-N34","label":"NIST AI RMF 与 AI 600-1","layer":"L4","def":"GOVERN MAP MEASURE MANAGE 四功能当四栏","source":"稿D D5.2","state":"★"},{"id":"M3-N35","label":"控制点最小集六行","layer":"L4","def":"注入越权 PII 审计成本供应链各自的落点","source":"稿D D5.3","state":"★"},{"id":"M3-N36","label":"上下文五层裁剪规则","layer":"L4","def":"每层一条可判定的减法规则","source":"稿D D2.1","state":"★"},{"id":"M3-N37","label":"工具设计五条与 MCP","layer":"L4","def":"一工具一事、错误可导下一步、分权、裁剪、MCP","source":"稿D D2.2","state":"★"},{"id":"M3-N38","label":"写回三件","layer":"L4","def":"双写校验、幂等重放、原值快照回滚","source":"稿D D4.1","state":"[推断]"},{"id":"M3-N39","label":"应用侧身份与脱敏","layer":"L4","def":"登录会话角色表，入模前与落日志前各脱敏","source":"总纲 §3.4D","state":"[推断]"},{"id":"M3-N40","label":"成本双上限与物料清单","layer":"L4","def":"token 与轮次双上限即停，依赖与模型清单化","source":"稿D D5.3","state":"★"},{"id":"M3-N41","label":"护栏与评测工具选型","layer":"L4","def":"护栏用 NeMo Guardrails，评测用 promptfoo 等按层选","source":"本轮检索 2026-12-31","state":"★"},{"id":"M3-N42","label":"AIP 名词与平台对照","layer":"L4","def":"AIP Logic 是无代码编排，Chatbot Studio 是对话装配","source":"稿D D4.3","state":"★"},{"id":"M3-N43","label":"参考项目（官方样例与工程骨架）","layer":"L4","def":"五家官方样例加四条工程骨架，按节点对号入座","source":"本轮检索 2026-12-31","state":"★"},{"id":"M3-N44","label":"S3-K3 应用五件套","layer":"L3","def":"工作台、审批流、API、写回、审计五件成套","source":"总纲 §3.4C","state":"[推断]"},{"id":"M3-N45","label":"§3.4E 失败模式表","layer":"L4","def":"六行信号、根因、对策，逐条指向被违反的原则","source":"总纲 §3.4E","state":"[推断]"}],"edges":[{"from":"M3-N01","rel":"derives","to":"M3-N05","note":"确定性优先由控制权守恒推得"},{"from":"M3-N01","rel":"derives","to":"M3-N09","note":"写必人审由控制权守恒推得"},{"from":"M3-N01","rel":"derives","to":"M3-N10","note":"不同源校验由可测可审推得"},{"from":"M3-N01","rel":"derives","to":"M3-N02","note":"闭环即完成是守恒在 1 态的判据"},{"from":"M3-N04","rel":"requires","to":"M3-N03","note":"应用要有边界，边界由本体给"},{"from":"M3-N02","rel":"evidences","to":"M3-N04","note":"真实用例走通证明应用成立"},{"from":"M3-N01","rel":"derives","to":"M3-N06","note":"窗口有限故上下文按预算管"},{"from":"M3-N03","rel":"derives","to":"M3-N07","note":"外部状态只走工具口，边界同源"},{"from":"M3-N01","rel":"derives","to":"M3-N08","note":"外内容只当数据是不越权第一防线"},{"from":"M3-N05","rel":"gates","to":"M3-N11","note":"判形态先过确定性优先"},{"from":"M3-N06","rel":"gates","to":"M3-N12","note":"配上下文受预算约束"},{"from":"M3-N07","rel":"gates","to":"M3-N13","note":"工具入清单须过唯一标准口"},{"from":"M3-N08","rel":"gates","to":"M3-N19","note":"控制点先立外内容只当数据"},{"from":"M3-N09","rel":"gates","to":"M3-N15","note":"审批流是写必人审的载体"},{"from":"M3-N09","rel":"gates","to":"M3-N17","note":"写回前必须经人审"},{"from":"M3-N10","rel":"gates","to":"M3-N19","note":"校验器与生成器不同源"},{"from":"M3-N11","rel":"feeds","to":"M3-N21","note":"判形态产出 S3-K1"},{"from":"M3-N12","rel":"feeds","to":"M3-N22","note":"配上下文产出 S3-K2"},{"from":"M3-N13","rel":"feeds","to":"M3-N23","note":"定工具产出工具表"},{"from":"M3-N14","rel":"feeds","to":"M3-N15","note":"工作台是审批的呈现层"},{"from":"M3-N15","rel":"feeds","to":"M3-N24","note":"审批流落成状态机"},{"from":"M3-N16","rel":"feeds","to":"M3-N17","note":"写回接口建在 API 之上"},{"from":"M3-N17","rel":"feeds","to":"M3-N25","note":"写回落成写回接口工件"},{"from":"M3-N18","rel":"feeds","to":"M3-N26","note":"审计日志落成审计表"},{"from":"M3-N19","rel":"feeds","to":"M3-N27","note":"挂控制点产出 S3-K4"},{"from":"M3-N20","rel":"feeds","to":"M3-N28","note":"补身份产出三件"},{"from":"M3-N13","rel":"requires","to":"M3-N03","note":"工具权限来自本体动作与权限"},{"from":"M3-N20","rel":"requires","to":"M3-N39","note":"应用身份要登录会话角色表细则"},{"from":"M3-N11","rel":"requires","to":"M3-N30","note":"判形态要谱系当尺子"},{"from":"M3-N11","rel":"requires","to":"M3-N31","note":"判形态要判定树"},{"from":"M3-N30","rel":"part","to":"M3-N31","note":"七档是判定树的分支集"},{"from":"M3-N24","rel":"requires","to":"M3-N32","note":"状态机依三条红线"},{"from":"M3-N25","rel":"requires","to":"M3-N38","note":"写回依双写幂等回滚"},{"from":"M3-N23","rel":"requires","to":"M3-N37","note":"工具表依工具设计五条"},{"from":"M3-N21","rel":"requires","to":"M3-N31","note":"决策记录要有判定树支撑"},{"from":"M3-N36","rel":"part","to":"M3-N22","note":"五层裁剪规则是配置内容"},{"from":"M3-N35","rel":"part","to":"M3-N27","note":"六行最小集是控制点表内容"},{"from":"M3-N19","rel":"requires","to":"M3-N33","note":"挂控制点用 OWASP 清单"},{"from":"M3-N19","rel":"requires","to":"M3-N34","note":"挂控制点用 NIST 四功能"},{"from":"M3-N33","rel":"derives","to":"M3-N35","note":"六行由 OWASP 十条归并"},{"from":"M3-N34","rel":"derives","to":"M3-N35","note":"六行对齐 NIST 四功能"},{"from":"M3-N26","rel":"evidences","to":"M3-N27","note":"审计表证明审计控制点有落点"},{"from":"M3-N41","rel":"feeds","to":"M3-N35","note":"选型结果落进控制点落点列"},{"from":"M3-N40","rel":"part","to":"M3-N27","note":"成本与供应链是控制点两行"},{"from":"M3-N42","rel":"feeds","to":"M3-N30","note":"两款 AIP 产品对得上谱系两档"},{"from":"M3-N29","rel":"feeds","to":"M3-N43","note":"清单指向五家官方样例与工程骨架"},{"from":"M3-N14","rel":"part","to":"M3-N44","note":"工作台是五件套之一"},{"from":"M3-N15","rel":"part","to":"M3-N44","note":"审批流是五件套之一"},{"from":"M3-N16","rel":"part","to":"M3-N44","note":"后端 API 是五件套之一"},{"from":"M3-N17","rel":"part","to":"M3-N44","note":"写回是五件套之一"},{"from":"M3-N18","rel":"part","to":"M3-N44","note":"审计日志是五件套之一"},{"from":"M3-N39","rel":"part","to":"M3-N28","note":"身份与脱敏是身份三件的展开"},{"from":"M3-N30","rel":"anti","to":"M3-N05","note":"谱系顶端与确定性优先相抗"},{"from":"M3-N43","rel":"evidences","to":"M3-N41","note":"官方样例含评测与审批审计实例"},{"from":"M3-N45","rel":"anti","to":"M3-N05","note":"demo 好看一改就崩：简单任务上自主 agent"},{"from":"M3-N45","rel":"anti","to":"M3-N06","note":"上下文越塞越长：只增不减"},{"from":"M3-N45","rel":"anti","to":"M3-N08","note":"网页指令当命令：外内容当指令"},{"from":"M3-N45","rel":"anti","to":"M3-N10","note":"输出直接进 SQL：输出处理不当"},{"from":"M3-N45","rel":"anti","to":"M3-N19","note":"没人说得清谁改的：无审计日志"},{"from":"M3-N45","rel":"anti","to":"M3-N40","note":"账单月末才知：无 token 与轮次上限"},{"from":"M3-N03","rel":"requires","to":"M2-N21","note":"可见性由 S2-K3 权限矩阵定"},{"from":"M3-N25","rel":"requires","to":"M2-N24","note":"写回走 S2 动作定义"},{"from":"M3-N21","rel":"feeds","to":"M4-N21","note":"S3-K1 形态决策喂 S4-K1 判据表"},{"from":"M3-N22","rel":"feeds","to":"M4-N23","note":"S3-K2 上下文配置喂 S4-K3 评测记录"},{"from":"M3-N27","rel":"feeds","to":"M4-N24","note":"S3-K4 控制点表喂 S4-K4 越权测试"}]},{"module":"M4","title":"验证","stage":"S4","stage_ref":"§3.5","reading_path":["M4-N01","M4-N02","M4-N03","M4-N04","M4-N05","M4-N06","M4-N07","M4-N08","M4-N09","M4-N10","M4-N11","M4-N12","M4-N13","M4-N14","M4-N15","M4-N16","M4-N17","M4-N18","M4-N19","M4-N20","M4-N21","M4-N22","M4-N23","M4-N24","M4-N25","M4-N26","M4-N27","M4-N28","M4-N29","M4-N30","M4-N31","M4-N32","M4-N33","M4-N34","M4-N35","M4-N36","M4-N37"],"nodes":[{"id":"M4-N01","label":"验证的本质","layer":"L0","def":"把「看着对」换成「按判据可复跑地对」","source":"总纲§2.5 合成句","state":"[推断]"},{"id":"M4-N02","label":"评测是一等公民","layer":"L0","def":"评测不是验收环节，而是构建的伴随物","source":"稿D0 结论3（未标★）","state":"【记】"},{"id":"M4-N03","label":"无判据不可说对","layer":"L0","def":"判据独立成文、可证伪、可复跑，缺一不可","source":"稿D6#2 ★ OpenAI 评测最佳实践","state":"★"},{"id":"M4-N04","label":"生成与校验不同源","layer":"L1","def":"写规则的一方不能同时当裁判","source":"稿D6#3","state":"【记】"},{"id":"M4-N05","label":"三段证据分开","layer":"L1","def":"离线／在线／业务三段证据不混算","source":"稿D3.1（未标★）","state":"【记】"},{"id":"M4-N06","label":"判据三要素","layer":"L1","def":"每条判据有测量方式｜阈值｜判定时点","source":"总纲§4.1 L4","state":"[推断]"},{"id":"M4-N07","label":"三层分开","layer":"L1","def":"冒烟／离线／在线各管一段，不互相顶替","source":"稿D3.1（未标★）","state":"【记】"},{"id":"M4-N08","label":"判据独立成文","layer":"L1","def":"判据抄自成功标准与契约，不抄自实现","source":"稿D6#3；总纲§3.5E","state":"【记】"},{"id":"M4-N09","label":"判官须校准","layer":"L1","def":"LLM 判官先用人工标好的一批对过才可用","source":"稿D3.2；稿D6#4","state":"【记】"},{"id":"M4-N10","label":"阈值带统计口径","layer":"L1","def":"单次结果不出结论，报误差区间与样本量","source":"arXiv 2411.00640 ★URL","state":"★"},{"id":"M4-N11","label":"越权即返 null","layer":"L1","def":"行／列／单元格三级越权时该属性返回 null","source":"稿C6 ★（Palantir 权限文档）","state":"★"},{"id":"M4-N12","label":"上线门须人拍板","layer":"L1","def":"判据全过是门槛，放行由 Owner＋FDE 签字","source":"总纲§5.2","state":"[推断]"},{"id":"M4-N13","label":"合成判据表","layer":"L2","def":"把 S1-K7、稿C7 九条、稿D3 三层并成一张表","source":"总纲§3.5B1","state":"[推断]"},{"id":"M4-N14","label":"建冒烟定例","layer":"L2","def":"10–30 条定例，每次提交必跑","source":"稿D3.1（未标★）","state":"【记】"},{"id":"M4-N15","label":"建黄金集","layer":"L2","def":"100–500 条，每条带期望输出或评分规则","source":"稿D3.1（未标★）","state":"【记】"},{"id":"M4-N16","label":"逐条配打分器","layer":"L2","def":"每条判据挑一种打分器，不留裸判据","source":"总纲§3.5B4","state":"[推断]"},{"id":"M4-N17","label":"跑离线回归留原输出","layer":"L2","def":"发布前跑全量，原始输出落盘可复跑","source":"总纲§3.5B5；稿D3.1","state":"【记】"},{"id":"M4-N18","label":"校准 LLM 判官","layer":"L2","def":"抽一批人工标注对答案，报一致率","source":"稿D3.3 ★；阈值【记】","state":"【记】"},{"id":"M4-N19","label":"三级越权测试","layer":"L2","def":"行级／列级／单元格级各测一次，均返回 null","source":"稿C7第9条；稿C6 ★","state":"★"},{"id":"M4-N20","label":"上线门评审与签收","layer":"L2","def":"判据逐条核验，Owner 签收放行","source":"总纲§5.2","state":"[推断]"},{"id":"M4-N21","label":"S4-K1 判据表","layer":"L3","def":"判据｜来源｜测量方式｜阈值｜判定时点","source":"总纲§3.5C","state":"[推断]"},{"id":"M4-N22","label":"S4-K2 黄金集","layer":"L3","def":"输入｜期望或评分规则｜分层","source":"总纲§3.5C","state":"[推断]"},{"id":"M4-N23","label":"S4-K3 评测记录","layer":"L3","def":"版本｜样本数｜得分｜原输出指针｜一致率","source":"总纲§3.5C","state":"[推断]"},{"id":"M4-N24","label":"S4-K4 越权测试记录","layer":"L3","def":"角色×层级×预期，三级各一次均为 null","source":"总纲§3.5C 标 ★","state":"★"},{"id":"M4-N25","label":"打分器清单","layer":"L3","def":"判据→打分器映射，动作级产物无工件号","source":"总纲§5.1 末行","state":"[推断]"},{"id":"M4-N26","label":"校准记录","layer":"L3","def":"判官与人一致率、样本量、分歧样例","source":"总纲§3.5B6","state":"[推断]"},{"id":"M4-N27","label":"上线门签收单","layer":"L3","def":"判据逐条核验＋Owner 签字页，总纲无此件","source":"总纲§5.2；缺口","state":"[推断]"},{"id":"M4-N28","label":"三层 eval 操作表","layer":"L4","def":"层｜何时跑｜构成｜频率 四列","source":"稿D3.1（未标★）","state":"【记】"},{"id":"M4-N29","label":"打分器四选表","layer":"L4","def":"程序断言／LLM 判官／人工／业务指标及风险","source":"稿D3.2（未标★）","state":"【记】"},{"id":"M4-N30","label":"三家官方口径","layer":"L4","def":"OpenAI／Google／Anthropic 各一句可落地点","source":"稿D3.3 ★（OpenAI、Google）","state":"★"},{"id":"M4-N31","label":"判官校准操作","layer":"L4","def":"抽 50 条人工标注对答案，一致率门槛","source":"总纲§3.5B6；[推断]","state":"[推断]"},{"id":"M4-N32","label":"越权用例表","layer":"L4","def":"角色×层级×预期×越权账号怎么造","source":"稿C6","state":"[推断]"},{"id":"M4-N33","label":"黄金集字段与分层","layer":"L4","def":"输入｜期望或评分规则｜分层｜来源｜标 五列","source":"稿D3.1；[推断]","state":"[推断]"},{"id":"M4-N34","label":"统计口径","layer":"L4","def":"误差棒、重复次数、样本量；单次不判","source":"arXiv 2411.00640 ★URL","state":"★"},{"id":"M4-N35","label":"失败模式表","layer":"L4","def":"五信号｜根因｜对策","source":"总纲§3.5E","state":"[推断]"},{"id":"M4-N36","label":"评测参考项目","layer":"L4","def":"promptfoo、Inspect AI、DeepEval 可照抄结构","source":"GitHub／PyPI 检索 ★URL","state":"★"},{"id":"M4-N37","label":"Anthropic eval 指南","layer":"L4","def":"官方独立评测指南，本轮未取得 URL","source":"稿D3.3","state":"[UNVERIFIED]"}],"edges":[{"from":"M4-N01","rel":"derives","to":"M4-N02","note":"从本质推出：先建评测再谈验收"},{"from":"M4-N01","rel":"derives","to":"M4-N03","note":"可复跑下降为可证伪判据"},{"from":"M4-N01","rel":"derives","to":"M4-N05","note":"复跑要求三段证据各归各"},{"from":"M4-N03","rel":"derives","to":"M4-N04","note":"判据可复跑则不能由生成方自证"},{"from":"M4-N03","rel":"requires","to":"M4-N06","note":"可证伪必须落到测量方式与阈值"},{"from":"M4-N05","rel":"requires","to":"M4-N07","note":"三段证据对应三层评测"},{"from":"M4-N04","rel":"requires","to":"M4-N08","note":"判据来源必须独立于实现"},{"from":"M4-N04","rel":"requires","to":"M4-N09","note":"判官本身也要被独立校准"},{"from":"M4-N06","rel":"requires","to":"M4-N10","note":"阈值须说清样本量与误差"},{"from":"M4-N02","rel":"derives","to":"M4-N07","note":"评测前置即建成三层"},{"from":"M4-N08","rel":"gates","to":"M4-N17","note":"判据不独立则回归结论无效"},{"from":"M4-N10","rel":"gates","to":"M4-N17","note":"单次跑分不作通过依据"},{"from":"M4-N11","rel":"derives","to":"M4-N19","note":"越权必须实测，不能靠声明"},{"from":"M4-N12","rel":"gates","to":"M4-N20","note":"上线门是决策点，须人签"},{"from":"M4-N06","rel":"derives","to":"M4-N13","note":"三要素是判据表的列"},{"from":"M4-N07","rel":"derives","to":"M4-N14","note":"冒烟层的第一件产物"},{"from":"M4-N07","rel":"derives","to":"M4-N15","note":"离线层的第一件产物"},{"from":"M4-N13","rel":"feeds","to":"M4-N16","note":"判据表逐行选打分器"},{"from":"M4-N08","rel":"derives","to":"M4-N16","note":"打分器不得与被测同源"},{"from":"M4-N06","rel":"requires","to":"M4-N16","note":"阈值决定打分器判定"},{"from":"M4-N14","rel":"feeds","to":"M4-N17","note":"每次提交跑定例"},{"from":"M4-N15","rel":"feeds","to":"M4-N17","note":"发布前跑全量"},{"from":"M4-N16","rel":"feeds","to":"M4-N17","note":"无打分器的条目不出分"},{"from":"M4-N09","rel":"derives","to":"M4-N18","note":"校准是判官可用的前提"},{"from":"M4-N13","rel":"feeds","to":"M4-N21","note":"判据表即 S4-K1"},{"from":"M4-N14","rel":"feeds","to":"M4-N22","note":"定例是黄金集的冒烟子集"},{"from":"M4-N15","rel":"feeds","to":"M4-N22","note":"黄金集即 S4-K2"},{"from":"M4-N16","rel":"feeds","to":"M4-N25","note":"打分器清单落盘"},{"from":"M4-N17","rel":"feeds","to":"M4-N23","note":"每次回归一条记录"},{"from":"M4-N18","rel":"feeds","to":"M4-N26","note":"校准结果落校准记录"},{"from":"M4-N19","rel":"feeds","to":"M4-N24","note":"三级用例即 S4-K4"},{"from":"M4-N20","rel":"feeds","to":"M4-N27","note":"签收是上线门的凭据"},{"from":"M4-N21","rel":"feeds","to":"M4-N23","note":"评测记录按判据逐条对分"},{"from":"M4-N22","rel":"feeds","to":"M4-N17","note":"黄金集是回归输入"},{"from":"M4-N23","rel":"evidences","to":"M4-N20","note":"评测记录是放行证据之一"},{"from":"M4-N24","rel":"evidences","to":"M4-N20","note":"越权记录是放行证据之二"},{"from":"M4-N26","rel":"part","to":"M4-N23","note":"校准结果是评测记录的字段来源"},{"from":"M4-N28","rel":"part","to":"M4-N07","note":"三层表是三层原则的操作展开"},{"from":"M4-N29","rel":"part","to":"M4-N16","note":"四选表是配打分器的选项"},{"from":"M4-N30","rel":"evidences","to":"M4-N25","note":"三家口径支撑打分器与判据写法"},{"from":"M4-N31","rel":"part","to":"M4-N18","note":"校准操作是校准原则的落地"},{"from":"M4-N32","rel":"part","to":"M4-N19","note":"用例表是越权测试的落地"},{"from":"M4-N33","rel":"part","to":"M4-N22","note":"字段表是黄金集的落地"},{"from":"M4-N34","rel":"part","to":"M4-N10","note":"统计口径是阈值原则的落地"},{"from":"M4-N35","rel":"anti","to":"M4-N03","note":"怎么测都过＝判据不独立"},{"from":"M4-N35","rel":"anti","to":"M4-N07","note":"上线才发现差＝缺在线层"},{"from":"M4-N35","rel":"anti","to":"M4-N09","note":"判官偏乐观＝未校准"},{"from":"M4-N36","rel":"part","to":"M4-N16","note":"评测框架是打分器实现的参照"},{"from":"M4-N37","rel":"part","to":"M4-N30","note":"第三家口径仍是未核项"}]},{"module":"M5","title":"部署","stage":"S5","stage_ref":"§3.6","reading_path":["M5-N01","M5-N02","M5-N03","M5-N04","M5-N05","M5-N06","M5-N07","M5-N08","M5-N09","M5-N10","M5-N11","M5-N12","M5-N13","M5-N14","M5-N15","M5-N16","M5-N17","M5-N18","M5-N19","M5-N20","M5-N21","M5-N22","M5-N23","M5-N24","M5-N25","M5-N26","M5-N27","M5-N28","M5-N29","M5-N30","M5-N31","M5-N32","M5-N33","M5-N34","M5-N35","M5-N36","M5-N37","M5-N38"],"nodes":[{"id":"M5-N01","label":"交付边界定部署形态","layer":"L0","def":"数据能否出客户边界，先于技术选型定下形态","source":"稿E1 F1-1／F1-2；§2.6","state":"★"},{"id":"M5-N02","label":"部署≠发布","layer":"L0","def":"部署是代码进生产，发布是功能对用户可见","source":"稿E2 F2-9；§2.6","state":"★"},{"id":"M5-N03","label":"每客户一套实例","layer":"L0","def":"多客户环境下运维面随客户数增长","source":"稿E3 F3-8；§2.6","state":"★"},{"id":"M5-N04","label":"SLO 是交易单位","layer":"L0","def":"用目标与错误预算把速度与稳定性放同一把尺","source":"稿E3 F3-1／F3-5","state":"★"},{"id":"M5-N05","label":"形态按约束定","layer":"L1","def":"四问按序走，先命中先定，不按偏好选","source":"稿E1；§3.6D","state":"[推断]"},{"id":"M5-N06","label":"发布三件套","layer":"L1","def":"蓝绿切流、金丝雀放量、特性开关，三者互补","source":"稿E2 F2-10～F2-12","state":"★"},{"id":"M5-N07","label":"无 SLO 不灰度","layer":"L1","def":"没有目标值，灰度阈值与自动回滚无从判定","source":"稿E2 F2-12","state":"★"},{"id":"M5-N08","label":"四信号可切片","layer":"L1","def":"trace／metrics／logs／eval 齐备，按租户／会话切","source":"稿E3 F3-6／F3-8","state":"★"},{"id":"M5-N09","label":"回滚路径前置","layer":"L1","def":"每条发布策略先写回滚路径，并演过一次","source":"稿E7；§2.6","state":"[推断]"},{"id":"M5-N10","label":"五类失败模式","layer":"L1","def":"部署段的失败都可追到形态、阈值、开关或值守","source":"稿E7；§3.6E","state":"★"},{"id":"M5-N11","label":"上线门","layer":"L2","def":"判据全过、越权测过、形态与值班已定才进部署","source":"§2.6 入口；§5.2","state":"[推断]"},{"id":"M5-N12","label":"定形态","layer":"L2","def":"走完四问，定下形态与运维面归属","source":"稿E1；§3.6B 步1","state":"[推断]"},{"id":"M5-N13","label":"选发布策略","layer":"L2","def":"五类里选，每条带回滚路径与开关清单","source":"稿E2；§3.6B 步2","state":"★"},{"id":"M5-N14","label":"上可观测","layer":"L2","def":"按信号表落采集对象，LLM 运行加附加项","source":"稿E3；§3.6B 步3","state":"★"},{"id":"M5-N15","label":"定 SLO 与预算","layer":"L2","def":"定 SLI、目标值、统计周期与预算策略","source":"稿E3；§3.6B 步4","state":"★"},{"id":"M5-N16","label":"回滚演练","layer":"L2","def":"真回滚一次，记下用时与结果","source":"§3.6B 步5","state":"[推断]"},{"id":"M5-N17","label":"灰度阈值与判定","layer":"L2","def":"阈值与自动回滚触发写进配置","source":"稿E2；§3.6B 步6","state":"★"},{"id":"M5-N18","label":"Runbook 初稿","layer":"L2","def":"告警→判据→动作→升级，每条告警有下一步","source":"稿E5；§3.6B 步7–8","state":"[推断]"},{"id":"M5-N19","label":"渠道与浸泡期","layer":"L2","def":"版本按渠道逐级晋升，泡够且健康才升格","source":"稿E1 F1-4；§3.6E","state":"★"},{"id":"M5-N20","label":"S5-K1 形态决策","layer":"L3","def":"约束｜形态｜运维面归属｜升级方式","source":"§3.6C","state":"[推断]"},{"id":"M5-N21","label":"S5-K2 发布计划","layer":"L3","def":"策略｜回滚路径｜灰度阈值｜开关清单","source":"§3.6C","state":"★"},{"id":"M5-N22","label":"S5-K3 SLO 表","layer":"L3","def":"SLI｜目标｜错误预算｜统计周期","source":"§3.6C","state":"★"},{"id":"M5-N23","label":"S5-K4 可观测看板","layer":"L3","def":"四信号看板，可按租户／会话切","source":"§3.6C","state":"★"},{"id":"M5-N24","label":"S5-K5 Runbook 初稿","layer":"L3","def":"告警→判据→动作→升级＋演练记录","source":"§3.6C","state":"★"},{"id":"M5-N25","label":"形态四问","layer":"L4","def":"出界否→公网否→值班谁担→能否独立版本","source":"稿E1","state":"[推断]"},{"id":"M5-N26","label":"形态表五档","layer":"L4","def":"SaaS／VPC／私有化／气隙／边缘，各带归属与升级","source":"稿E1（[推断]）","state":"[推断]"},{"id":"M5-N27","label":"发布策略表","layer":"L4","def":"五类策略各写改什么、回滚速度、前提","source":"稿E2","state":"★"},{"id":"M5-N28","label":"观测四信号表","layer":"L4","def":"每信号写采集对象与 LLM 附加列","source":"稿E3","state":"★"},{"id":"M5-N29","label":"错误预算策略","layer":"L4","def":"预算内照常发布，超支冻结功能发布","source":"稿E F3-9；SRE Workbook","state":"★"},{"id":"M5-N30","label":"事故与复盘","layer":"L4","def":"on-call、应急响应、无指责复盘并全组织分享","source":"稿E F3-3～F3-5","state":"★"},{"id":"M5-N31","label":"成本归因四维","layer":"L4","def":"租户→用例→会话→单次，token 与延迟同账","source":"稿E3（[推断]）","state":"[推断]"},{"id":"M5-N32","label":"DORA 五指标","layer":"L4","def":"吞吐三项＋不稳定两项，量交付效能","source":"稿E F2-4；dora.dev","state":"★"},{"id":"M5-N33","label":"12-Factor 十二项","layer":"L4","def":"构建／发布／运行分离等十二条基线","source":"稿E F2-1／F2-2","state":"★"},{"id":"M5-N34","label":"expand-contract","layer":"L4","def":"先加列后删列，代码与库表解耦","source":"稿E E2（【记】）","state":"【记】"},{"id":"M5-N35","label":"Apollo 晋升管线","layer":"L4","def":"渠道＋浸泡＋健康阈值，超阈即召回并可回蓝","source":"稿E F1-4；Palantir 文档","state":"★"},{"id":"M5-N36","label":"OTel GenAI 语义约定","layer":"L4","def":"gen_ai.* 统一命名，token 与模型名可对齐","source":"OTel semconv","state":"★"},{"id":"M5-N37","label":"渐进式交付工具","layer":"L4","def":"Argo Rollouts／Flagger 做金丝雀分析与自动回滚","source":"二手对比 2026-03","state":"★"},{"id":"M5-N38","label":"DORA 2024 AI 双面效应","layer":"L4","def":"AI 采用提升个体产出，同时压低交付稳定性","source":"dora.dev 2024","state":"★"}],"edges":[{"from":"M5-N01","rel":"derives","to":"M5-N05","note":"边界定形态，四问先问数据"},{"from":"M5-N02","rel":"derives","to":"M5-N06","note":"两者分离才需开关化发布"},{"from":"M5-N02","rel":"derives","to":"M5-N09","note":"可回滚才敢把代码放进生产"},{"from":"M5-N03","rel":"derives","to":"M5-N08","note":"每客户实例要求按租户切片"},{"from":"M5-N04","rel":"derives","to":"M5-N07","note":"用预算约束发布节奏"},{"from":"M5-N05","rel":"derives","to":"M5-N12","note":"顺序判定落成动作"},{"from":"M5-N06","rel":"derives","to":"M5-N13","note":"三件套拆进策略表"},{"from":"M5-N07","rel":"requires","to":"M5-N15","note":"先有 SLO 再谈灰度"},{"from":"M5-N08","rel":"derives","to":"M5-N14","note":"原则落成采集配置"},{"from":"M5-N09","rel":"derives","to":"M5-N16","note":"演练是回滚路径的证据"},{"from":"M5-N09","rel":"requires","to":"M5-N13","note":"策略须带回滚路径"},{"from":"M5-N10","rel":"anti","to":"M5-N02","note":"把部署当发布→只能整版回滚"},{"from":"M5-N10","rel":"anti","to":"M5-N08","note":"无租户切片→账单与延迟同爆"},{"from":"M5-N10","rel":"anti","to":"M5-N17","note":"无阈值→灰度形同虚设"},{"from":"M5-N10","rel":"anti","to":"M5-N18","note":"无 Runbook→凌晨无人知挂哪"},{"from":"M5-N10","rel":"anti","to":"M5-N19","note":"无渠道→每客户 fork 人肉升级"},{"from":"M5-N38","rel":"feeds","to":"M5-N10","note":"AI 采用升、稳定性降，入风险清单"},{"from":"M5-N11","rel":"gates","to":"M5-N12","note":"验证通过才进入部署"},{"from":"M5-N11","rel":"requires","to":"M5-N20","note":"形态与值班归属已定才过门"},{"from":"M5-N11","rel":"requires","to":"M4-N20","note":"上线门评审与签收在 M4"},{"from":"M5-N12","rel":"feeds","to":"M5-N20","note":"四问结论落成工件"},{"from":"M5-N12","rel":"feeds","to":"M5-N13","note":"形态定完再选策略"},{"from":"M5-N13","rel":"feeds","to":"M5-N21","note":"策略与回滚路径入计划"},{"from":"M5-N13","rel":"requires","to":"M5-N17","note":"灰度要阈值与判定"},{"from":"M5-N13","rel":"requires","to":"M5-N19","note":"升级走渠道与浸泡期"},{"from":"M5-N14","rel":"feeds","to":"M5-N23","note":"采集配置落成看板"},{"from":"M5-N15","rel":"feeds","to":"M5-N22","note":"SLO 定义落表"},{"from":"M5-N15","rel":"feeds","to":"M5-N17","note":"目标值供灰度判定"},{"from":"M5-N15","rel":"requires","to":"M5-N14","note":"没有观测口径定不出 SLI"},{"from":"M5-N16","rel":"evidences","to":"M5-N09","note":"演练记录证明可回滚"},{"from":"M5-N16","rel":"feeds","to":"M5-N24","note":"演练记录入 Runbook"},{"from":"M5-N17","rel":"feeds","to":"M5-N21","note":"阈值与开关进发布计划"},{"from":"M5-N18","rel":"feeds","to":"M5-N24","note":"初稿即 S5-K5"},{"from":"M5-N19","rel":"feeds","to":"M5-N21","note":"渠道与浸泡字段入计划"},{"from":"M5-N25","rel":"feeds","to":"M5-N12","note":"四问按序命中即定"},{"from":"M5-N26","rel":"feeds","to":"M5-N25","note":"形态表供四问对照"},{"from":"M5-N27","rel":"feeds","to":"M5-N13","note":"策略表供选型对照"},{"from":"M5-N28","rel":"feeds","to":"M5-N14","note":"信号表即采集清单"},{"from":"M5-N29","rel":"feeds","to":"M5-N15","note":"预算策略随 SLO 一起定"},{"from":"M5-N29","rel":"feeds","to":"M5-N17","note":"超支即冻结发布"},{"from":"M5-N30","rel":"feeds","to":"M5-N18","note":"升级路径与复盘经验入 Runbook"},{"from":"M5-N31","rel":"feeds","to":"M5-N28","note":"看板要租户级 token 成本列"},{"from":"M5-N32","rel":"evidences","to":"M5-N19","note":"渠道与节奏的效能用 DORA 量"},{"from":"M5-N32","rel":"feeds","to":"M5-N15","note":"交付效能与 SLO 同度量口径"},{"from":"M5-N33","rel":"evidences","to":"M5-N02","note":"build／release／run 分离是源头"},{"from":"M5-N34","rel":"feeds","to":"M5-N27","note":"滚动前提为库表新旧兼容"},{"from":"M5-N35","rel":"evidences","to":"M5-N19","note":"渠道＋浸泡＋健康阈值的官方实现"},{"from":"M5-N35","rel":"feeds","to":"M5-N21","note":"渠道与浸泡字段写入发布计划"},{"from":"M5-N36","rel":"evidences","to":"M5-N28","note":"gen_ai.* 字段以该注册表为准"},{"from":"M5-N37","rel":"evidences","to":"M5-N17","note":"自动分析与回滚的开源实现"},{"from":"M5-N38","rel":"evidences","to":"M5-N04","note":"稳定性被压低时更需预算约束"}]},{"module":"M6","title":"移交与扩展","stage":"S6","stage_ref":"§3.7","reading_path":["M6-N01","M6-N02","M6-N03","M6-N04","M6-N05","M6-N06","M6-N07","M6-N08","M6-N09","M6-N10","M6-N11","M6-N12","M6-N13","M6-N14","M6-N15","M6-N16","M6-N17","M6-N18","M6-N19","M6-N20","M6-N21","M6-N22","M6-N23","M6-N24","M6-N25","M6-N26"],"nodes":[{"id":"M6-N01","label":"S6 段位：移交与扩展","layer":"L0","def":"上承 S5，下接下一客户或平台复制；移交看签字、扩展看沉淀","source":"总纲 §2.7、§3.7A","state":"[推断]"},{"id":"M6-N02","label":"采用是人的线","layer":"L0","def":"系统上线只换工具，采用是人的行为改变，另有一条线","source":"总纲 §4.4 L0；稿E E4","state":"★"},{"id":"M6-N03","label":"扩展靠沉淀","layer":"L0","def":"扩展的完成是现场成果进平台，不是客户数增长","source":"稿E F6-1、F6-4、E7","state":"★"},{"id":"M6-N04","label":"移交完成三件套","layer":"L1","def":"六件物件＋验收证据＋签字页，缺一不算完成","source":"稿E E5 完成判据","state":"[推断]"},{"id":"M6-N05","label":"采用三线并用","layer":"L1","def":"组织 Kotter／个体 ADKAR／人群 Rogers 并行，不互替","source":"稿E F4-1、F4-4、F4-6","state":"★"},{"id":"M6-N06","label":"退出条件可测","layer":"L1","def":"每条写可测判据＋证据＋日期，不写模糊句","source":"稿E E5 退出条件行","state":"[推断]"},{"id":"M6-N07","label":"复制阶梯有闸","layer":"L1","def":"L0→L3 每阶一条升级判据；第 2 客户触发沉淀","source":"稿E E6 阶梯表；触发规则[推断]","state":"★"},{"id":"M6-N08","label":"三线起跑：三份计划","layer":"L2","def":"三线各出一份：采用计划、培训计划、首批名单","source":"总纲 §3.7B 第 1–3 步","state":"[推断]"},{"id":"M6-N09","label":"移交件成文与演练","layer":"L2","def":"Runbook、RACI、退出条件成文，并做桌面演练","source":"总纲 §3.7B 第 4–5 步","state":"[推断]"},{"id":"M6-N10","label":"六件点验→交接包→签字","layer":"L2","def":"六件逐件点验合成交接包，双方签字在档","source":"总纲 §3.7B 第 6 步","state":"[推断]"},{"id":"M6-N11","label":"退出条件逐条达成","layer":"L2","def":"逐条销项留退出记录，FDE 才退场","source":"总纲 §3.7B 第 7 步","state":"[推断]"},{"id":"M6-N12","label":"沉淀三层→首个模板入库","layer":"L2","def":"手册／组件／平台三层归档入复制台账，首个模板入库","source":"总纲 §3.7B 第 8 步；稿E F6-1","state":"★"},{"id":"M6-N13","label":"S6-K1 Runbook","layer":"L3","def":"每条告警→判据→动作→升级路径；验收＝演练＋值守","source":"总纲 §3.7C S6-K1","state":"★"},{"id":"M6-N14","label":"S6-K2 架构与数据契约","layer":"L3","def":"拓扑、依赖、数据字典、密钥归属；验收＝迁移演练","source":"总纲 §3.7C S6-K2","state":"★"},{"id":"M6-N15","label":"S6-K3 RACI","layer":"L3","def":"每类事故／变更谁 R／A／C／I，双方确认版","source":"总纲 §3.7C S6-K3","state":"★"},{"id":"M6-N16","label":"S6-K4 SLO 与服务目录","layer":"L3","def":"指标、目标、错误预算、状态页；验收＝首周期报表","source":"总纲 §3.7C S6-K4","state":"★"},{"id":"M6-N17","label":"S6-K5 退出条件清单","layer":"L3","def":"逐条可测判据＋证据＋日期，末页签字页","source":"总纲 §3.7C S6-K5","state":"★"},{"id":"M6-N18","label":"S6-K6 培训与能力确认","layer":"L3","def":"课程、考核、持证名单；验收＝考核记录","source":"总纲 §3.7C S6-K6","state":"★"},{"id":"M6-N19","label":"交接包","layer":"L3","def":"六件合订＋验收证据＋签字页，S6 第一道出口闸","source":"总纲 §5.1、§5.2 移交行","state":"[推断]"},{"id":"M6-N20","label":"Kotter 8 Accelerators","layer":"L4","def":"组织线八项：紧迫感、联盟、愿景、志愿军、清障、成果、持续、固化","source":"稿E F4-1、F4-2（★已核）","state":"★"},{"id":"M6-N21","label":"ADKAR 五要素","layer":"L4","def":"个体线五项：为何变、愿参与、知道、做到、稳住","source":"稿E F4-4、F4-5（★已核）","state":"★"},{"id":"M6-N22","label":"Rogers 五类采用者","layer":"L4","def":"人群线五类：Innovators 到 Laggards，取前两类做首批","source":"稿E F4-6（★摘）","state":"★"},{"id":"M6-N23","label":"能力转移四级梯子","layer":"L4","def":"影随→同驾→反影→独行；关键运维至少 2 人达独行","source":"rpraharaj enablement-handoff，2026-12-31 抓取","state":"★"},{"id":"M6-N24","label":"复制阶梯表与复用清单","layer":"L4","def":"阶梯四行、沉淀触发规则、复用清单列与验收","source":"总纲 §3.7D；稿E F6-1","state":"★"},{"id":"M6-N25","label":"S6 失败模式五条","layer":"L4","def":"五条失败信号，做交付前自查表","source":"总纲 §3.7E（稿E E7）","state":"[推断]"},{"id":"M6-N26","label":"采用度量四指标","layer":"L4","def":"周活跃目标用户占比、关键动作完成率、人工兜底率、回退旧流程比例","source":"总纲 §3.7D 采用度量（[推断]）","state":"[推断]"}],"edges":[{"from":"M6-N01","rel":"derives","to":"M6-N02","note":"本质之一：采用是人的线"},{"from":"M6-N01","rel":"derives","to":"M6-N03","note":"本质之二：扩展靠沉淀"},{"from":"M6-N01","rel":"derives","to":"M6-N04","note":"移交完成判据落为三件套"},{"from":"M6-N02","rel":"derives","to":"M6-N05","note":"人的线落为三线并用"},{"from":"M6-N03","rel":"derives","to":"M6-N07","note":"沉淀原则落为阶梯闸"},{"from":"M6-N04","rel":"requires","to":"M6-N06","note":"签字前退出条件须可测"},{"from":"M6-N04","rel":"gates","to":"M6-N10","note":"三件套齐才可点验交接"},{"from":"M6-N07","rel":"requires","to":"M6-N24","note":"升级判据以复用清单为据"},{"from":"M6-N05","rel":"derives","to":"M6-N08","note":"三线并用落为三线起跑"},{"from":"M6-N04","rel":"requires","to":"M6-N09","note":"移交件按三件套口径成文"},{"from":"M6-N06","rel":"derives","to":"M6-N17","note":"可测要求落为退出清单"},{"from":"M6-N07","rel":"derives","to":"M6-N12","note":"阶梯闸落为沉淀动作"},{"from":"M6-N09","rel":"requires","to":"M6-N08","note":"演练与培训人选来自首批名单"},{"from":"M6-N10","rel":"requires","to":"M6-N09","note":"先成文演练再点验"},{"from":"M6-N11","rel":"requires","to":"M6-N10","note":"交接包签齐后销退出条件"},{"from":"M6-N12","rel":"requires","to":"M6-N11","note":"退出记录在档再沉淀"},{"from":"M6-N10","rel":"requires","to":"M6-N18","note":"点验含考核记录"},{"from":"M6-N08","rel":"feeds","to":"M6-N18","note":"采用计划定培训对象"},{"from":"M6-N09","rel":"feeds","to":"M6-N13","note":"成文产出 Runbook"},{"from":"M6-N09","rel":"feeds","to":"M6-N14","note":"成文产出契约与数据字典"},{"from":"M6-N09","rel":"feeds","to":"M6-N15","note":"成文产出 RACI"},{"from":"M6-N09","rel":"feeds","to":"M6-N16","note":"成文产出 SLO 与服务目录"},{"from":"M6-N09","rel":"feeds","to":"M6-N17","note":"成文产出退出条件清单"},{"from":"M6-N10","rel":"derives","to":"M6-N19","note":"六件点验合成交接包"},{"from":"M6-N12","rel":"derives","to":"M6-N24","note":"沉淀落为阶梯表与复用清单"},{"from":"M6-N13","rel":"part","to":"M6-N19","note":"六件之一"},{"from":"M6-N14","rel":"part","to":"M6-N19","note":"六件之一"},{"from":"M6-N15","rel":"part","to":"M6-N19","note":"六件之一"},{"from":"M6-N16","rel":"part","to":"M6-N19","note":"六件之一"},{"from":"M6-N17","rel":"part","to":"M6-N19","note":"六件之一"},{"from":"M6-N18","rel":"part","to":"M6-N19","note":"六件之一"},{"from":"M6-N13","rel":"requires","to":"M6-N16","note":"告警条目取自 SLO 与看板"},{"from":"M6-N17","rel":"requires","to":"M6-N15","note":"每条退出条件挂 RACI 责任人"},{"from":"M6-N18","rel":"derives","to":"M6-N23","note":"培训考核落为四级能力梯子"},{"from":"M6-N23","rel":"evidences","to":"M6-N18","note":"Solo 实操是能力确认证据"},{"from":"M6-N19","rel":"evidences","to":"M6-N04","note":"交接包是三件套证据载体"},{"from":"M6-N17","rel":"evidences","to":"M6-N06","note":"清单使退出条件可测可核"},{"from":"M6-N24","rel":"evidences","to":"M6-N07","note":"复用清单为阶梯升级举证"},{"from":"M6-N08","rel":"derives","to":"M6-N20","note":"组织线细化为 8 加速器表"},{"from":"M6-N08","rel":"derives","to":"M6-N21","note":"个体线细化为 ADKAR 卡点表"},{"from":"M6-N08","rel":"derives","to":"M6-N22","note":"人群线细化为五类采用者表"},{"from":"M6-N08","rel":"derives","to":"M6-N26","note":"采用计划落为四项度量"},{"from":"M6-N26","rel":"evidences","to":"M6-N05","note":"度量是采用三线的判定证据"},{"from":"M6-N25","rel":"anti","to":"M6-N04","note":"移交＝发文档与三件套相斥"},{"from":"M6-N25","rel":"anti","to":"M6-N05","note":"上线没人用与三线并用相斥"},{"from":"M6-N25","rel":"anti","to":"M6-N07","note":"客户越多越忙与阶梯闸相斥"},{"from":"M6-N25","rel":"anti","to":"M6-N09","note":"只发文档不演练与成文演练相斥"}]}]</script>
+<script id="app">
+(function () {
+  'use strict';
+
+  var MODULES = JSON.parse(document.getElementById('graph-data').textContent);
+  var MOD = {};
+  var nodeIndex = new Map();
+  MODULES.forEach(function (m) {
+    MOD[m.module] = m;
+    m.nodes.forEach(function (n) { nodeIndex.set(n.id, { node: n, mod: m }); });
+  });
+
+  var crossRefs = new Map();
+  MODULES.forEach(function (m) {
+    m.edges.forEach(function (e) {
+      [[e.to, e.from], [e.from, e.to]].forEach(function (pair) {
+        var info = nodeIndex.get(pair[0]);
+        if (info && info.mod.module !== m.module) {
+          if (!crossRefs.has(pair[0])) crossRefs.set(pair[0], []);
+          crossRefs.get(pair[0]).push({ mod: m, edge: e, other: pair[1] });
+        }
+      });
+    });
+  });
+
+  MODULES.forEach(function (m) {
+    m._ghosts = [];
+    var seen = new Set();
+    m.edges.forEach(function (e) {
+      [e.to, e.from].forEach(function (id) {
+        var info = nodeIndex.get(id);
+        if (info && info.mod.module !== m.module && !seen.has(id)) {
+          seen.add(id);
+          m._ghosts.push({ id: id, node: info.node, ghost: true, modKey: info.mod.module, layer: info.node.layer });
+        }
+      });
+    });
+  });
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var LAYERS = ['L0', 'L1', 'L2', 'L3', 'L4'];
+  var LAYER_NAME = { L0: '本质', L1: '原则', L2: '顺序', L3: '工件', L4: '操作' };
+  var CARD_W = 176, CARD_H = 54, GAP_X = 12, GAP_Y = 12, PAD = 20;
+  var BAND_HEAD = 26, BAND_PAD = 10, BAND_GAP = 34, COL_GAP = 44, MAX_COLS = 5;
+
+  var state = { mod: 'M0', sel: null, selEdge: null, hover: null, q: '', labels: false, orient: 'v' };
+  var lay = null;
+
+  var svgEl = document.getElementById('graph');
+  var scene = document.getElementById('scene');
+  var panel = document.getElementById('detail');
+  var stage = document.getElementById('stage');
+
+  function el(tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function f(v) { return Math.round(v * 10) / 10; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function units(ch) {
+    var c = ch.codePointAt(0);
+    if (c >= 0x2E80) return 1;
+    if (ch === ' ') return 0.32;
+    if (/[A-ZMW]/.test(ch)) return 0.68;
+    if (/[a-z0-9]/.test(ch)) return 0.56;
+    return 0.5;
+  }
+  function lineUnits(s) {
+    var w = 0;
+    Array.from(s).forEach(function (ch) { w += units(ch); });
+    return w;
+  }
+  function labelTokens(text) {
+    var out = [], cur = '';
+    Array.from(text).forEach(function (ch) {
+      if (/[A-Za-z0-9_.\-+/]/.test(ch)) { cur += ch; return; }
+      if (cur) { out.push(cur); cur = ''; }
+      out.push(ch);
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function wrapLabel(text, maxUnits, maxLines) {
+    var toks = labelTokens(text);
+    var lines = [], cur = '', w = 0;
+    toks.forEach(function (t) {
+      var tw = lineUnits(t);
+      if (t === ' ' && cur === '') return;
+      if (cur !== '' && w + tw > maxUnits) {
+        lines.push(cur.replace(/\s+$/, '')); cur = ''; w = 0;
+        if (t === ' ') return;
+      }
+      if (tw > maxUnits) {
+        Array.from(t).forEach(function (ch) {
+          var u = units(ch);
+          if (cur !== '' && w + u > maxUnits) { lines.push(cur); cur = ''; w = 0; }
+          cur += ch; w += u;
+        });
+        return;
+      }
+      cur += t; w += tw;
+    });
+    if (cur) lines.push(cur.replace(/\s+$/, ''));
+    if (lines.length > maxLines) {
+      var kept = lines.slice(0, maxLines);
+      var last = Array.from(kept[maxLines - 1]);
+      while (last.length && lineUnits(last.join('')) + 1 > maxUnits) last.pop();
+      kept[maxLines - 1] = last.join('') + '…';
+      return kept;
+    }
+    return lines;
+  }
+
+  function groupsOf(mod) {
+    var g = {};
+    LAYERS.forEach(function (l) { g[l] = []; });
+    mod.nodes.forEach(function (n) { g[n.layer].push({ id: n.id, node: n, ghost: false }); });
+    mod._ghosts.forEach(function (x) { g[x.layer].push(x); });
+    return g;
+  }
+
+  function computeLayout(mod, orient) {
+    var groups = groupsOf(mod);
+    var bands = [], items = [];
+    var W, H;
+    if (orient === 'v') {
+      var maxCW = 0;
+      LAYERS.forEach(function (l) {
+        var n = groups[l].length;
+        if (!n) return;
+        var rows = Math.ceil(n / MAX_COLS), cols = Math.ceil(n / rows);
+        maxCW = Math.max(maxCW, cols * CARD_W + (cols - 1) * GAP_X);
+      });
+      var bandW = maxCW + BAND_PAD * 2;
+      W = bandW + PAD * 2;
+      var y = PAD;
+      LAYERS.forEach(function (l, li) {
+        var list = groups[l];
+        if (!list.length) return;
+        var n = list.length;
+        var rows = Math.ceil(n / MAX_COLS), cols = Math.ceil(n / rows);
+        var bh = BAND_HEAD + rows * CARD_H + (rows - 1) * GAP_Y + BAND_PAD;
+        bands.push({ key: l, label: l + ' ' + LAYER_NAME[l], x: PAD, y: y, w: bandW, h: bh });
+        list.forEach(function (it, i) {
+          var r = Math.floor(i / cols), c = i % cols;
+          var cnt = Math.min(cols, n - r * cols);
+          var rowW = cnt * CARD_W + (cnt - 1) * GAP_X;
+          var x0 = PAD + BAND_PAD + (maxCW - rowW) / 2;
+          var copy = {};
+          for (var k in it) copy[k] = it[k];
+          copy.x = x0 + c * (CARD_W + GAP_X);
+          copy.y = y + BAND_HEAD + r * (CARD_H + GAP_Y);
+          copy.w = CARD_W; copy.h = CARD_H; copy.band = li;
+          items.push(copy);
+        });
+        y += bh + BAND_GAP;
+      });
+      H = y - BAND_GAP + PAD;
+    } else {
+      var maxRows = 1;
+      LAYERS.forEach(function (l) { if (groups[l].length > maxRows) maxRows = groups[l].length; });
+      var cw = CARD_W + BAND_PAD * 2;
+      var ch = BAND_HEAD + maxRows * CARD_H + (maxRows - 1) * GAP_Y + BAND_PAD;
+      W = PAD * 2 + LAYERS.length * cw + (LAYERS.length - 1) * COL_GAP;
+      H = PAD * 2 + ch;
+      LAYERS.forEach(function (l, li) {
+        var x = PAD + li * (cw + COL_GAP);
+        bands.push({ key: l, label: l + ' ' + LAYER_NAME[l], x: x, y: PAD, w: cw, h: ch });
+        groups[l].forEach(function (it, i) {
+          var copy = {};
+          for (var k in it) copy[k] = it[k];
+          copy.x = x + BAND_PAD;
+          copy.y = PAD + BAND_HEAD + i * (CARD_H + GAP_Y);
+          copy.w = CARD_W; copy.h = CARD_H; copy.band = li;
+          items.push(copy);
+        });
+      });
+    }
+    var byId = new Map();
+    items.forEach(function (it) { byId.set(it.id, it); });
+    return { W: W, H: H, bands: bands, items: items, byId: byId };
+  }
+
+  function anchors(s, t, orient) {
+    if (orient === 'v') {
+      if (t.band > s.band) return { a: { x: s.x + s.w / 2, y: s.y + s.h }, b: { x: t.x + t.w / 2, y: t.y - 5 }, ax: 'v' };
+      if (t.band < s.band) return { a: { x: s.x + s.w / 2, y: s.y }, b: { x: t.x + t.w / 2, y: t.y + t.h + 5 }, ax: 'v' };
+      if (t.x >= s.x) return { a: { x: s.x + s.w, y: s.y + s.h / 2 }, b: { x: t.x - 5, y: t.y + t.h / 2 }, ax: 'h' };
+      return { a: { x: s.x, y: s.y + s.h / 2 }, b: { x: t.x + t.w + 5, y: t.y + t.h / 2 }, ax: 'h' };
+    }
+    if (t.band > s.band) return { a: { x: s.x + s.w, y: s.y + s.h / 2 }, b: { x: t.x - 5, y: t.y + t.h / 2 }, ax: 'h' };
+    if (t.band < s.band) return { a: { x: s.x, y: s.y + s.h / 2 }, b: { x: t.x + t.w + 5, y: t.y + t.h / 2 }, ax: 'h' };
+    if (t.y >= s.y) return { a: { x: s.x + s.w / 2, y: s.y + s.h }, b: { x: t.x + t.w / 2, y: t.y - 5 }, ax: 'v' };
+    return { a: { x: s.x + s.w / 2, y: s.y }, b: { x: t.x + t.w / 2, y: t.y + t.h + 5 }, ax: 'v' };
+  }
+
+  function curve(a, b, axis) {
+    var c1, c2;
+    if (axis === 'v') {
+      var s = b.y > a.y ? 1 : -1;
+      var k = clamp(Math.abs(b.y - a.y) * 0.45, 14, 80);
+      c1 = { x: a.x, y: a.y + s * k }; c2 = { x: b.x, y: b.y - s * k };
+    } else {
+      var sx = b.x > a.x ? 1 : -1;
+      var kx = clamp(Math.abs(b.x - a.x) * 0.45, 14, 80);
+      c1 = { x: a.x + sx * kx, y: a.y }; c2 = { x: b.x - sx * kx, y: b.y };
+    }
+    return {
+      d: 'M' + f(a.x) + ',' + f(a.y) + ' C' + f(c1.x) + ',' + f(c1.y) + ' ' + f(c2.x) + ',' + f(c2.y) + ' ' + f(b.x) + ',' + f(b.y),
+      mx: (a.x + 3 * c1.x + 3 * c2.x + b.x) / 8,
+      my: (a.y + 3 * c1.y + 3 * c2.y + b.y) / 8
+    };
+  }
+
+  function renderGraph() {
+    var mod = MOD[state.mod];
+    lay = computeLayout(mod, state.orient);
+    svgEl.setAttribute('width', lay.W);
+    svgEl.setAttribute('height', lay.H);
+    svgEl.setAttribute('viewBox', '0 0 ' + lay.W + ' ' + lay.H);
+    while (scene.firstChild) scene.removeChild(scene.firstChild);
+    scene.classList.toggle('nolabels', !state.labels);
+
+    var gB = el('g');
+    lay.bands.forEach(function (b) {
+      gB.appendChild(el('rect', { 'class': 'band', x: b.x, y: b.y, width: b.w, height: b.h, rx: 10 }));
+      var t = el('text', { 'class': 'band-l', x: b.x + 12, y: b.y + 18 });
+      t.textContent = b.label;
+      gB.appendChild(t);
+    });
+    scene.appendChild(gB);
+
+    var gE = el('g');
+    lay.edges = [];
+    mod.edges.forEach(function (e, i) {
+      var s = lay.byId.get(e.from), t = lay.byId.get(e.to);
+      if (!s || !t) return;
+      var anc = anchors(s, t, state.orient);
+      var cv = curve(anc.a, anc.b, anc.ax);
+      var p = el('path', { 'class': 'edge', d: cv.d, 'data-e': i });
+      var hit = el('path', { 'class': 'ehit', d: cv.d, 'data-e': i });
+      var tt = el('title');
+      tt.textContent = e.from + ' ' + e.rel + ' ' + e.to + (e.note ? '：' + e.note : '');
+      hit.appendChild(tt);
+      hit.addEventListener('click', function (ev) { ev.stopPropagation(); selectEdge(i); });
+      gE.appendChild(p); gE.appendChild(hit);
+      lay.edges.push({ i: i, e: e, el: p, mx: cv.mx, my: cv.my });
+    });
+    scene.appendChild(gE);
+
+    var gL = el('g');
+    lay.edges.forEach(function (ed) {
+      var t = el('text', { 'class': 'elabel', x: f(ed.mx), y: f(ed.my - 4), 'text-anchor': 'middle' });
+      t.textContent = ed.e.rel;
+      gL.appendChild(t);
+      ed.lbl = t;
+    });
+    scene.appendChild(gL);
+
+    var gN = el('g');
+    lay.items.forEach(function (it) {
+      var g = el('g', { 'class': 'node' + (it.ghost ? ' ghost' : ''), transform: 'translate(' + f(it.x) + ',' + f(it.y) + ')', 'data-id': it.id });
+      g.appendChild(el('rect', { 'class': 'card', width: CARD_W, height: CARD_H, rx: 8 }));
+      var idt = el('text', { 'class': 'nid', x: 12, y: 16 });
+      idt.textContent = it.id;
+      g.appendChild(idt);
+      if (it.ghost) {
+        var tg = el('text', { 'class': 'ntag', x: CARD_W - 10, y: 16, 'text-anchor': 'end' });
+        tg.textContent = '跨模块';
+        g.appendChild(tg);
+      }
+      var lines = wrapLabel(it.node.label, (CARD_W - 24) / 12, 2);
+      lines.forEach(function (ln, k) {
+        var y = lines.length === 1 ? 37 : (k === 0 ? 31 : 47);
+        var t = el('text', { 'class': 'nlabel', x: 12, y: y });
+        t.textContent = ln;
+        g.appendChild(t);
+      });
+      g.addEventListener('mouseenter', function () { state.hover = it.id; applyClasses(); });
+      g.addEventListener('mouseleave', function () { if (state.hover === it.id) state.hover = null; applyClasses(); });
+      g.addEventListener('click', function (ev) { ev.stopPropagation(); selectNode(it.id); });
+      gN.appendChild(g);
+      it.el = g;
+    });
+    scene.appendChild(gN);
+
+    applyClasses();
+  }
+
+  function applyClasses() {
+    if (!lay) return;
+    var q = state.q.trim().toLowerCase();
+    var focus = state.hover || state.sel;
+    var adj = null;
+    if (focus) {
+      adj = new Set([focus]);
+      lay.edges.forEach(function (ed) {
+        if (ed.e.from === focus || ed.e.to === focus) { adj.add(ed.e.from); adj.add(ed.e.to); }
+      });
+    }
+    function isMatch(it) {
+      if (!q) return false;
+      return it.id.toLowerCase().indexOf(q) >= 0 || it.node.label.toLowerCase().indexOf(q) >= 0;
+    }
+    var matches = 0;
+    lay.items.forEach(function (it) {
+      var match = isMatch(it);
+      if (match) matches++;
+      var c = 'node' + (it.ghost ? ' ghost' : '');
+      if (state.sel === it.id) c += ' sel';
+      if (focus === it.id) c += ' active';
+      else if (adj && adj.has(it.id)) c += ' nb';
+      if (match) c += ' match';
+      if ((adj && !adj.has(it.id)) || (q && !match)) c += ' dim';
+      it.el.setAttribute('class', c);
+    });
+    function mId(id) { var it = lay.byId.get(id); return it ? isMatch(it) : false; }
+    lay.edges.forEach(function (ed) {
+      var inc = !!focus && (ed.e.from === focus || ed.e.to === focus);
+      var c = 'edge';
+      if (state.selEdge === ed.i) c += ' sel';
+      else if (inc) c += ' hi';
+      var edgeDim = (adj && !inc) || (!adj && q && !(mId(ed.e.from) && mId(ed.e.to)));
+      if (edgeDim) c += ' dim';
+      ed.el.setAttribute('class', c);
+      if (ed.lbl) {
+        var lc = 'elabel';
+        if (state.selEdge === ed.i) lc += ' sel';
+        else if (inc) lc += ' hi';
+        if (edgeDim) lc += ' dim';
+        ed.lbl.setAttribute('class', lc);
+      }
+    });
+    var sc = document.getElementById('search-count');
+    if (q) sc.textContent = matches ? ('命中 ' + matches) : '无命中';
+    else sc.textContent = '';
+  }
+
+  function ensureVisible(id) {
+    var it = lay && lay.byId.get(id);
+    if (!it) return;
+    var pad = 40;
+    if (it.x < stage.scrollLeft + pad) stage.scrollLeft = Math.max(0, it.x - pad);
+    else if (it.x + it.w > stage.scrollLeft + stage.clientWidth - pad) stage.scrollLeft = it.x + it.w - stage.clientWidth + pad;
+    if (it.y < stage.scrollTop + pad) stage.scrollTop = Math.max(0, it.y - pad);
+    else if (it.y + it.h > stage.scrollTop + stage.clientHeight - pad) stage.scrollTop = it.y + it.h - stage.clientHeight + pad;
+  }
+
+  function selectNode(id) {
+    var info = nodeIndex.get(id);
+    if (!info) return;
+    var changed = info.mod.module !== state.mod;
+    if (changed) { state.mod = info.mod.module; syncChrome(); }
+    state.sel = id; state.selEdge = null; state.hover = null;
+    if (changed) renderGraph(); else applyClasses();
+    renderDetail();
+    ensureVisible(id);
+  }
+
+  function selectEdge(i) {
+    state.selEdge = i; state.sel = null; state.hover = null;
+    applyClasses();
+    renderDetail();
+  }
+
+  function switchModule(key) {
+    state.mod = key; state.sel = null; state.selEdge = null; state.hover = null; state.q = '';
+    document.getElementById('search').value = '';
+    syncChrome();
+    renderGraph();
+    renderDetail();
+    stage.scrollTop = 0; stage.scrollLeft = 0;
+  }
+
+  function syncChrome() {
+    var m = MOD[state.mod];
+    document.getElementById('tb-title').textContent = m.module + ' ' + m.title;
+    document.getElementById('tb-stage').textContent = m.stage + ' · ' + m.stage_ref;
+    document.getElementById('tb-stats').textContent = '节点 ' + m.nodes.length + ' ｜ 边 ' + m.edges.length;
+    document.querySelectorAll('.mi').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mod') === state.mod); });
+  }
+
+  function edgeItem(e, otherId) {
+    var info = nodeIndex.get(otherId);
+    var btn = h('button', 'ei' + (info && info.mod.module !== state.mod ? ' x' : ''));
+    btn.type = 'button';
+    var l1 = h('div', 'ei-1');
+    l1.appendChild(h('span', 'ei-rel', e.rel));
+    l1.appendChild(h('span', 'ei-id', otherId));
+    if (info) l1.appendChild(h('span', 'ei-lab', info.node.label));
+    btn.appendChild(l1);
+    if (e.note) btn.appendChild(h('div', 'ei-note', e.note));
+    btn.addEventListener('click', function () { selectNode(otherId); });
+    return btn;
+  }
+
+  function edgeSection(title, edges, otherKey) {
+    var box = h('div');
+    var sec = h('div', 'd-sec', title);
+    sec.appendChild(h('span', 'n', String(edges.length)));
+    box.appendChild(sec);
+    if (!edges.length) { box.appendChild(h('div', 'hint', '无')); return box; }
+    edges.forEach(function (e) { box.appendChild(edgeItem(e, e[otherKey])); });
+    return box;
+  }
+
+  function renderNodeDetail(n) {
+    var top = h('div', 'd-top');
+    top.appendChild(h('span', 'd-id', n.id));
+    top.appendChild(h('span', 'chip lay', n.layer + ' ' + LAYER_NAME[n.layer]));
+    top.appendChild(h('span', 'chip', n.state));
+    panel.appendChild(top);
+    panel.appendChild(h('div', 'd-label', n.label));
+    panel.appendChild(h('div', 'd-def', n.def));
+
+    var dl = document.createElement('dl');
+    dl.className = 'd-meta';
+    function row(k, v) { dl.appendChild(h('dt', '', k)); dl.appendChild(h('dd', '', v)); }
+    var info = nodeIndex.get(n.id);
+    row('层', n.layer + ' ' + LAYER_NAME[n.layer]);
+    row('状态', n.state);
+    row('来源', n.source);
+    row('模块', info.mod.module + ' ' + info.mod.title + ' · ' + info.mod.stage + ' ' + info.mod.stage_ref);
+    panel.appendChild(dl);
+
+    var eds = MOD[state.mod].edges;
+    var inc = eds.filter(function (e) { return e.to === n.id; });
+    var out = eds.filter(function (e) { return e.from === n.id; });
+    panel.appendChild(edgeSection('入边', inc, 'from'));
+    panel.appendChild(edgeSection('出边', out, 'to'));
+
+    var xr = crossRefs.get(n.id) || [];
+    if (xr.length) {
+      var sec = h('div', 'd-sec', '其他模块对它的引用');
+      sec.appendChild(h('span', 'n', String(xr.length)));
+      panel.appendChild(sec);
+      xr.forEach(function (x) {
+        var btn = h('button', 'ei x');
+        btn.type = 'button';
+        var l1 = h('div', 'ei-1');
+        l1.appendChild(h('span', 'ei-rel', x.edge.rel));
+        l1.appendChild(h('span', 'ei-id', x.mod.module + ' · ' + x.other));
+        var oi = nodeIndex.get(x.other);
+        if (oi) l1.appendChild(h('span', 'ei-lab', oi.node.label));
+        btn.appendChild(l1);
+        if (x.edge.note) btn.appendChild(h('div', 'ei-note', x.edge.note));
+        btn.addEventListener('click', function () { selectNode(x.other); });
+        panel.appendChild(btn);
+      });
+    }
+  }
+
+  function renderEdgeDetail() {
+    var e = MOD[state.mod].edges[state.selEdge];
+    if (!e) { state.selEdge = null; renderOverview(); return; }
+    var top = h('div', 'd-top');
+    top.appendChild(h('span', 'chip', '关系'));
+    top.appendChild(h('span', 'd-id', e.rel));
+    panel.appendChild(top);
+    panel.appendChild(h('div', 'd-label', e.from + ' 到 ' + e.to));
+    if (e.note) panel.appendChild(h('div', 'd-def', e.note));
+    var dl = document.createElement('dl');
+    dl.className = 'd-meta';
+    var fr = nodeIndex.get(e.from), to = nodeIndex.get(e.to);
+    dl.appendChild(h('dt', '', '从'));
+    dl.appendChild(h('dd', '', fr ? e.from + ' · ' + fr.node.label : e.from));
+    dl.appendChild(h('dt', '', '到'));
+    dl.appendChild(h('dd', '', to ? e.to + ' · ' + to.node.label : e.to));
+    panel.appendChild(dl);
+    var row = h('div', 'btn-row');
+    var b1 = h('button', 'btn', '查看起点'); b1.type = 'button';
+    b1.addEventListener('click', function () { selectNode(e.from); });
+    var b2 = h('button', 'btn', '查看终点'); b2.type = 'button';
+    b2.addEventListener('click', function () { selectNode(e.to); });
+    row.appendChild(b1); row.appendChild(b2);
+    panel.appendChild(row);
+    var hint = h('div', 'hint', '点击空白处取消选择。');
+    hint.style.marginTop = '14px';
+    panel.appendChild(hint);
+  }
+
+  function renderOverview() {
+    var mod = MOD[state.mod];
+    var top = h('div', 'd-top');
+    top.appendChild(h('span', 'chip', '模块'));
+    top.appendChild(h('span', 'd-id', mod.stage + ' · 总纲 ' + mod.stage_ref));
+    panel.appendChild(top);
+    panel.appendChild(h('div', 'd-label', mod.module + ' ' + mod.title));
+
+    var cross = mod.edges.filter(function (e) {
+      var a = nodeIndex.get(e.from), b = nodeIndex.get(e.to);
+      return (a && a.mod.module !== mod.module) || (b && b.mod.module !== mod.module);
+    }).length;
+    var dl = document.createElement('dl');
+    dl.className = 'd-meta';
+    function row(k, v) { dl.appendChild(h('dt', '', k)); dl.appendChild(h('dd', '', v)); }
+    row('节点', String(mod.nodes.length));
+    row('边', String(mod.edges.length));
+    if (cross) row('跨模块边', cross + '，指向其他模块的节点（图中虚线卡片）');
+    panel.appendChild(dl);
+
+    panel.appendChild(h('div', 'd-sec', '层分布'));
+    var counts = {};
+    mod.nodes.forEach(function (n) { counts[n.layer] = (counts[n.layer] || 0) + 1; });
+    var listBox = h('div', 'layer-list');
+    LAYERS.forEach(function (l) {
+      var r = h('div', 'layer-row');
+      r.appendChild(h('span', 'lr-k', l + ' ' + LAYER_NAME[l]));
+      r.appendChild(h('span', 'lr-v', String(counts[l] || 0)));
+      listBox.appendChild(r);
+    });
+    panel.appendChild(listBox);
+
+    var hint = h('div', 'hint', '点击节点查看定义、来源、状态与出入边；点击连线查看关系说明。');
+    hint.style.marginTop = '12px';
+    panel.appendChild(hint);
+
+    if (mod.reading_path && mod.reading_path.length) {
+      var det = document.createElement('details');
+      det.className = 'rp';
+      var sm = document.createElement('summary');
+      sm.textContent = '理解路径 reading_path（' + mod.reading_path.length + '）';
+      det.appendChild(sm);
+      var wrap = h('div', 'rp-list');
+      mod.reading_path.forEach(function (id, k) {
+        if (k) wrap.appendChild(h('span', 'rp-sep', '→'));
+        var b = h('button', 'rp-id', id.replace(/^M\d+-/, ''));
+        b.type = 'button';
+        b.title = id;
+        b.addEventListener('click', function () { selectNode(id); });
+        wrap.appendChild(b);
+      });
+      det.appendChild(wrap);
+      panel.appendChild(det);
+    }
+  }
+
+  function renderDetail() {
+    panel.textContent = '';
+    if (state.sel) {
+      var info = nodeIndex.get(state.sel);
+      if (info) renderNodeDetail(info.node);
+    } else if (state.selEdge != null) {
+      renderEdgeDetail();
+    } else {
+      renderOverview();
+    }
+  }
+
+  function buildModuleList() {
+    var nav = document.getElementById('modules');
+    MODULES.forEach(function (m) {
+      var b = h('button', 'mi');
+      b.type = 'button';
+      b.setAttribute('data-mod', m.module);
+      b.appendChild(h('span', 'mi-code', m.module));
+      b.appendChild(h('span', 'mi-name', m.title));
+      b.appendChild(h('span', 'mi-n', String(m.nodes.length)));
+      b.addEventListener('click', function () { switchModule(m.module); });
+      nav.appendChild(b);
+    });
+    var lg = document.createElement('details');
+    lg.className = 'legend';
+    lg.innerHTML =
+      '<summary>图例与读法</summary>' +
+      '<div class="lg-row"><span class="lg-rel">part</span><span>部分 → 整体：A 是 B 的组成部分</span></div>' +
+      '<div class="lg-row"><span class="lg-rel">derives</span><span>前提 → 结论：B 由 A 推出</span></div>' +
+      '<div class="lg-row"><span class="lg-rel">requires</span><span>A 需要 B：先有 B 才成立</span></div>' +
+      '<div class="lg-row"><span class="lg-rel">feeds</span><span>A 产出喂给 B</span></div>' +
+      '<div class="lg-row"><span class="lg-rel">gates</span><span>A 是 B 的门禁判据</span></div>' +
+      '<div class="lg-row"><span class="lg-rel">evidences</span><span>A 是 B 的证据</span></div>' +
+      '<div class="lg-row"><span class="lg-rel">anti</span><span>A 是 B 要防的反模式</span></div>' +
+      '<div class="lg-note">方向约定（各模块统一）：箭头由 from 指向 to，A 在前、B 在后；part 的 from 是部分、to 是整体，derives 的 from 是前提、to 是结论。跨模块边的说明以文字为准。</div>' +
+      '<div class="lg-note">层级：L0 本质、L1 原则、L2 顺序、L3 工件、L4 操作。</div>' +
+      '<div class="lg-note">状态：★ 已核；【记】记忆值未复核；[推断]；[UNVERIFIED]。</div>' +
+      '<div class="lg-note">虚线卡片是其他模块的节点（跨模块边指向它），点击可前往。</div>';
+    nav.appendChild(lg);
+  }
+
+  document.getElementById('search').addEventListener('input', function (ev) {
+    state.q = ev.target.value;
+    applyClasses();
+  });
+  document.getElementById('tg-labels').addEventListener('change', function (ev) {
+    state.labels = ev.target.checked;
+    scene.classList.toggle('nolabels', !state.labels);
+  });
+  document.getElementById('dir-v').addEventListener('click', function () {
+    if (state.orient === 'v') return;
+    state.orient = 'v';
+    this.classList.add('on');
+    document.getElementById('dir-h').classList.remove('on');
+    renderGraph();
+  });
+  document.getElementById('dir-h').addEventListener('click', function () {
+    if (state.orient === 'h') return;
+    state.orient = 'h';
+    this.classList.add('on');
+    document.getElementById('dir-v').classList.remove('on');
+    renderGraph();
+  });
+  stage.addEventListener('click', function () {
+    if (state.sel || state.selEdge != null) {
+      state.sel = null; state.selEdge = null; state.hover = null;
+      applyClasses();
+      renderDetail();
+    }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    var s = document.getElementById('search');
+    if (document.activeElement === s) { s.value = ''; state.q = ''; applyClasses(); s.blur(); return; }
+    if (state.sel || state.selEdge != null) {
+      state.sel = null; state.selEdge = null; state.hover = null;
+      applyClasses(); renderDetail();
+    }
+  });
+
+  buildModuleList();
+  syncChrome();
+  renderGraph();
+  renderDetail();
+})();
+</script>
+</body>
+</html>

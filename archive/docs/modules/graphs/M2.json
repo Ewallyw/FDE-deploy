@@ -1,0 +1,810 @@
+{
+  "module": "M2",
+  "title": "建模",
+  "stage": "S2",
+  "stage_ref": "§3.3",
+  "reading_path": [
+    "M2-N01",
+    "M2-N02",
+    "M2-N03",
+    "M2-N04",
+    "M2-N05",
+    "M2-N06",
+    "M2-N07",
+    "M2-N08",
+    "M2-N09",
+    "M2-N10",
+    "M2-N11",
+    "M2-N12",
+    "M2-N13",
+    "M2-N14",
+    "M2-N15",
+    "M2-N16",
+    "M2-N17",
+    "M2-N18",
+    "M2-N19",
+    "M2-N20",
+    "M2-N21",
+    "M2-N22",
+    "M2-N23",
+    "M2-N24",
+    "M2-N25",
+    "M2-N26",
+    "M2-N27",
+    "M2-N28",
+    "M2-N29",
+    "M2-N30",
+    "M2-N31",
+    "M2-N32",
+    "M2-N33",
+    "M2-N34",
+    "M2-N35",
+    "M2-N36",
+    "M2-N37",
+    "M2-N38",
+    "M2-N39",
+    "M2-N40",
+    "M2-N41",
+    "M2-N42",
+    "M2-N43",
+    "M2-N44"
+  ],
+  "nodes": [
+    {
+      "id": "M2-N01",
+      "label": "建模的本质",
+      "layer": "L0",
+      "def": "业务名词、动词与权限合成可查可执行可审计的一层",
+      "source": "总纲 §2.3；稿C 一句话（归纳）",
+      "state": "★"
+    },
+    {
+      "id": "M2-N02",
+      "label": "本体＝组织的运营层",
+      "layer": "L0",
+      "def": "架在数据集之上，把资产连到现实对应物的一层",
+      "source": "稿C1.1 overview",
+      "state": "★"
+    },
+    {
+      "id": "M2-N03",
+      "label": "本体不是语义层",
+      "layer": "L0",
+      "def": "data、logic、action、security 四合一",
+      "source": "稿C1.3 summary-llm",
+      "state": "★"
+    },
+    {
+      "id": "M2-N04",
+      "label": "本体＝组织的 API",
+      "layer": "L0",
+      "def": "工程师、业务用户、AI agent 共用的接口层",
+      "source": "稿C2 社区帖 2025-11-19",
+      "state": "★"
+    },
+    {
+      "id": "M2-N05",
+      "label": "从决策倒推",
+      "layer": "L1",
+      "def": "先写清决策与依据信息，再推对象与动作",
+      "source": "稿C2 步1",
+      "state": "★"
+    },
+    {
+      "id": "M2-N06",
+      "label": "要写回才算本体",
+      "layer": "L1",
+      "def": "至少一个 action type 接 writeback",
+      "source": "稿C8",
+      "state": "★"
+    },
+    {
+      "id": "M2-N07",
+      "label": "id 主键铁律",
+      "layer": "L1",
+      "def": "id 列、string、天然唯一、只由自身属性构成",
+      "source": "稿C2 规则表",
+      "state": "★"
+    },
+    {
+      "id": "M2-N08",
+      "label": "复用优先",
+      "layer": "L1",
+      "def": "先查现有本体，不新建重复对象",
+      "source": "稿C2 步2",
+      "state": "★"
+    },
+    {
+      "id": "M2-N09",
+      "label": "权限是本体一等构成",
+      "layer": "L1",
+      "def": "安全与数据、逻辑、动作并列，读时生效",
+      "source": "稿C6",
+      "state": "★"
+    },
+    {
+      "id": "M2-N10",
+      "label": "业务语言命名",
+      "layer": "L1",
+      "def": "用业务词，禁缩写、禁版本后缀、禁前缀",
+      "source": "稿C2 规则表",
+      "state": "★"
+    },
+    {
+      "id": "M2-N11",
+      "label": "务实可用的完成线",
+      "layer": "L1",
+      "def": "占位起草、两线并行，有价值且不完美即可用",
+      "source": "稿C2 步3-6",
+      "state": "★"
+    },
+    {
+      "id": "M2-N12",
+      "label": "定决策→对象清单",
+      "layer": "L2",
+      "def": "每个决策对得上至少一个对象类型",
+      "source": "稿C2 步1",
+      "state": "★"
+    },
+    {
+      "id": "M2-N13",
+      "label": "查现有本体→复用记录",
+      "layer": "L2",
+      "def": "已有对象直接复用，重复对象为零",
+      "source": "稿C2 步2",
+      "state": "★"
+    },
+    {
+      "id": "M2-N14",
+      "label": "占位起草→对象草案",
+      "layer": "L2",
+      "def": "只放主键与最少属性，先把结构定下",
+      "source": "稿C2 步3",
+      "state": "★"
+    },
+    {
+      "id": "M2-N15",
+      "label": "接数据→S2-K2",
+      "layer": "L2",
+      "def": "Source 到 Ontology 的链路与接入清单",
+      "source": "稿C3",
+      "state": "★"
+    },
+    {
+      "id": "M2-N16",
+      "label": "建链接动作函数→动作定义",
+      "layer": "L2",
+      "def": "链接成网、动作可写、准入可判",
+      "source": "稿C2",
+      "state": "★"
+    },
+    {
+      "id": "M2-N17",
+      "label": "配权限→S2-K3",
+      "layer": "L2",
+      "def": "对象级行列策略，越权返回 null",
+      "source": "稿C6",
+      "state": "★"
+    },
+    {
+      "id": "M2-N18",
+      "label": "九条验收→S2-K4",
+      "layer": "L2",
+      "def": "逐条过九条，9/9 有证",
+      "source": "稿C7",
+      "state": "★"
+    },
+    {
+      "id": "M2-N19",
+      "label": "S2-K1 本体定义表",
+      "layer": "L3",
+      "def": "六类构件齐、各有描述的清单",
+      "source": "总纲 §3.3C",
+      "state": "★"
+    },
+    {
+      "id": "M2-N20",
+      "label": "S2-K2 数据接入清单",
+      "layer": "L3",
+      "def": "源｜连接器｜dataset｜pipeline｜频率｜Owner",
+      "source": "总纲 §3.3C；稿C3",
+      "state": "★"
+    },
+    {
+      "id": "M2-N21",
+      "label": "S2-K3 权限矩阵",
+      "layer": "L3",
+      "def": "角色｜对象级策略｜属性级策略｜marking",
+      "source": "总纲 §3.3C",
+      "state": "★"
+    },
+    {
+      "id": "M2-N22",
+      "label": "S2-K4 验收记录",
+      "layer": "L3",
+      "def": "九条逐条证据",
+      "source": "总纲 §3.3C",
+      "state": "★"
+    },
+    {
+      "id": "M2-N23",
+      "label": "对象草案",
+      "layer": "L3",
+      "def": "占位数据起草出的对象初稿",
+      "source": "稿C2 步3",
+      "state": "★"
+    },
+    {
+      "id": "M2-N24",
+      "label": "动作定义",
+      "layer": "L3",
+      "def": "动作名、改动面、准入条件、回滚策略",
+      "source": "稿C2",
+      "state": "★"
+    },
+    {
+      "id": "M2-N25",
+      "label": "六构件总览",
+      "layer": "L4",
+      "def": "对象类型、属性、链接、动作、函数、接口六类",
+      "source": "稿C1.2 core-concepts",
+      "state": "★"
+    },
+    {
+      "id": "M2-N26",
+      "label": "语义三件",
+      "layer": "L4",
+      "def": "对象类型、属性、链接类型",
+      "source": "稿C1.2 core-concepts",
+      "state": "★"
+    },
+    {
+      "id": "M2-N27",
+      "label": "动力两件与抽象件",
+      "layer": "L4",
+      "def": "动作类型、函数、接口",
+      "source": "稿C1.2 overview",
+      "state": "★"
+    },
+    {
+      "id": "M2-N28",
+      "label": "主键四问",
+      "layer": "L4",
+      "def": "列名、类型、天然唯一、自身构成",
+      "source": "稿C2；总纲 §3.3D",
+      "state": "★"
+    },
+    {
+      "id": "M2-N29",
+      "label": "命名与治理十六则",
+      "layer": "L4",
+      "def": "命名、版本、成熟度、责任人、健康度",
+      "source": "稿C2；总纲 §3.3D",
+      "state": "★"
+    },
+    {
+      "id": "M2-N30",
+      "label": "属性命名与外键格式",
+      "layer": "L4",
+      "def": "verbed_at_timestamp、object_id",
+      "source": "稿C2 规则表",
+      "state": "★"
+    },
+    {
+      "id": "M2-N31",
+      "label": "成熟度·责任人·健康检查",
+      "layer": "L4",
+      "def": "三态标注、联系人、调度与健康检查",
+      "source": "稿C2 规则表",
+      "state": "★"
+    },
+    {
+      "id": "M2-N32",
+      "label": "链接密度平衡",
+      "layer": "L4",
+      "def": "孤立对象与蜘蛛网都是坏信号",
+      "source": "稿C2 规则表",
+      "state": "★"
+    },
+    {
+      "id": "M2-N33",
+      "label": "可编辑性边界",
+      "layer": "L4",
+      "def": "只读源、预设值、指标值不开放编辑",
+      "source": "稿C2；稿C8",
+      "state": "★"
+    },
+    {
+      "id": "M2-N34",
+      "label": "数据接入主链路",
+      "layer": "L4",
+      "def": "源到写回十环节的官方流程图",
+      "source": "稿C3 Data Flow Summary",
+      "state": "★"
+    },
+    {
+      "id": "M2-N35",
+      "label": "平台工具清单",
+      "layer": "L4",
+      "def": "连接、转换、建模、构建、表格式、SDK",
+      "source": "稿C3（Data Connection、Virtual Table、OSDK 记）",
+      "state": "【记】"
+    },
+    {
+      "id": "M2-N36",
+      "label": "权限三层机制",
+      "layer": "L4",
+      "def": "对象级行、属性级列、合用单元格",
+      "source": "稿C6 object-security-policies",
+      "state": "★"
+    },
+    {
+      "id": "M2-N37",
+      "label": "权限可见条件与导出",
+      "layer": "L4",
+      "def": "三条件同时通过，读时生效，下载另判",
+      "source": "稿C6",
+      "state": "★"
+    },
+    {
+      "id": "M2-N38",
+      "label": "验收九条",
+      "layer": "L4",
+      "def": "核心 8 条加第 9 条权限，各带怎么验",
+      "source": "稿C7；总纲 §3.3D",
+      "state": "★"
+    },
+    {
+      "id": "M2-N39",
+      "label": "反模式表",
+      "layer": "L4",
+      "def": "九类常见错法与对策",
+      "source": "稿C8",
+      "state": "★"
+    },
+    {
+      "id": "M2-N40",
+      "label": "通用建模对标",
+      "layer": "L4",
+      "def": "三层模型、DDD、维度建模、Data Vault、OWL 2、语义层",
+      "source": "稿C4（三层模型/DDD 记；叠加判读 推断）",
+      "state": "★"
+    },
+    {
+      "id": "M2-N41",
+      "label": "上下文工程与 MCP",
+      "layer": "L4",
+      "def": "推理时策展 token 集，协议接外部状态",
+      "source": "稿C5",
+      "state": "★"
+    },
+    {
+      "id": "M2-N42",
+      "label": "本体作为 agent 上下文边界",
+      "layer": "L4",
+      "def": "选择器、工具边界、语义一致、留痕",
+      "source": "稿C5 推断",
+      "state": "[推断]"
+    },
+    {
+      "id": "M2-N43",
+      "label": "可学习参考项目对照",
+      "layer": "L4",
+      "def": "语义模型、权限、血缘、模式各有开源件",
+      "source": "参考项目分模块 §M2；dbt、Hasura 文档 ★；OpenMetadata/LinkML 记",
+      "state": "★"
+    },
+    {
+      "id": "M2-N44",
+      "label": "Dataset 与 Ontology 类比",
+      "layer": "L4",
+      "def": "数据集、行、列、字段、连接分别对应本体五件",
+      "source": "稿C1.2 core-concepts",
+      "state": "★"
+    }
+  ],
+  "edges": [
+    {
+      "from": "M2-N01",
+      "rel": "requires",
+      "to": "M2-N02",
+      "note": "本质由运营层定义"
+    },
+    {
+      "from": "M2-N01",
+      "rel": "requires",
+      "to": "M2-N03",
+      "note": "四合一划清与语义层的界"
+    },
+    {
+      "from": "M2-N01",
+      "rel": "requires",
+      "to": "M2-N04",
+      "note": "共享接口是本质的落点"
+    },
+    {
+      "from": "M2-N03",
+      "rel": "part",
+      "to": "M2-N02",
+      "note": "四合一构成运营层"
+    },
+    {
+      "from": "M2-N04",
+      "rel": "part",
+      "to": "M2-N02",
+      "note": "共享层是运营层的一面"
+    },
+    {
+      "from": "M2-N02",
+      "rel": "feeds",
+      "to": "M2-N05",
+      "note": "为决策服务所以倒推"
+    },
+    {
+      "from": "M2-N03",
+      "rel": "feeds",
+      "to": "M2-N06",
+      "note": "四合一要求动作与写回"
+    },
+    {
+      "from": "M2-N03",
+      "rel": "feeds",
+      "to": "M2-N09",
+      "note": "security 是四合一之一"
+    },
+    {
+      "from": "M2-N04",
+      "rel": "feeds",
+      "to": "M2-N10",
+      "note": "共用一套词才叫接口"
+    },
+    {
+      "from": "M2-N04",
+      "rel": "feeds",
+      "to": "M2-N42",
+      "note": "组织 API 给 agent 可调用面"
+    },
+    {
+      "from": "M2-N02",
+      "rel": "feeds",
+      "to": "M2-N07",
+      "note": "数字孪生要有稳定身份"
+    },
+    {
+      "from": "M2-N05",
+      "rel": "derives",
+      "to": "M2-N12",
+      "note": "原则落成第 1 步"
+    },
+    {
+      "from": "M2-N06",
+      "rel": "requires",
+      "to": "M2-N16",
+      "note": "写回靠动作类型"
+    },
+    {
+      "from": "M2-N07",
+      "rel": "gates",
+      "to": "M2-N28",
+      "note": "铁律的可检形式是四问"
+    },
+    {
+      "from": "M2-N07",
+      "rel": "gates",
+      "to": "M2-N38",
+      "note": "验收第 1 条查主键"
+    },
+    {
+      "from": "M2-N08",
+      "rel": "feeds",
+      "to": "M2-N13",
+      "note": "复用优先落到查重步"
+    },
+    {
+      "from": "M2-N09",
+      "rel": "feeds",
+      "to": "M2-N17",
+      "note": "原则落到配权限步"
+    },
+    {
+      "from": "M2-N09",
+      "rel": "feeds",
+      "to": "M2-N36",
+      "note": "原则落到三层机制"
+    },
+    {
+      "from": "M2-N10",
+      "rel": "gates",
+      "to": "M2-N29",
+      "note": "命名原则变规则表"
+    },
+    {
+      "from": "M2-N11",
+      "rel": "feeds",
+      "to": "M2-N14",
+      "note": "务实完成线用占位起草"
+    },
+    {
+      "from": "M2-N11",
+      "rel": "gates",
+      "to": "M2-N18",
+      "note": "完成线是九条而非完美"
+    },
+    {
+      "from": "M2-N12",
+      "rel": "feeds",
+      "to": "M2-N13",
+      "note": "对象清单进入查重"
+    },
+    {
+      "from": "M2-N13",
+      "rel": "feeds",
+      "to": "M2-N14",
+      "note": "复用结果定草案范围"
+    },
+    {
+      "from": "M2-N14",
+      "rel": "feeds",
+      "to": "M2-N15",
+      "note": "草案接真实数据"
+    },
+    {
+      "from": "M2-N15",
+      "rel": "feeds",
+      "to": "M2-N16",
+      "note": "有数据才建链接与动作"
+    },
+    {
+      "from": "M2-N16",
+      "rel": "feeds",
+      "to": "M2-N17",
+      "note": "动作与权限一起配"
+    },
+    {
+      "from": "M2-N17",
+      "rel": "feeds",
+      "to": "M2-N18",
+      "note": "权限配完进验收"
+    },
+    {
+      "from": "M2-N12",
+      "rel": "derives",
+      "to": "M2-N19",
+      "note": "对象清单成定义表"
+    },
+    {
+      "from": "M2-N14",
+      "rel": "derives",
+      "to": "M2-N23",
+      "note": "起草产出对象草案"
+    },
+    {
+      "from": "M2-N15",
+      "rel": "derives",
+      "to": "M2-N20",
+      "note": "接入产出接入清单"
+    },
+    {
+      "from": "M2-N16",
+      "rel": "derives",
+      "to": "M2-N24",
+      "note": "动作产出动作定义"
+    },
+    {
+      "from": "M2-N17",
+      "rel": "derives",
+      "to": "M2-N21",
+      "note": "权限配出权限矩阵"
+    },
+    {
+      "from": "M2-N18",
+      "rel": "derives",
+      "to": "M2-N22",
+      "note": "验收产出验收记录"
+    },
+    {
+      "from": "M2-N23",
+      "rel": "part",
+      "to": "M2-N19",
+      "note": "草案是定义表的初稿"
+    },
+    {
+      "from": "M2-N24",
+      "rel": "part",
+      "to": "M2-N19",
+      "note": "动作定义是定义表的动作列"
+    },
+    {
+      "from": "M2-N25",
+      "rel": "part",
+      "to": "M2-N19",
+      "note": "六构件就是定义表的列"
+    },
+    {
+      "from": "M2-N26",
+      "rel": "part",
+      "to": "M2-N25",
+      "note": "语义三件是构件的一半"
+    },
+    {
+      "from": "M2-N27",
+      "rel": "part",
+      "to": "M2-N25",
+      "note": "动力与抽象件是另一半"
+    },
+    {
+      "from": "M2-N28",
+      "rel": "part",
+      "to": "M2-N26",
+      "note": "四问检查对象类型身份"
+    },
+    {
+      "from": "M2-N29",
+      "rel": "gates",
+      "to": "M2-N19",
+      "note": "命名治理不过不算完成"
+    },
+    {
+      "from": "M2-N30",
+      "rel": "part",
+      "to": "M2-N29",
+      "note": "属性与外键格式是细则"
+    },
+    {
+      "from": "M2-N31",
+      "rel": "gates",
+      "to": "M2-N19",
+      "note": "成熟度责任人健康必填"
+    },
+    {
+      "from": "M2-N32",
+      "rel": "gates",
+      "to": "M2-N19",
+      "note": "链接密度是结构检查项"
+    },
+    {
+      "from": "M2-N33",
+      "rel": "gates",
+      "to": "M2-N24",
+      "note": "只读源不接受动作覆盖"
+    },
+    {
+      "from": "M2-N20",
+      "rel": "requires",
+      "to": "M2-N34",
+      "note": "清单须覆盖主链路十环节"
+    },
+    {
+      "from": "M2-N35",
+      "rel": "part",
+      "to": "M2-N34",
+      "note": "工具是链路的实现件"
+    },
+    {
+      "from": "M2-N36",
+      "rel": "part",
+      "to": "M2-N21",
+      "note": "三层机制写在矩阵里"
+    },
+    {
+      "from": "M2-N37",
+      "rel": "part",
+      "to": "M2-N36",
+      "note": "可见条件与导出是补充"
+    },
+    {
+      "from": "M2-N38",
+      "rel": "gates",
+      "to": "M2-N18",
+      "note": "九条是验收步骤的闸"
+    },
+    {
+      "from": "M2-N38",
+      "rel": "requires",
+      "to": "M2-N28",
+      "note": "第 1 条要求主键四问"
+    },
+    {
+      "from": "M2-N38",
+      "rel": "requires",
+      "to": "M2-N36",
+      "note": "第 9 条要求三层权限"
+    },
+    {
+      "from": "M2-N38",
+      "rel": "requires",
+      "to": "M2-N34",
+      "note": "第 8 条要求血缘回源"
+    },
+    {
+      "from": "M2-N38",
+      "rel": "requires",
+      "to": "M2-N29",
+      "note": "第 4 条要求业务语言命名"
+    },
+    {
+      "from": "M2-N38",
+      "rel": "requires",
+      "to": "M2-N31",
+      "note": "第 5 条要求责任人成熟度"
+    },
+    {
+      "from": "M2-N38",
+      "rel": "requires",
+      "to": "M2-N24",
+      "note": "第 7 条要求动作准入"
+    },
+    {
+      "from": "M2-N22",
+      "rel": "evidences",
+      "to": "M2-N38",
+      "note": "验收记录证明九条满足"
+    },
+    {
+      "from": "M2-N39",
+      "rel": "anti",
+      "to": "M2-N06",
+      "note": "只读语义层是退化反例"
+    },
+    {
+      "from": "M2-N39",
+      "rel": "anti",
+      "to": "M2-N07",
+      "note": "uuid 与 rank 主键反例"
+    },
+    {
+      "from": "M2-N39",
+      "rel": "anti",
+      "to": "M2-N10",
+      "note": "版本号命名与前缀反例"
+    },
+    {
+      "from": "M2-N39",
+      "rel": "anti",
+      "to": "M2-N09",
+      "note": "只靠数据源权限反例"
+    },
+    {
+      "from": "M2-N40",
+      "rel": "evidences",
+      "to": "M2-N03",
+      "note": "对标证明本体非语义层"
+    },
+    {
+      "from": "M2-N41",
+      "rel": "derives",
+      "to": "M2-N42",
+      "note": "上下文工程推出四件事"
+    },
+    {
+      "from": "M2-N42",
+      "rel": "evidences",
+      "to": "M2-N04",
+      "note": "四件事说明接口定位"
+    },
+    {
+      "from": "M2-N43",
+      "rel": "feeds",
+      "to": "M2-N35",
+      "note": "开源件对照平台工具"
+    },
+    {
+      "from": "M2-N43",
+      "rel": "feeds",
+      "to": "M2-N40",
+      "note": "开源件对照通用范式"
+    },
+    {
+      "from": "M2-N33",
+      "rel": "gates",
+      "to": "M2-N19",
+      "note": "可编辑性是对象的约束"
+    },
+    {
+      "from": "M2-N44",
+      "rel": "evidences",
+      "to": "M2-N26",
+      "note": "类比解释语义三件从哪来"
+    }
+  ]
+}

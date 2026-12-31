@@ -1,0 +1,17 @@
+# Alma 内部快照
+.alma-snapshots/
+
+# 课程资料（外部素材，不入库）
+FastAPI 课程资料/
+Git 课程资料/
+Java SE 课程资料/
+MySQL 课程资料/
+Vue 课程资料/
+uni-app 课程资料/
+手写Agent 课程资料/
+项目课-迅答智能客服 课程资料/
+
+# 临时
+scratch/
+*.tmp
+.DS_Store
